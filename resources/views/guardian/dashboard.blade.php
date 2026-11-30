@@ -44,6 +44,17 @@ $welcomeMessage = $activeChild
                 'daily-reports' => [$recentLogs->count(), 'Daily reports today', 'file-lines', 'green'],
                 [$newAnnouncementsCount, 'New announcements', 'bullhorn', 'blue'],
             ]" />
+
+        <details class="role-dashboard-card p-4 sm:p-5" :inert="switchingStudent">
+            <summary class="role-card-title cursor-pointer">School reports by term</summary>
+            <div class="mt-3 flex flex-wrap gap-2">
+                @foreach(\App\Models\Report::SCHOOL_TERMS as $type => $label)
+                    <a href="{{ route('guardian.reports', ['type' => $type]) }}" class="guardian-control portal-secondary">
+                        {{ $label }}
+                    </a>
+                @endforeach
+            </div>
+        </details>
         @endif
 
         @include('guardian.partials.dashboard-announcements')

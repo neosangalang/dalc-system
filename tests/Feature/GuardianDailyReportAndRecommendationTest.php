@@ -48,6 +48,9 @@ class GuardianDailyReportAndRecommendationTest extends TestCase
         $response->assertDontSee('Daily Logs & Home Recommendation', false);
         $response->assertSee('Quarter 1');
         $response->assertSee('Quarter 4');
+        foreach (['q1', 'q2', 'q3', 'q4', 'mid_year', 'year_end'] as $type) {
+            $response->assertSee('href="'.route('guardian.reports', ['type' => $type]).'"', false);
+        }
     }
 
     public function test_guardian_dashboard_and_recommendations_show_daily_report_above_home_recommendations(): void

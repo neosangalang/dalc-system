@@ -54,7 +54,7 @@
             <label for="guardian-report-term">Report term</label>
             <select name="type" id="guardian-report-term">
                 <option value="">All terms</option>
-                @foreach(['q1' => 'Quarter 1', 'q2' => 'Quarter 2', 'q3' => 'Quarter 3', 'q4' => 'Quarter 4', 'mid_year' => 'Mid-Year Report', 'year_end' => 'Year-End Report'] as $type => $label)
+                @foreach(\App\Models\Report::SCHOOL_TERMS as $type => $label)
                     <option value="{{ $type }}" @selected(request('type') === $type)>{{ $label }}</option>
                 @endforeach
             </select>

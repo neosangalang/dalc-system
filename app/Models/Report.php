@@ -9,6 +9,15 @@ class Report extends Model
 {
     use HasFactory;
 
+    public const SCHOOL_TERMS = [
+        'q1' => 'Quarter 1',
+        'q2' => 'Quarter 2',
+        'q3' => 'Quarter 3',
+        'q4' => 'Quarter 4',
+        'mid_year' => 'Mid-Year Report',
+        'year_end' => 'Year-End Report',
+    ];
+
     // This stops the "Mass Assignment" error!
     protected $fillable = [
         'student_id',
