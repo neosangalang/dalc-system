@@ -16,19 +16,19 @@
     selectArchive(id) {
         this.selectedArchiveId = id;
     }
-}" class="bg-white rounded-2xl shadow-sm border border-black/15 flex flex-col overflow-hidden h-full">
+}" class="bg-white rounded-lg border border-black/15 flex flex-col overflow-hidden h-full">
 
     <!-- 1. TABS NAVIGATION HEADER -->
     <div class="px-5 py-4 border-b border-black/10 bg-[#F4F6FA] flex flex-wrap items-center justify-between gap-3">
         
         <!-- Left: Tab Buttons -->
-        <div class="inline-flex p-1 bg-white border border-black/10 rounded-xl shadow-xs">
+        <div class="inline-flex p-1 bg-white border border-black/10 rounded-lg">
             
             <!-- Tab 1: Active Academic Year -->
             <button type="button" 
                     @click="activeTab = 'active_year'"
-                    class="px-4 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center gap-2 cursor-pointer"
-                    :class="activeTab === 'active_year' ? 'bg-[#1E2657] text-white shadow-xs' : 'text-[#6B7086] hover:text-[#1E2657] hover:bg-slate-50'">
+                    class="px-4 py-2 rounded-lg text-xs font-extrabold transition-colors flex items-center gap-2 cursor-pointer"
+                    :class="activeTab === 'active_year' ? 'bg-[#1E2657] text-white' : 'text-[#6B7086] hover:text-[#1E2657] hover:bg-slate-50'">
                 <i class="fa-solid fa-bullseye text-[11px]" :class="activeTab === 'active_year' ? 'text-amber-400' : 'text-[#8B5CF6]'"></i>
                 <span>Active Year Records</span>
                 <span class="px-1.5 py-0.2 rounded text-[10px] font-black" :class="activeTab === 'active_year' ? 'bg-white/20 text-white' : 'bg-slate-100 text-[#1E2657]'">
@@ -39,8 +39,8 @@
             <!-- Tab 2: Historical Views (Longitudinal Comparison) -->
             <button type="button" 
                     @click="activeTab = 'historical_view'"
-                    class="px-4 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center gap-2 cursor-pointer"
-                    :class="activeTab === 'historical_view' ? 'bg-[#1E2657] text-white shadow-xs' : 'text-[#6B7086] hover:text-[#1E2657] hover:bg-slate-50'">
+                    class="px-4 py-2 rounded-lg text-xs font-extrabold transition-colors flex items-center gap-2 cursor-pointer"
+                    :class="activeTab === 'historical_view' ? 'bg-[#1E2657] text-white' : 'text-[#6B7086] hover:text-[#1E2657] hover:bg-slate-50'">
                 <i class="fa-solid fa-code-compare text-[11px]" :class="activeTab === 'historical_view' ? 'text-[#3B82F6]' : 'text-[#3B82F6]'"></i>
                 <span>Historical Views</span>
                 @if($hasArchives)
@@ -90,21 +90,21 @@
             <div class="mb-6 pb-6 border-b border-black/10 last:border-0 last:pb-0 last:mb-0">
                 
                 <div class="flex flex-wrap justify-between items-center mb-4 gap-3">
-                    <span class="inline-flex px-3.5 py-1.5 bg-[#8B5CF6]/10 text-[#8B5CF6] text-[10px] font-extrabold rounded-md uppercase tracking-widest border border-[#8B5CF6]/20 shadow-xs">
+                    <span class="inline-flex px-3.5 py-1.5 bg-[#8B5CF6]/10 text-[#8B5CF6] text-[10px] font-extrabold rounded-md uppercase tracking-widest border border-[#8B5CF6]/20">
                         {{ str_replace('-', ' - ', strtoupper($goal->domain)) }}
                     </span>
-                    <span class="text-[12px] font-extrabold text-[#6B7086] bg-[#F4F6FA] px-3.5 py-1.5 border border-black/5 rounded-md shadow-xs uppercase tracking-widest">
+                    <span class="text-[12px] font-extrabold text-[#6B7086] bg-[#F4F6FA] px-3.5 py-1.5 border border-black/5 rounded-md uppercase tracking-widest">
                         Progress: <span class="{{ $goal->progress_percentage == 100 ? 'text-[#10B981]' : 'text-[#8B5CF6]' }} font-black">{{ $goal->progress_percentage }}%</span>
                     </span>
                 </div>
 
                 <!-- Progress Bar -->
                 <div class="w-full bg-slate-100 rounded-full h-2 mb-4 overflow-hidden border border-black/5">
-                    <div class="h-2 rounded-full transition-all duration-500 {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : ($goal->progress_percentage >= 50 ? 'bg-[#3B82F6]' : 'bg-[#8B5CF6]') }}" style="width: {{ $goal->progress_percentage }}%"></div>
+                    <div class="h-2 rounded-full transition-colors duration-150 {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : ($goal->progress_percentage >= 50 ? 'bg-[#3B82F6]' : 'bg-[#8B5CF6]') }}" style="width: {{ $goal->progress_percentage }}%"></div>
                 </div>
 
                 @if($goal->plop)
-                    <div class="mb-4 p-3.5 bg-blue-50/50 rounded-xl border border-blue-100 text-xs">
+                    <div class="mb-4 p-3.5 bg-blue-50/50 rounded-lg border border-blue-100 text-xs">
                         <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#3B82F6] block mb-1">
                             <i class="fa-solid fa-clipboard-user mr-1"></i> Baseline PLOP (Present Level of Performance):
                         </span>
@@ -139,7 +139,7 @@
                         @endphp
 
                         @if(!empty($objective))
-                            <div class="p-4 sm:p-5 bg-white border-y border-r border-l-4 border-black/15 border-l-[#8B5CF6] rounded-r-xl shadow-xs">
+                            <div class="p-4 sm:p-5 bg-white border-y border-r border-l-4 border-black/15 border-l-[#8B5CF6] rounded-r-lg">
                                 <span class="text-[10px] font-extrabold tracking-widest text-[#8B5CF6] uppercase block mb-1.5 flex items-center">
                                     <i class="fa-solid fa-bullseye mr-1.5"></i> Objective:
                                 </span>
@@ -165,8 +165,8 @@
                 </div>
             </div>
         @empty
-            <div class="text-center py-16 px-6 bg-white rounded-2xl border border-black/15">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#F4F6FA] text-[#9CA0AF] mb-3">
+            <div class="text-center py-16 px-6 bg-white rounded-lg border border-black/15">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-md bg-[#F4F6FA] text-[#9CA0AF] mb-3">
                     <i class="fa-solid fa-folder-open text-2xl"></i>
                 </div>
                 <h4 class="font-extrabold text-[#1E2657] text-sm mb-1">No Active IEP Goals Found</h4>
@@ -185,21 +185,21 @@
         
         @if(!$hasArchives)
             <!-- Empty State for Historical Views -->
-            <div class="text-center py-16 px-6 bg-slate-50/60 rounded-2xl border border-dashed border-black/15">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 text-[#3B82F6] mb-3 shadow-xs">
+            <div class="text-center py-16 px-6 bg-slate-50/60 rounded-lg border border-dashed border-black/15">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-lg bg-blue-50 text-[#3B82F6] mb-3">
                     <i class="fa-solid fa-timeline text-2xl"></i>
                 </div>
                 <h4 class="font-extrabold text-[#1E2657] text-base mb-1">No Historical Archive Snapshots on File</h4>
                 <p class="text-xs sm:text-sm text-[#6B7086] max-w-md mx-auto mb-4">
                     This student does not have prior school year snapshots. When the administrator completes Year-End Rollover archiving, previous academic year records and evaluations will be retained here for side-by-side longitudinal comparison.
                 </p>
-                <button type="button" @click="activeTab = 'active_year'" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1E2657] text-white rounded-xl text-xs font-extrabold shadow-sm hover:bg-[#2E3D8F] transition">
+                <button type="button" @click="activeTab = 'active_year'" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1E2657] text-white rounded-lg text-xs font-extrabold hover:bg-[#2E3D8F] transition">
                     <i class="fa-solid fa-arrow-left"></i> Return to Active Year
                 </button>
             </div>
         @else
             <!-- Year Selection & Longitudinal Comparison Header -->
-            <div class="p-5 rounded-2xl bg-[#F8F9FD] border border-black/10 space-y-4">
+            <div class="p-5 rounded-lg bg-[#F8F9FD] border border-black/10 space-y-4">
                 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -220,9 +220,9 @@
                         @foreach($pastArchives as $archive)
                             <button type="button" 
                                     @click="selectArchive({{ $archive->id }})"
-                                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all border cursor-pointer"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors border cursor-pointer"
                                     :class="selectedArchiveId === {{ $archive->id }} 
-                                        ? 'bg-[#1E2657] text-white border-[#1E2657] shadow-sm' 
+                                        ? 'bg-[#1E2657] text-white border-[#1E2657]'
                                         : 'bg-white text-[#1E2657] border-black/15 hover:bg-slate-50'">
                                 SY {{ $archive->school_year }} Archive
                             </button>
@@ -237,20 +237,20 @@
                 <div x-show="selectedArchiveId === {{ $archive->id }}" x-cloak class="space-y-6">
                     
                     <!-- Comparative Banner Strip -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-50 via-indigo-50/40 to-slate-50 border border-blue-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg border border-blue-100 bg-blue-50">
                         <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white text-[#1E2657] border border-black/10 shadow-xs">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white text-[#1E2657] border border-black/10">
                                 <i class="fa-solid fa-box-archive mr-1 text-[#3B82F6]"></i> Archived: SY {{ $archive->school_year }}
                             </span>
                             <span class="text-xs font-black text-[#9CA0AF]">VS</span>
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#1E2657] text-white shadow-xs">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#1E2657] text-white">
                                 <i class="fa-solid fa-bolt mr-1 text-amber-400"></i> Active: {{ $activeSchoolYear }}
                             </span>
                         </div>
 
                         <div class="flex items-center gap-2">
                             @if($isAdmin)
-                                <a href="{{ route('admin.archive.pdf', $archive->id) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#1E2657]/20 rounded-lg text-xs font-extrabold text-[#1E2657] hover:bg-[#1E2657] hover:text-white transition shadow-xs">
+                                <a href="{{ route('admin.archive.pdf', $archive->id) }}" target="_blank" class="document-action inline-flex items-center gap-1.5 px-3 py-1.5 border rounded-lg text-xs font-extrabold transition">
                                     <i class="fa-solid fa-file-pdf text-rose-500"></i> Master Archive PDF
                                 </a>
                             @endif
@@ -274,7 +274,7 @@
                     @endphp
 
                     <!-- 1. DOMAIN PROGRESS TRAJECTORY MATRIX -->
-                    <div class="rounded-2xl border border-black/10 overflow-hidden shadow-xs">
+                    <div class="rounded-lg border border-black/10 overflow-hidden">
                         <div class="px-4 py-3 bg-[#F8F9FD] border-b border-black/10 flex items-center justify-between">
                             <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#1E2657]">
                                 <i class="fa-solid fa-chart-line mr-1.5 text-[#3B82F6]"></i> Longitudinal Domain Progress Matrix
@@ -380,7 +380,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
                             
                             <!-- LEFT COLUMN: ARCHIVED SCHOOL YEAR -->
-                            <div class="p-5 rounded-2xl bg-slate-50/70 border border-black/10 space-y-4">
+                            <div class="p-5 rounded-lg bg-slate-50/70 border border-black/10 space-y-4">
                                 <div class="flex items-center justify-between pb-3 border-b border-black/10">
                                     <div class="flex items-center gap-2">
                                         <div class="w-7 h-7 rounded-lg bg-blue-100 text-[#3B82F6] flex items-center justify-center text-xs">
@@ -397,7 +397,7 @@
                                 </div>
 
                                 @forelse($archivedIeps as $pGoal)
-                                    <div class="p-4 bg-white rounded-xl border border-black/10 shadow-xs space-y-2">
+                                    <div class="p-4 bg-white rounded-lg border border-black/10 space-y-2">
                                         <div class="flex items-center justify-between gap-2">
                                             <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 text-[#1E2657]">
                                                 {{ strtoupper($pGoal['domain'] ?? 'Domain') }}
@@ -427,7 +427,7 @@
                             </div>
 
                             <!-- RIGHT COLUMN: ACTIVE SCHOOL YEAR -->
-                            <div class="p-5 rounded-2xl bg-blue-50/30 border border-blue-200/60 space-y-4">
+                            <div class="p-5 rounded-lg bg-blue-50/30 border border-blue-200/60 space-y-4">
                                 <div class="flex items-center justify-between pb-3 border-b border-blue-200/60">
                                     <div class="flex items-center gap-2">
                                         <div class="w-7 h-7 rounded-lg bg-emerald-100 text-[#10B981] flex items-center justify-center text-xs">
@@ -444,7 +444,7 @@
                                 </div>
 
                                 @forelse($activeIeps as $cGoal)
-                                    <div class="p-4 bg-white rounded-xl border border-blue-200 shadow-xs space-y-2">
+                                    <div class="p-4 bg-white rounded-lg border border-blue-200 space-y-2">
                                         <div class="flex items-center justify-between gap-2">
                                             <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-blue-50 text-[#3B82F6]">
                                                 {{ strtoupper($cGoal->domain) }}
@@ -490,13 +490,13 @@
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
                             
                             <!-- Archived Reports -->
-                            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-black/10 space-y-3">
+                            <div class="p-4 sm:p-5 rounded-lg bg-slate-50 border border-black/10 space-y-3">
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] block">
                                     <i class="fa-solid fa-file-contract mr-1"></i> Archived Reports (SY {{ $archive->school_year }})
                                 </span>
 
                                 @forelse($archivedReports as $pRep)
-                                    <div class="p-3.5 bg-white rounded-xl border border-black/10 text-xs space-y-1">
+                                    <div class="p-3.5 bg-white rounded-lg border border-black/10 text-xs space-y-1">
                                         <div class="flex items-center justify-between">
                                             <span class="font-black text-[#1E2657] uppercase text-[11px]">
                                                 {{ strtoupper(str_replace('_', ' ', $pRep['report_type'] ?? 'Report')) }}
@@ -517,13 +517,13 @@
                             </div>
 
                             <!-- Active Reports -->
-                            <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/30 border border-blue-200/60 space-y-3">
+                            <div class="p-4 sm:p-5 rounded-lg bg-blue-50/30 border border-blue-200/60 space-y-3">
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#3B82F6] block">
                                     <i class="fa-solid fa-file-circle-check mr-1"></i> Active Year Reports ({{ $activeSchoolYear }})
                                 </span>
 
                                 @forelse($activeReports as $cRep)
-                                    <div class="p-3.5 bg-white rounded-xl border border-blue-200 text-xs space-y-1">
+                                    <div class="p-3.5 bg-white rounded-lg border border-blue-200 text-xs space-y-1">
                                         <div class="flex items-center justify-between">
                                             <span class="font-black text-[#1E2657] uppercase text-[11px]">
                                                 {{ strtoupper(str_replace('_', ' ', $cRep->report_type)) }}

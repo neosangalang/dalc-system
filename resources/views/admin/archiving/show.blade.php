@@ -15,22 +15,22 @@
         <div class="flex flex-wrap gap-3 w-full sm:w-auto">
             {{-- Download PDF --}}
             {{-- Sole Review Method: PDF --}}
-            <a href="{{ route('admin.archive.pdf', $archive->id) }}" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 bg-rose-600 text-white text-[13px] font-extrabold rounded-xl hover:bg-rose-700 transition-colors shadow-sm decoration-transparent">
+            <a href="{{ route('admin.archive.pdf', $archive->id) }}" target="_blank" class="document-action w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 text-[13px] font-extrabold rounded-lg transition-colors decoration-transparent">
                 <i class="fa fa-file-pdf mr-2"></i> View Master PDF
             </a>
         </div>
     </div>
 
     {{-- ===== STUDENT INFO CARD ===== --}}
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
+    <div data-tone="slate" class="portal-panel overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-black/10 bg-[#F4F6FA] flex items-center">
-            <div class="w-10 h-10 rounded-full bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] mr-3 shadow-sm border border-black/5 shrink-0">
+            <div class="w-10 h-10 rounded-md bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] mr-3 border border-black/5 shrink-0">
                 <i class="fa fa-user"></i>
             </div>
             <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-[#1E2657] m-0 leading-tight">
+                <h1 class="portal-page-title m-0 leading-tight">
                     {{ $archive->student_snapshot['first_name'] ?? 'Unknown' }} {{ $archive->student_snapshot['last_name'] ?? 'Student' }}
-                </h3>
+                </h1>
                 <p class="text-[12px] font-medium text-[#9CA0AF] m-0">SY {{ $archive->school_year }} · Archived on {{ $archive->archived_at->format('M j, Y') }}</p>
             </div>
         </div>
@@ -51,7 +51,7 @@
                 @endphp
 
                 @foreach($infoFields as $field)
-                    <div class="bg-[#F4F6FA] rounded-xl p-4 border border-black/5">
+                    <div class="bg-[#F4F6FA] rounded-lg p-4 border border-black/5">
                         <p class="text-[11px] font-extrabold text-[#9CA0AF] uppercase tracking-wider m-0 mb-1">
                             <i class="fa {{ $field['icon'] }} mr-1"></i> {{ $field['label'] }}
                         </p>
@@ -64,10 +64,10 @@
     </div>
 
     {{-- ===== IEP GOALS (Full Width) ===== --}}
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
+    <div data-tone="violet" class="portal-panel overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-black/10 bg-[#F4F6FA] flex items-center justify-between">
             <h3 class="text-base sm:text-lg font-extrabold text-[#1E2657] m-0 flex items-center">
-                <div class="w-10 h-10 rounded-full bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6] mr-3 shadow-sm border border-black/5 shrink-0">
+                <div class="w-10 h-10 rounded-md bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6] mr-3 border border-black/5 shrink-0">
                     <i class="fa fa-bullseye"></i>
                 </div>
                 IEP Goals
@@ -79,12 +79,12 @@
 
         <div class="p-5 sm:p-6 space-y-4">
             @forelse($archive->iep_snapshot ?? [] as $index => $goal)
-                <div class="bg-white border border-black/10 rounded-xl overflow-hidden hover:border-[#8B5CF6]/30 hover:shadow-md transition-all">
+                <div class="bg-white border border-black/10 rounded-lg overflow-hidden hover:border-[#8B5CF6]/30 transition-colors">
                     
                     {{-- Goal Header --}}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-[#F4F6FA] border-b border-black/5">
                         <div class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-full bg-[#8B5CF6] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+                            <span class="w-7 h-7 rounded-md bg-[#8B5CF6] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
                                 {{ $index + 1 }}
                             </span>
                             <h4 class="text-[14px] font-extrabold text-[#1E2657] m-0">{{ $goal['domain'] ?? 'General' }}</h4>
@@ -94,7 +94,7 @@
                             {{-- Progress --}}
                             @if(isset($goal['progress_percentage']))
                                 <div class="flex items-center gap-2">
-                                    <div class="w-20 h-2 bg-black/5 rounded-full overflow-hidden">
+                                    <div class="w-20 h-2 bg-black/5 rounded-md overflow-hidden">
                                         <div class="h-full rounded-full {{ ($goal['progress_percentage'] ?? 0) >= 100 ? 'bg-[#10B981]' : 'bg-[#8B5CF6]' }}" style="width: {{ min($goal['progress_percentage'] ?? 0, 100) }}%"></div>
                                     </div>
                                     <span class="text-[11px] font-extrabold text-[#6B7086]">{{ $goal['progress_percentage'] ?? 0 }}%</span>
@@ -175,7 +175,7 @@
                 </div>
             @empty
                 <div class="flex flex-col items-center justify-center py-12 text-center">
-                    <div class="w-14 h-14 rounded-full bg-[#F4F6FA] flex items-center justify-center mb-3 border border-black/5">
+                    <div class="w-14 h-14 rounded-md bg-[#F4F6FA] flex items-center justify-center mb-3 border border-black/5">
                         <i class="fa fa-bullseye text-xl text-[#9CA0AF]"></i>
                     </div>
                     <h4 class="text-[14px] font-extrabold text-[#1E2657] m-0 mb-1">No IEP goals recorded</h4>
@@ -186,10 +186,10 @@
     </div>
 
     {{-- ===== DAILY LOGS (Full Width) ===== --}}
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
+    <div data-tone="green" class="portal-panel overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-black/10 bg-[#F4F6FA] flex items-center justify-between">
             <h3 class="text-base sm:text-lg font-extrabold text-[#1E2657] m-0 flex items-center">
-                <div class="w-10 h-10 rounded-full bg-[#F59E0B]/10 flex items-center justify-center text-[#F59E0B] mr-3 shadow-sm border border-black/5 shrink-0">
+                <div class="w-10 h-10 rounded-md bg-[#F59E0B]/10 flex items-center justify-center text-[#F59E0B] mr-3 border border-black/5 shrink-0">
                     <i class="fa fa-clipboard-list"></i>
                 </div>
                 Daily Logs
@@ -201,9 +201,9 @@
 
         <div class="p-5 sm:p-6 space-y-3 max-h-[600px] overflow-y-auto custom-scrollbar">
             @forelse($archive->progress_snapshot ?? [] as $log)
-                <div class="bg-white border border-black/10 rounded-xl p-4 hover:border-[#F59E0B]/30 hover:shadow-sm transition-all">
+                <div class="bg-white border border-black/10 rounded-lg p-4 hover:border-[#F59E0B]/30 transition-colors">
                     <div class="flex items-start gap-3">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] mt-1.5 shrink-0 shadow-sm"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] mt-1.5 shrink-0"></span>
                         <div class="flex-1">
                             <div class="flex items-center gap-3 mb-1">
                                 <p class="text-[13px] font-extrabold text-[#1E2657] m-0">
@@ -219,7 +219,7 @@
                 </div>
             @empty
                 <div class="flex flex-col items-center justify-center py-12 text-center">
-                    <div class="w-14 h-14 rounded-full bg-[#F4F6FA] flex items-center justify-center mb-3 border border-black/5">
+                    <div class="w-14 h-14 rounded-md bg-[#F4F6FA] flex items-center justify-center mb-3 border border-black/5">
                         <i class="fa fa-clipboard-list text-xl text-[#9CA0AF]"></i>
                     </div>
                     <h4 class="text-[14px] font-extrabold text-[#1E2657] m-0 mb-1">No daily logs recorded</h4>

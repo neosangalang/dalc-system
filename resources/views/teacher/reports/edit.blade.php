@@ -6,16 +6,16 @@
 
 <div class="w-full max-w-[900px] mx-auto space-y-6">
 
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
+    <div data-tone="blue" class="portal-panel bg-white rounded-lg border border-black/15 overflow-hidden">
         
         <!-- Header -->
         <div class="px-6 py-5 border-b border-black/10 bg-[#F4F6FA] flex justify-between items-center">
-            <h3 class="text-base sm:text-lg font-extrabold text-[#1E2657] m-0 flex items-center">
-                <div class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center mr-3 shrink-0">
+            <h1 class="portal-page-title m-0 flex items-center">
+                <div class="w-10 h-10 rounded-md bg-amber-500/10 text-amber-600 flex items-center justify-center mr-3 shrink-0">
                     <i class="fa fa-pen-to-square"></i>
                 </div>
                 Revise Report for {{ $report->student->first_name }} {{ $report->student->last_name }}
-            </h3>
+            </h1>
             
             <a href="{{ route('teacher.reports.index') }}" class="text-sm font-bold text-[#6B7086] hover:text-[#1E2657] transition-colors decoration-transparent">
                 <i class="fa fa-arrow-left mr-1"></i> Back
@@ -32,9 +32,9 @@
 
             <!-- ADMIN REVISION NOTES SECTION -->
             @if($report->revision_notes)
-                <div class="p-5 bg-gradient-to-r from-rose-50 to-amber-50 rounded-2xl border-2 border-rose-200 shadow-sm">
+                <div class="p-5 rounded-lg border-2 border-rose-200 bg-rose-50">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <div class="w-9 h-9 rounded-lg bg-rose-500 text-white flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-comment-dots text-sm"></i>
                         </div>
                         <div class="flex-1 min-w-0">
@@ -58,14 +58,14 @@
 
             <div>
                 <label class="block text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest mb-2">Report Classification</label>
-                <input type="text" disabled value="{{ ucwords(str_replace('_', ' ', $report->report_type)) }} Report" class="w-full rounded-xl border-black/15 bg-slate-100 px-4 py-2.5 text-[13px] font-bold text-[#6B7086]">
+                <input type="text" disabled value="{{ ucwords(str_replace('_', ' ', $report->report_type)) }} Report" class="w-full rounded-lg border-black/15 bg-slate-100 px-4 py-2.5 text-[13px] font-bold text-[#6B7086]">
             </div>
 
             <!-- ORIGINAL REPORT SENT TO ADMIN (TEACHER'S PREVIOUS WORK) -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/80 overflow-hidden shadow-xs transition-all">
+            <div class="rounded-lg border border-slate-200 bg-slate-50/80 overflow-hidden transition-colors">
                 <div class="px-5 py-3.5 bg-slate-100/90 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#1E2657]/10 text-[#1E2657] flex items-center justify-center shrink-0 text-xs shadow-xs">
+                        <div class="w-8 h-8 rounded-lg bg-[#1E2657]/10 text-[#1E2657] flex items-center justify-center shrink-0 text-xs">
                             <i class="fa-solid fa-file-lines"></i>
                         </div>
                         <div>
@@ -83,26 +83,26 @@
 
                     <div class="flex items-center gap-2">
                         <!-- COPY ORIGINAL BUTTON -->
-                        <button type="button" @click="copyOriginalText()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 text-[11px] font-bold rounded-lg transition-all shadow-xs cursor-pointer">
+                        <button type="button" @click="copyOriginalText()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 text-[11px] font-bold rounded-lg transition-colors cursor-pointer">
                             <i class="fa-solid" :class="copiedOriginal ? 'fa-check text-emerald-500' : 'fa-copy text-slate-400'"></i>
                             <span x-text="copiedOriginal ? 'Copied!' : 'Copy Text'"></span>
                         </button>
 
                         <!-- RESTORE TO EDITOR BUTTON -->
-                        <button type="button" @click="restoreOriginal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 text-[11px] font-bold rounded-lg transition-all shadow-xs cursor-pointer" title="Revert the editable box below back to this original text">
+                        <button type="button" @click="restoreOriginal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 text-[11px] font-bold rounded-lg transition-colors cursor-pointer" title="Revert the editable box below back to this original text">
                             <i class="fa-solid fa-rotate-left text-slate-400"></i>
                             <span>Restore to Editor</span>
                         </button>
 
                         <!-- TOGGLE COLLAPSE -->
-                        <button type="button" @click="showOriginal = !showOriginal" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center text-xs transition-colors cursor-pointer" :title="showOriginal ? 'Collapse original report' : 'Expand original report'">
+                        <button type="button" @click="showOriginal = !showOriginal" class="portal-row-action w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center text-xs transition-colors cursor-pointer" :title="showOriginal ? 'Collapse original report' : 'Expand original report'">
                             <i class="fa-solid" :class="showOriginal ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
                         </button>
                     </div>
                 </div>
 
                 <div x-show="showOriginal" x-transition.duration.200ms class="p-5 space-y-3">
-                    <div class="p-4 bg-white rounded-xl border border-slate-200 text-[13px] text-slate-800 leading-relaxed font-normal whitespace-pre-wrap select-text max-h-72 overflow-y-auto shadow-inner">
+                    <div class="p-4 bg-white rounded-lg border border-slate-200 text-[13px] text-slate-800 leading-relaxed font-normal whitespace-pre-wrap select-text max-h-72 overflow-y-auto">
                         {{ $report->content }}
                     </div>
 
@@ -130,10 +130,10 @@
                         <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200">
                             Active Draft
                         </span>
-                        <span x-show="aiDraftPendingReview" x-cloak class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-extrabold border border-amber-300 shadow-xs">
+                        <span x-show="aiDraftPendingReview" x-cloak class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-extrabold border border-amber-300">
                             <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> AI-Generated Draft &bull; Review Required
                         </span>
-                        <span x-show="teacherValidated" x-cloak class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-extrabold border border-emerald-300 shadow-xs">
+                        <span x-show="teacherValidated" x-cloak class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-extrabold border border-emerald-300">
                             <i class="fa-solid fa-circle-check text-emerald-600"></i> Teacher Validated &bull; Reviewed
                         </span>
                     </div>
@@ -144,7 +144,7 @@
                         </button>
 
                         <!-- AI REGENERATE BUTTON -->
-                        <button type="button" @click="generateAiContent()" :disabled="aiLoading" class="inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white text-[12px] font-extrabold rounded-xl hover:opacity-95 transition-all shadow-md shadow-indigo-200 disabled:opacity-50 cursor-pointer">
+                        <button type="button" @click="generateAiContent()" :disabled="aiLoading" class="portal-primary inline-flex items-center justify-center px-4 py-2 text-[12px] font-extrabold rounded-lg hover:opacity-95 transition-colors disabled:opacity-50 cursor-pointer">
                             <i class="fa fa-wand-magic-sparkles mr-2" :class="aiLoading ? 'fa-spin text-amber-300' : 'text-amber-300'"></i>
                             <span x-text="aiLoading ? 'AI is revising based on feedback...' : '✨ Revise with AI'"></span>
                         </button>
@@ -152,22 +152,22 @@
                 </div>
 
                 <!-- Contextual Hallucination Warning Banner -->
-                <div class="mb-3 p-3 bg-amber-50/90 border border-amber-200/90 rounded-xl text-amber-900 text-[11.5px] leading-relaxed font-semibold flex items-start gap-2 shadow-xs">
-                    <span class="shrink-0 text-sm leading-none mt-0.5">💡</span>
+                <div class="mb-3 p-3 bg-amber-50/90 border border-amber-200/90 rounded-lg text-amber-900 text-[11.5px] leading-relaxed font-semibold flex items-start gap-2">
+
                     <div class="flex-1">
                         <span class="font-extrabold text-amber-950">Notice:</span> AI models may occasionally generate incomplete details or inaccuracies (hallucinations). Always review, edit, and validate
                     </div>
                 </div>
 
-                <textarea name="content" rows="11" x-model="content" @input="onContentInput()" class="w-full rounded-xl border-black/15 p-4 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white leading-relaxed resize-y" required>{{ old('content', $report->content) }}</textarea>
+                <textarea name="content" rows="11" x-model="content" @input="onContentInput()" class="w-full rounded-lg border-black/15 p-4 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white leading-relaxed resize-y" required>{{ old('content', $report->content) }}</textarea>
                 <p class="text-[11px] text-[#6B7086] mt-1.5 font-medium">You can edit the report directly, or use AI to rewrite it with the administrator's suggestions while keeping your original work intact above.</p>
             </div>
 
             <div class="flex justify-end gap-3 pt-4 border-t border-black/10">
-                <a href="{{ route('teacher.reports.index') }}" class="px-5 py-2.5 bg-white border border-black/15 text-[#6B7086] text-[13px] font-extrabold rounded-xl hover:bg-slate-50 transition-colors shadow-sm decoration-transparent">
+                <a href="{{ route('teacher.reports.index') }}" class="px-5 py-2.5 bg-white border border-black/15 text-[#6B7086] text-[13px] font-extrabold rounded-lg hover:bg-slate-50 transition-colors decoration-transparent">
                     Cancel
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-[#10B981] text-white text-[13px] font-extrabold rounded-xl hover:bg-emerald-600 transition-colors shadow-sm focus:ring-2 focus:ring-[#10B981] flex items-center gap-2 cursor-pointer">
+                <button type="submit" class="px-6 py-2.5 bg-[#10B981] text-white text-[13px] font-extrabold rounded-lg hover:bg-emerald-600 transition-colors focus:ring-2 focus:ring-[#10B981] flex items-center gap-2 cursor-pointer">
                     <i class="fa fa-paper-plane text-[11px]"></i> Resubmit for Approval
                 </button>
             </div>

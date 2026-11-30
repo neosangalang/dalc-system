@@ -12,6 +12,7 @@ use App\Models\Report;
 use App\Models\Announcement;
 use App\Models\AcademicQuarter;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 
 class TeacherController extends Controller
 {
@@ -24,13 +25,17 @@ class TeacherController extends Controller
             ->where('status', 'active')
             ->count();
 
-        // 2. Count Logs THIS WEEK
-        $logsThisWeek = DailyLog::where('teacher_id', $teacherId)
+        $today = CarbonImmutable::now('Asia/Manila');
+        $weekStart = $today->startOfWeek(Carbon::MONDAY);
+        $logsByDay = DailyLog::where('teacher_id', $teacherId)
             ->whereBetween('log_date', [
-                Carbon::now()->startOfWeek(),
-                Carbon::now()->endOfWeek()
+                $weekStart->toDateString(),
+                $weekStart->addDays(6)->toDateString(),
             ])
-            ->count();
+            ->selectRaw('log_date, count(*) as total')
+            ->groupBy('log_date')
+            ->pluck('total', 'log_date');
+        $logsThisWeek = $logsByDay->sum();
 
         // 3. Count Active IEP Goals
         $activeGoals = IepGoal::whereHas('student', function($q) use ($teacherId) {
@@ -91,6 +96,9 @@ class TeacherController extends Controller
         return view('teacher.dashboard', compact(
             'myStudentsCount',
             'logsThisWeek',
+            'logsByDay',
+            'today',
+            'weekStart',
             'activeGoals',
             'reportsDue',
             'newAnnouncementsCount',

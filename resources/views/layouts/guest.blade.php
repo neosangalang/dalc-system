@@ -18,19 +18,16 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+            <link href="{{ asset('css/portal.css') }}" rel="stylesheet">
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="portal-auth font-sans antialiased">
+        <main class="portal-auth-card">
+            <div class="portal-auth-brand">
+                <span class="portal-school-mark"><img src="{{ asset('image/logo.png') }}" alt=""></span>
+                <span>Dream Achievers Learning Center</span>
             </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
+            {{ $slot }}
+        </main>
         @include('components.toast-notification')
         @include('components.dynamic-validation')
     </body>

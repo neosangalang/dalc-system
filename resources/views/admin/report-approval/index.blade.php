@@ -4,6 +4,8 @@
 
 @section('content')
 
+<h1 class="portal-page-title mb-4 max-w-[1200px] mx-auto" data-pending-approvals="{{ $pendingReports->total() }}">Report Approval</h1>
+
 <!-- Main Container -->
 <div class="w-full max-w-[1200px] mx-auto space-y-6" x-data="{ 
     showRevisionModal: false,
@@ -22,7 +24,7 @@
 
 
     <!-- FILTER SECTION -->
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden mb-4 sm:mb-6">
+    <div class="portal-filter bg-white rounded-lg border border-black/15 overflow-hidden mb-4 sm:mb-6">
         <div class="hidden sm:block px-5 sm:px-6 py-3.5 border-b border-black/10 bg-[#F4F6FA]">
             <h6 class="text-[13px] sm:text-sm font-extrabold text-[#1E2657] m-0 flex items-center">
                 <i class="fa fa-filter text-[#3B82F6] mr-2"></i> Filter Pending Reports
@@ -36,7 +38,7 @@
                         <label class="hidden sm:flex text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest mb-1.5 items-center">
                             <i class="fa fa-search mr-1.5 text-[#9CA0AF]"></i> Search Keyword
                         </label>
-                        <div class="relative w-full shadow-sm rounded-xl overflow-hidden border border-black/15 bg-white focus-within:border-[#3B82F6] focus-within:ring-1 focus-within:ring-[#3B82F6] transition-all">
+                        <div class="portal-field-group relative w-full rounded-lg overflow-hidden border border-black/15 bg-white transition-colors">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#9CA0AF] pointer-events-none">
                                 <i class="fa fa-search text-xs"></i>
                             </span>
@@ -48,7 +50,7 @@
                         <label class="hidden sm:flex text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest mb-1.5 items-center">
                             <i class="fa fa-file-alt mr-1.5 text-[#9CA0AF]"></i> Report Type
                         </label>
-                        <select name="type" class="w-full rounded-xl border-black/15 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white">
+                        <select name="type" class="w-full rounded-lg border-black/15 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white">
                             <option value="">All Report Types</option>
                             <option value="daily" {{ request('type') == 'daily' ? 'selected' : '' }}>Daily Report</option>
                             <option value="q1" {{ request('type') == 'q1' ? 'selected' : '' }}>1st Quarter (Q1) Report</option>
@@ -61,12 +63,12 @@
                     </div>
 
                     <div class="sm:col-span-3 flex gap-2 w-full mt-1 sm:mt-0">
-                        <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-1.5 sm:py-2.5 bg-[#3B82F6] text-white text-xs sm:text-[13px] font-extrabold rounded-xl hover:bg-blue-600 transition-colors shadow-sm focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1 active:scale-95">
+                        <button type="submit" class="portal-primary flex-1 inline-flex justify-center items-center px-4 py-1.5 sm:py-2.5 text-xs sm:text-[13px] font-extrabold rounded-lg transition-colors focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1">
                             <i class="fa fa-filter mr-1.5 sm:hidden"></i> Filter
                         </button>
                         
                         @if(request('search') || request('type'))
-                            <a href="{{ route('admin.report-approval.index') }}" title="Clear Filters" class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-white border border-rose-300 text-rose-500 text-xs sm:text-sm font-bold rounded-xl hover:bg-rose-50 transition-colors shadow-sm decoration-transparent shrink-0 active:scale-95">
+                            <a href="{{ route('admin.report-approval.index') }}" title="Clear Filters" class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2.5 bg-white border border-rose-300 text-rose-500 text-xs sm:text-sm font-bold rounded-lg hover:bg-rose-50 transition-colors decoration-transparent shrink-0">
                                 <i class="fa fa-times"></i>
                             </a>
                         @endif
@@ -78,10 +80,10 @@
     </div>
 
     <!-- TABLE SECTION -->
-    <div class="bg-transparent md:bg-white md:rounded-2xl md:shadow-sm md:border border-black/15 overflow-hidden">
-        <div class="p-3.5 sm:p-6 border-b border-black/10 flex items-center bg-white rounded-2xl md:rounded-none shadow-sm md:shadow-none mb-3 md:mb-0">
+    <div data-tone="blue" class="portal-panel portal-panel--responsive bg-transparent md:bg-white md:rounded-lg md:border border-black/15 overflow-hidden">
+        <div class="p-3.5 sm:p-6 border-b border-black/10 flex items-center bg-white rounded-lg md:rounded-none mb-3 md:mb-0">
             <h3 class="text-sm sm:text-lg font-extrabold text-[#1E2657] m-0 flex items-center">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#10B981]/10 flex items-center justify-center text-[#10B981] mr-2.5 sm:mr-3 shrink-0">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-md bg-[#10B981]/10 flex items-center justify-center text-[#10B981] mr-2.5 sm:mr-3 shrink-0">
                     <i class="fa fa-file-circle-check text-xs sm:text-base"></i>
                 </div>
                 Pending Reports for Approval
@@ -89,7 +91,7 @@
         </div>
         
         <div class="w-full">
-            <table class="w-full text-left border-collapse block md:table">
+            <table class="portal-table w-full text-left border-collapse block md:table">
                 <thead class="hidden md:table-header-group bg-[#F4F6FA] border-b border-black/10">
                     <tr>
                         <th scope="col" class="px-6 py-4 text-[11px] font-extrabold text-[#6B7086] uppercase tracking-widest">Student</th>
@@ -101,7 +103,7 @@
                 </thead>
                 <tbody class="block md:table-row-group space-y-4 md:space-y-0 divide-y-0 md:divide-y divide-black/5 bg-transparent md:bg-white">
                     @forelse($pendingReports as $report)
-                        <tr class="block md:table-row bg-white md:bg-transparent rounded-2xl md:rounded-none shadow-sm md:shadow-none border border-black/15 md:border-none hover:bg-slate-50 transition-colors duration-150">
+                        <tr class="block md:table-row bg-white md:bg-transparent rounded-lg md:rounded-none border border-black/15 md:border-none hover:bg-slate-50 transition-colors duration-150">
                             
                             <td class="flex justify-between items-center md:table-cell px-4 py-3 md:px-6 md:py-4 border-b border-black/5 md:border-none">
                                 <span class="text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-widest md:hidden">Student</span>
@@ -146,24 +148,24 @@
                                 </div>
                             </td>
                             
-                            <td class="block md:table-cell px-4 py-3 md:px-6 md:py-4 bg-[#F4F6FA] md:bg-transparent rounded-b-2xl md:rounded-none border-t border-black/5 md:border-none whitespace-nowrap">
+                            <td class="block md:table-cell px-4 py-3 md:px-6 md:py-4 bg-[#F4F6FA] md:bg-transparent rounded-b-lg md:rounded-none border-t border-black/5 md:border-none whitespace-nowrap">
                                 <div class="grid grid-cols-3 gap-2 w-full md:flex md:items-center md:justify-end md:gap-2">
                                     
-                                    <a href="{{ route('admin.report-approval.show', $report->id) }}" class="h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-white border border-black/15 text-[#1E2657] text-xs font-extrabold rounded-xl hover:bg-slate-100 hover:text-[#3B82F6] hover:border-[#3B82F6]/30 transition-all shadow-xs active:scale-95 decoration-transparent whitespace-nowrap">
+                                    <a href="{{ route('admin.report-approval.show', $report->id) }}" class="h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-white border border-black/15 text-[#1E2657] text-xs font-extrabold rounded-lg hover:bg-slate-100 hover:text-[#3B82F6] hover:border-[#3B82F6]/30 transition-colors decoration-transparent whitespace-nowrap">
                                         <i class="fa fa-eye text-[11px]"></i> <span>View</span>
                                     </a>
 
                                     <form action="{{ route('admin.report-approval.update-status', $report->id) }}" method="POST" class="m-0 block w-full md:w-auto" onsubmit="return confirm('Approve this report? This will immediately email the parents.');">
                                         @csrf
                                         <input type="hidden" name="status" value="approved">
-                                        <button type="submit" class="w-full h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-[#10B981] border border-transparent text-white text-xs font-extrabold rounded-xl hover:bg-emerald-600 transition-all shadow-xs shadow-emerald-200 active:scale-95 cursor-pointer whitespace-nowrap">
+                                        <button type="submit" class="portal-row-action w-full h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-[#10B981] border border-transparent text-white text-xs font-extrabold rounded-lg hover:bg-emerald-600 transition-colors cursor-pointer whitespace-nowrap">
                                             <i class="fa fa-check text-[11px]"></i> <span>Approve</span>
                                         </button>
                                     </form>
 
                                     <button type="button" 
                                             @click="openRevisionModal({{ $report->id }}, '{{ addslashes($report->student->first_name . ' ' . $report->student->last_name) }}', '{{ addslashes($report->teacher->name ?? 'Teacher') }}', {{ json_encode($report->content) }})" 
-                                            class="w-full h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-rose-500 border border-transparent text-white text-xs font-extrabold rounded-xl hover:bg-rose-600 transition-all shadow-xs shadow-rose-200 active:scale-95 cursor-pointer whitespace-nowrap">
+                                            class="w-full h-9 md:w-24 inline-flex justify-center items-center gap-1.5 px-3 py-2 bg-rose-500 border border-transparent text-white text-xs font-extrabold rounded-lg hover:bg-rose-600 transition-colors cursor-pointer whitespace-nowrap">
                                         <i class="fa fa-xmark text-[11px]"></i> <span>Reject</span>
                                     </button>
                                 </div>
@@ -171,8 +173,8 @@
                         </tr>
                     @empty
                         <tr class="block md:table-row">
-                            <td colspan="5" class="block md:table-cell px-6 py-16 text-center bg-white md:bg-transparent rounded-2xl md:rounded-none shadow-sm md:shadow-none border border-black/15 md:border-none">
-                                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F4F6FA] mb-4 border border-black/5">
+                            <td colspan="5" class="block md:table-cell px-6 py-16 text-center bg-white md:bg-transparent rounded-lg md:rounded-none border border-black/15 md:border-none">
+                                <div class="inline-flex items-center justify-center w-16 h-16 rounded-md bg-[#F4F6FA] mb-4 border border-black/5">
                                     <i class="fa fa-check-double text-2xl text-[#9CA0AF]"></i>
                                 </div>
                                 <h3 class="font-extrabold text-[#1E2657] text-lg mb-1">All caught up!</h3>
@@ -194,13 +196,13 @@
     <!-- REVISION NOTES MODAL -->
     <div x-show="showRevisionModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto text-left" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div x-show="showRevisionModal" x-transition.opacity class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" @click="showRevisionModal = false"></div>
+            <div x-show="showRevisionModal" x-transition.opacity class="fixed inset-0 bg-slate-900/50 transition-opacity" @click="showRevisionModal = false"></div>
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
             
-            <div x-show="showRevisionModal" x-transition class="inline-block align-bottom bg-white rounded-2xl text-left shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 p-6 relative z-50">
+            <div x-show="showRevisionModal" x-transition.opacity.duration.120ms class="inline-block align-bottom bg-white rounded-lg text-left transform transition-colors sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 p-6 relative z-50">
                 <div class="flex items-start justify-between pb-4 border-b border-slate-100">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 rounded-md bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-pen-to-square text-base"></i>
                         </div>
                         <div>
@@ -218,7 +220,7 @@
                     <input type="hidden" name="status" value="rejected">
 
                     <!-- PREVIEW OF TEACHER'S SUBMITTED REPORT -->
-                    <div x-show="selectedReportContent" class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                    <div x-show="selectedReportContent" class="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-lines text-indigo-500"></i> Teacher's Submitted Report:
@@ -231,7 +233,7 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                             Revision Notes & Feedback <span class="text-rose-500">*</span>
                         </label>
-                        <textarea name="revision_notes" rows="4" required placeholder="e.g. Please add more details regarding fine motor progress and specify behavioral support techniques in math activities. The AI will use these notes to revise the draft." class="w-full rounded-xl border border-slate-300 p-3.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 transition-all resize-none shadow-sm"></textarea>
+                        <textarea name="revision_notes" rows="4" required placeholder="e.g. Please add more details regarding fine motor progress and specify behavioral support techniques in math activities. The AI will use these notes to revise the draft." class="w-full rounded-lg border border-slate-300 p-3.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 transition-colors resize-none"></textarea>
                         <p class="text-[11px] font-medium text-slate-500 mt-1.5 leading-snug">
                             <i class="fa-solid fa-wand-magic-sparkles text-indigo-500 mr-1"></i>
                             The Teacher will see these notes, and their <strong>AI Assistant</strong> will automatically rewrite and polish the report based on your feedback.
@@ -239,10 +241,10 @@
                     </div>
 
                     <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-                        <button type="button" @click="showRevisionModal = false" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors cursor-pointer">
+                        <button type="button" @click="showRevisionModal = false" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors cursor-pointer">
                             Cancel
                         </button>
-                        <button type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-md shadow-rose-200 transition-colors flex items-center gap-2 cursor-pointer">
+                        <button type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-paper-plane text-[11px]"></i> Submit Revision Request
                         </button>
                     </div>

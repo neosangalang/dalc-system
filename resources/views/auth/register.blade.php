@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <h1 class="portal-auth-title mb-5">Create an account</h1>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -44,7 +45,7 @@
                 {{ __('Already registered?') }}
             </a>
 
-            <x-primary-button class="ms-4">
+            <x-primary-button class="ms-4 portal-primary px-4 py-2">
                 {{ __('Register') }}
             </x-primary-button>
         </div>

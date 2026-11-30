@@ -59,24 +59,24 @@ aria-modal="true">
 
         <!-- Backdrop with Blur -->
         <div x-show="open"
-             x-transition:enter="ease-out duration-200"
+             x-transition:enter="ease-out duration-150"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100"
              x-transition:leave="ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"
+             class="fixed inset-0 bg-slate-900/50 transition-opacity"
              @click="close()"></div>
 
         <!-- Modal Dialog Card -->
         <div x-show="open"
-             x-transition:enter="ease-out duration-200"
-             x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-             x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:enter="ease-out duration-150"
+             x-transition:enter-start="opacity-0 sm:translate-y-0 sm:scale-95"
+             x-transition:enter-end="opacity-100 sm:scale-100"
              x-transition:leave="ease-in duration-150"
-             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-             class="relative w-full max-w-md transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all border border-black/15 z-10">
+             x-transition:leave-start="opacity-100 sm:scale-100"
+             x-transition:leave-end="opacity-0 sm:translate-y-0 sm:scale-95"
+             class="relative w-full max-w-md transform overflow-hidden rounded-lg bg-white text-left transition-colors border border-black/15 z-10">
 
             <!-- Top Close Button -->
             <div class="absolute top-4 right-4 z-10">
@@ -92,7 +92,7 @@ aria-modal="true">
             <div class="p-5 sm:p-6">
                 <!-- Icon Header -->
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
                          :class="{
                              'bg-[#8B5CF6]/10 text-[#8B5CF6] border border-[#8B5CF6]/20': confirmColor === 'purple',
                              'bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20': confirmColor === 'blue',
@@ -116,13 +116,13 @@ aria-modal="true">
                     <button type="button"
                             @click="close()"
                             :disabled="loading"
-                            class="w-full sm:w-auto px-4 py-2.5 bg-white border border-black/15 text-[#6B7086] text-xs sm:text-[13px] font-extrabold rounded-xl hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                            class="w-full sm:w-auto px-4 py-2.5 bg-white border border-black/15 text-[#6B7086] text-xs sm:text-[13px] font-extrabold rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer"
                             x-text="cancelText">
                     </button>
                     <button type="button"
                             @click="confirm()"
                             :disabled="loading"
-                            class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 text-white text-xs sm:text-[13px] font-extrabold rounded-xl transition-all shadow-sm disabled:opacity-70 cursor-pointer active:scale-95"
+                            class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 text-white text-xs sm:text-[13px] font-extrabold rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
                             :class="{
                                 'bg-[#8B5CF6] hover:bg-purple-700': confirmColor === 'purple',
                                 'bg-[#3B82F6] hover:bg-blue-600': confirmColor === 'blue',

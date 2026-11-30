@@ -10,8 +10,8 @@
 
     <!-- HEADER SECTION -->
     <div class="mb-4 sm:mb-6">
-        <h1 class="text-xl sm:text-3xl font-extrabold text-[#1E2657] tracking-tight m-0 flex items-center">
-            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 flex items-center justify-center text-[#3B82F6] mr-2.5 sm:mr-3 shadow-sm shrink-0">
+        <h1 class="portal-page-title m-0 flex items-center">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-[#3B82F6]/10 border border-[#3B82F6]/20 flex items-center justify-center text-[#3B82F6] mr-2.5 sm:mr-3 shrink-0">
                 <i class="fa fa-users text-base sm:text-lg"></i>
             </div>
             My Assigned Students
@@ -31,21 +31,21 @@
                 );
             }
          }" 
-         class="bg-white border border-black/15 rounded-2xl shadow-sm p-3 sm:p-5 mb-4 sm:mb-6">
+         class="portal-filter bg-white border border-black/15 rounded-lg p-3 sm:p-5 mb-4 sm:mb-6">
         
         <!-- Primary Search Row (Compact & Fast) -->
         <div class="flex items-center gap-2">
-            <div class="flex-1 relative shadow-sm rounded-xl overflow-hidden border border-[#9CA0AF] bg-white focus-within:border-[#3B82F6] focus-within:ring-1 focus-within:ring-[#3B82F6] transition-all">
+            <div class="portal-field-group flex-1 relative rounded-lg overflow-hidden border border-[#9CA0AF] bg-white transition-colors">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-2.5 sm:pl-3 text-[#9CA0AF] pointer-events-none">
                     <i class="fa fa-search text-xs"></i>
                 </span>
-                <input type="text" id="filterSearchInput" class="w-full border-0 py-1.5 sm:py-2 pl-8 sm:pl-9 pr-3 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:ring-0 placeholder:text-[#9CA0AF] bg-transparent" placeholder="Search student name, ID, LRN...">
+                <input type="text" id="filterSearchInput" class="w-full border-0 py-1.5 sm:py-2 pl-8 sm:pl-9 pr-3 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:ring-0 placeholder:text-[#9CA0AF] bg-transparent" placeholder="Search student name, ID, LRN..." value="{{ request()->string('search') }}">
             </div>
 
             <!-- Mobile Filter Drawer Toggle Button -->
             <button type="button" 
                     @click="showAdvanced = !showAdvanced" 
-                    class="md:hidden px-3 py-2 rounded-xl border border-black/15 bg-[#F4F6FA] text-[11px] font-extrabold text-[#1E2657] flex items-center gap-1.5 shrink-0 hover:bg-slate-200 active:scale-95 transition-all">
+                    class="md:hidden px-3 py-2 rounded-lg border border-black/15 bg-[#F4F6FA] text-[11px] font-extrabold text-[#1E2657] flex items-center gap-1.5 shrink-0 hover:bg-slate-200 transition-colors">
                 <i class="fa-solid fa-sliders text-xs text-[#3B82F6]"></i>
                 <span x-text="showAdvanced ? 'Hide' : 'Filters'">Filters</span>
                 <span x-show="hasActiveFilters" x-cloak class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
@@ -55,7 +55,7 @@
             <button type="button" 
                     onclick="resetFilters()" 
                     @click="hasActiveFilters = false; showAdvanced = false" 
-                    class="h-[34px] w-[34px] sm:h-[38px] sm:w-[38px] shrink-0 inline-flex items-center justify-center bg-[#F4F6FA] border border-black/10 text-[#6B7086] rounded-xl hover:bg-slate-200 hover:text-[#1E2657] transition-colors shadow-sm active:scale-95" 
+                    class="portal-row-action h-[34px] w-[34px] sm:h-[38px] sm:w-[38px] shrink-0 inline-flex items-center justify-center bg-[#F4F6FA] border border-black/10 text-[#6B7086] rounded-lg hover:bg-slate-200 hover:text-[#1E2657] transition-colors"
                     title="Reset Filters">
                 <i class="fa fa-undo text-xs sm:text-sm"></i>
             </button>
@@ -69,7 +69,7 @@
                 <label class="block text-[10px] sm:text-[11px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1 flex items-center">
                     <i class="fa fa-school mr-1.5 text-[#3B82F6]"></i> Class
                 </label>
-                <select id="filterClass" @change="checkActive()" class="w-full rounded-xl border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white">
+                <select id="filterClass" @change="checkActive()" class="w-full rounded-lg border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white">
                     <option value="">All Classes</option>
                     <option value="Playgroup Morning (Love A)">Playgroup Morning (Love A)</option>
                     <option value="Playgroup Afternoon (Love B)">Playgroup Afternoon (Love B)</option>
@@ -93,7 +93,7 @@
                 <label class="block text-[10px] sm:text-[11px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1 flex items-center">
                     <i class="fa fa-notes-medical mr-1.5 text-[#3B82F6]"></i> Diagnosis
                 </label>
-                <select id="filterDiagnosis" @change="checkActive()" class="w-full rounded-xl border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white">
+                <select id="filterDiagnosis" @change="checkActive()" class="w-full rounded-lg border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white">
                     <option value="">All Diagnoses</option>
                     <option value="Autism Spectrum Disorder (ASD)">Autism Spectrum Disorder (ASD)</option>
                     <option value="Attention Deficit Hyperactivity Disorder (ADHD)">Attention Deficit Hyperactivity Disorder (ADHD)</option>
@@ -116,7 +116,7 @@
                 <label class="block text-[10px] sm:text-[11px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1 flex items-center">
                     <i class="fa fa-toggle-on mr-1.5 text-[#3B82F6]"></i> Status
                 </label>
-                <select id="filterStatus" @change="checkActive()" class="w-full rounded-xl border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white">
+                <select id="filterStatus" @change="checkActive()" class="w-full rounded-lg border border-[#9CA0AF] py-1.5 sm:py-2 px-2.5 text-xs sm:text-[13px] font-bold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white">
                     <option value="">All Statuses</option>
                     <option value="active">Active</option>
                     <option value="archived">Archived</option>
@@ -127,9 +127,9 @@
     </div>
 
     <!-- STUDENT TABLE -->
-    <div class="bg-transparent md:bg-white md:rounded-2xl md:shadow-sm md:border border-black/15 overflow-hidden">
+    <div data-tone="blue" class="portal-panel portal-panel--responsive bg-transparent md:bg-white md:rounded-lg md:border border-black/15 overflow-hidden">
         <div class="w-full">
-            <table class="w-full text-left border-collapse block md:table">
+            <table class="portal-table w-full text-left border-collapse block md:table">
 
                 <!-- TABLE HEADER -->
                 <thead class="hidden md:table-header-group bg-[#F4F6FA] border-b border-black/10">
@@ -145,7 +145,7 @@
                 <!-- TABLE BODY -->
                 <tbody class="block md:table-row-group space-y-4 md:space-y-0 divide-y-0 md:divide-y divide-black/5 bg-transparent md:bg-white">
                     @forelse($students as $student)
-                    <tr class="block md:table-row bg-white md:bg-transparent rounded-2xl md:rounded-none shadow-sm md:shadow-none border border-black/15 md:border-none hover:bg-slate-50 transition-colors duration-150 student-row"
+                    <tr class="block md:table-row bg-white md:bg-transparent rounded-lg md:rounded-none border border-black/15 md:border-none hover:bg-slate-50 transition-colors duration-150 student-row"
                         data-class="{{ strtolower($student->class_name ?? '') }}"
                         data-diagnosis="{{ strtolower($student->diagnosis ?? '') }}"
                         data-status="{{ strtolower(($student->status === 'inactive' ? 'archived' : $student->status) ?? '') }}">
@@ -154,7 +154,7 @@
                         <td class="block md:table-cell p-4 md:px-6 md:py-4 border-b border-black/5 md:border-none relative">
                             <div class="flex items-start justify-between w-full">
                                 <div class="flex items-center gap-3 md:gap-4">
-                                    <div class="h-10 w-10 md:h-11 md:w-11 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5] font-extrabold text-sm shrink-0 shadow-sm">
+                                    <div class="h-10 w-10 md:h-11 md:w-11 rounded-md bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#4F46E5] font-extrabold text-sm shrink-0">
                                         {{ strtoupper(substr($student->first_name, 0, 1)) }}{{ strtoupper(substr($student->last_name, 0, 1)) }}
                                     </div>
                                     <div>
@@ -173,9 +173,9 @@
                                 <!-- Status Badge (Mobile Top Right) -->
                                 <div class="md:hidden shrink-0 mt-1">
                                     @if($student->status === 'active')
-                                    <span class="inline-flex px-2 py-0.5 text-[9px] font-extrabold rounded bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 uppercase tracking-widest">Active</span>
+                                    <span class="portal-status portal-status--green">Active</span>
                                     @else
-                                    <span class="inline-flex px-2 py-0.5 text-[9px] font-extrabold rounded bg-slate-100 text-slate-600 border border-black/10 uppercase tracking-widest">Archived</span>
+                                    <span class="portal-status">Archived</span>
                                     @endif
                                 </div>
                             </div>
@@ -227,9 +227,9 @@
                         <td class="hidden md:table-cell px-6 py-4">
                             <div class="flex flex-col gap-2 items-start">
                                 @if($student->status === 'active')
-                                <span class="inline-flex px-3 py-1 text-[10px] font-extrabold rounded-md bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 uppercase tracking-widest shadow-sm">Active</span>
+                                <span class="portal-status portal-status--green">Active</span>
                                 @else
-                                <span class="inline-flex px-3 py-1 text-[10px] font-extrabold rounded-md bg-slate-100 text-slate-600 border border-black/10 uppercase tracking-widest shadow-sm">Archived</span>
+                                <span class="portal-status">Archived</span>
                                 @endif
 
                                 @php
@@ -238,7 +238,7 @@
                                     $docUrl = $firstDoc ? route('secure.student-document', $firstDoc->id) : route('teacher.students.show', $student->id);
                                 @endphp
                                 @if($docCount > 0)
-                                <a href="{{ $docCount === 1 ? $docUrl : route('teacher.students.show', $student->id) }}" target="{{ $docCount === 1 ? '_blank' : '_self' }}" class="px-2.5 py-1 inline-flex items-center text-[10px] font-extrabold rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors border border-blue-200 shadow-sm uppercase tracking-widest" title="{{ $docCount }} document(s) on file">
+                                <a href="{{ $docCount === 1 ? $docUrl : route('teacher.students.show', $student->id) }}" target="{{ $docCount === 1 ? '_blank' : '_self' }}" class="{{ $docCount === 1 ? 'document-action' : 'portal-secondary' }} px-2.5 py-1.5 inline-flex items-center text-xs font-semibold transition-colors" title="{{ $docCount }} document(s) on file">
                                     <i class="fa fa-folder-open mr-1.5"></i> Documents ({{ $docCount }})
                                 </a>
                                 @endif
@@ -246,7 +246,7 @@
                         </td>
 
                         <!-- 5. Actions Footer -->
-                        <td class="block md:table-cell px-4 py-3 md:px-6 md:py-4 mt-3 md:mt-0 bg-[#F4F6FA] md:bg-transparent rounded-b-2xl md:rounded-none border-t border-black/5 md:border-none">
+                        <td class="block md:table-cell px-4 py-3 md:px-6 md:py-4 mt-3 md:mt-0 bg-[#F4F6FA] md:bg-transparent rounded-b-lg md:rounded-none border-t border-black/5 md:border-none">
                             <div class="flex justify-between items-center w-full">
 
                                 <!-- Mobile Med Record Button -->
@@ -257,7 +257,7 @@
                                         $mobileDocUrl = $mobileFirstDoc ? route('secure.student-document', $mobileFirstDoc->id) : route('teacher.students.show', $student->id);
                                     @endphp
                                     @if($mobileDocCount > 0)
-                                    <a href="{{ $mobileDocCount === 1 ? $mobileDocUrl : route('teacher.students.show', $student->id) }}" target="{{ $mobileDocCount === 1 ? '_blank' : '_self' }}" class="px-2.5 py-1.5 inline-flex items-center text-[10px] font-extrabold uppercase tracking-widest rounded-md bg-blue-50 text-blue-600 border border-blue-200 shadow-sm">
+                                    <a href="{{ $mobileDocCount === 1 ? $mobileDocUrl : route('teacher.students.show', $student->id) }}" target="{{ $mobileDocCount === 1 ? '_blank' : '_self' }}" class="{{ $mobileDocCount === 1 ? 'document-action' : 'portal-secondary' }} px-2.5 py-1.5 inline-flex items-center text-xs font-semibold transition-colors">
                                         <i class="fa fa-folder-open mr-1.5"></i> Docs ({{ $mobileDocCount }})
                                     </a>
                                     @else
@@ -268,33 +268,33 @@
                                 <!-- Action Buttons -->
                                 <div class="flex justify-end gap-2 w-full md:w-auto">
                                     <!-- View Profile Button -->
-                                    <a href="{{ route('teacher.students.show', $student->id) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-slate-200 hover:text-[#8B5CF6] transition-colors flex items-center justify-center shadow-sm" title="View Student Profile">
+                                    <a href="{{ route('teacher.students.show', $student->id) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-slate-200 hover:text-[#8B5CF6] transition-colors flex items-center justify-center" title="View Student Profile">
                                         <i class="fa fa-eye text-[12px]"></i>
                                     </a>
 
                                     <!-- IEP Goals Button -->
-                                    <a href="{{ route('teacher.iep-goals.index', ['student_id' => $student->id]) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-emerald-50 hover:text-[#10B981] hover:border-[#10B981]/30 transition-colors flex items-center justify-center shadow-sm" title="IEP Goals">
+                                    <a href="{{ route('teacher.iep-goals.index', ['student_id' => $student->id]) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-emerald-50 hover:text-[#10B981] hover:border-[#10B981]/30 transition-colors flex items-center justify-center" title="IEP Goals">
                                         <i class="fa fa-bullseye text-[12px]"></i>
                                     </a>
 
                                     <!-- View Full IEP Button -->
-                                    <a href="{{ route('teacher.iep-goals.pdf', $student->id) }}" target="_blank" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-rose-50 hover:text-rose-500 hover:border-rose-200 transition-colors flex items-center justify-center shadow-sm" title="View Full IEP (PDF)">
+                                    <a href="{{ route('teacher.iep-goals.pdf', $student->id) }}" target="_blank" class="document-action w-8 h-8 rounded-lg border transition-colors flex items-center justify-center" title="View Full IEP (PDF)">
                                         <i class="fa fa-file-pdf text-[12px]"></i>
                                     </a>
 
                                     <!-- Daily Observation Logs Button -->
-                                    <a href="{{ route('teacher.daily-logs.index', ['student_id' => $student->id]) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-blue-50 hover:text-[#3B82F6] hover:border-blue-200 transition-colors flex items-center justify-center shadow-sm" title="Add Daily Log">
+                                    <a href="{{ route('teacher.daily-logs.index', ['student_id' => $student->id]) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-blue-50 hover:text-[#3B82F6] hover:border-blue-200 transition-colors flex items-center justify-center" title="Add Daily Log">
                                         <i class="fa fa-pencil text-[12px]"></i>
                                     </a>
 
                                     @if(Auth::user()->can_edit_students)
                                         @if($student->status === 'archived')
-                                        <button type="button" disabled class="w-8 h-8 rounded-lg bg-slate-100 border border-black/10 text-slate-300 cursor-not-allowed flex items-center justify-center shadow-sm opacity-50" title="Archived student is uneditable">
+                                        <button type="button" disabled class="portal-row-action w-8 h-8 rounded-lg bg-slate-100 border border-black/10 text-slate-300 cursor-not-allowed flex items-center justify-center opacity-50" title="Archived student is uneditable">
                                             <i class="fa fa-edit text-[12px]"></i>
                                         </button>
                                         @else
                                         <!-- Edit Student Button -->
-                                        <a href="{{ route('teacher.students.edit', $student->id) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-amber-50 hover:text-[#F59E0B] hover:border-amber-200 transition-colors flex items-center justify-center shadow-sm" title="Edit Student">
+                                        <a href="{{ route('teacher.students.edit', $student->id) }}" class="w-8 h-8 rounded-lg bg-white md:bg-[#F4F6FA] border border-black/15 md:border-black/10 text-[#6B7086] hover:bg-amber-50 hover:text-[#F59E0B] hover:border-amber-200 transition-colors flex items-center justify-center" title="Edit Student">
                                             <i class="fa fa-edit text-[12px]"></i>
                                         </a>
                                         @endif
@@ -305,8 +305,8 @@
                     </tr>
                     @empty
                     <tr class="block md:table-row">
-                        <td colspan="5" class="block md:table-cell px-6 py-12 sm:py-16 text-center bg-white md:bg-transparent rounded-2xl md:rounded-none">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F4F6FA] border border-black/5 flex items-center justify-center mx-auto mb-4">
+                        <td colspan="5" class="block md:table-cell px-6 py-12 sm:py-16 text-center bg-white md:bg-transparent rounded-lg md:rounded-none">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-md bg-[#F4F6FA] border border-black/5 flex items-center justify-center mx-auto mb-4">
                                 <i class="fa fa-user-graduate text-2xl sm:text-3xl text-[#9CA0AF]"></i>
                             </div>
                             <h6 class="text-[15px] sm:text-base font-extrabold text-[#1E2657] m-0 mb-1">No Assigned Students</h6>
@@ -379,6 +379,7 @@
         if (classFilter) classFilter.addEventListener('change', filterStudents);
         if (diagnosisFilter) diagnosisFilter.addEventListener('change', filterStudents);
         if (statusFilter) statusFilter.addEventListener('change', filterStudents);
+        if (searchInput?.value) filterStudents();
     });
 
     function resetFilters() {

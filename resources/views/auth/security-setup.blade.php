@@ -10,30 +10,31 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        :root { --primary: #4F6AF5; }
-        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
-        .btn-primary:hover { background-color: #3b54d1; border-color: #3b54d1; }
         
         /* Checklist icon sizing */
         .req-icon { width: 16px; text-align: center; }
         .checklist-container { background-color: #f8f9fa; border: 1px solid #e9ecef; }
         
         /* Input focus outline match */
-        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 0.25rem rgba(79, 106, 245, 0.25); }
     </style>
+    <link href="{{ asset('css/portal.css') }}" rel="stylesheet">
 </head>
-<body style="background: #f4f7fe; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+<body class="portal-auth">
 
-    <div class="card" style="max-width: 450px; width: 100%; border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-        <div class="card-body p-4 p-md-5">
-            <div class="text-center mb-4">
-                <div style="width: 60px; height: 60px; background: #EEF1FF; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 24px;">
+    <main class="portal-auth-card">
+        <div>
+            <div class="portal-auth-brand">
+                <span class="portal-school-mark"><img src="{{ asset('image/logo.png') }}" alt=""></span>
+                <span>Dream Achievers Learning Center</span>
+            </div>
+            <div class="mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center border rounded mb-3" style="width: 2.25rem; height: 2.25rem; color: var(--portal-accent); background: var(--portal-tint);">
                     <i class="fa fa-lock"></i>
                 </div>
-                <h4 class="fw-bold">Welcome to DALC!</h4>
-                <p class="text-muted" style="font-size: 14px;">For the security of our users, please replace your temporary password with a private one.</p>
+                <h1 class="portal-auth-title">Set a new password</h1>
+                <p class="text-muted" style="font-size: 14px;">Replace your temporary password before opening the portal.</p>
             </div>
 
             @if($errors->any())
@@ -61,10 +62,10 @@
                 @csrf
                 
                 <div class="mb-3">
-                    <label class="form-label fw-bold" style="font-size: 14px;">New Private Password</label>
+                    <label for="newPassword" class="portal-auth-field-label">New password</label>
                     <div class="input-group">
-                        <input type="password" name="password" id="newPassword" class="form-control py-2" required placeholder="Enter new password">
-                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword">
+                        <input type="password" name="password" id="newPassword" autocomplete="new-password" class="form-control py-2" required placeholder="Enter new password">
+                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword" aria-label="Toggle new password visibility">
                             <i class="fa fa-eye-slash"></i>
                         </button>
                     </div>
@@ -80,10 +81,10 @@
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label fw-bold" style="font-size: 14px;">Confirm New Password</label>
+                    <label for="confirmPassword" class="portal-auth-field-label">Confirm new password</label>
                     <div class="input-group">
-                        <input type="password" name="password_confirmation" id="confirmPassword" class="form-control py-2" required placeholder="Type it again">
-                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmPassword">
+                        <input type="password" name="password_confirmation" id="confirmPassword" autocomplete="new-password" class="form-control py-2" required placeholder="Type it again">
+                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmPassword" aria-label="Toggle confirmation password visibility">
                             <i class="fa fa-eye-slash"></i>
                         </button>
                     </div>
@@ -91,6 +92,8 @@
                     <div id="match-indicator" class="mt-2 d-none" style="font-size: 12px; font-weight: 600;">
                         <i class="fa fa-times req-icon me-1 text-danger"></i> <span class="text-danger">Passwords do not match</span>
                     </div>
+                </div>
+
                 <div class="mb-4 p-3 rounded" style="background-color: #f8f9fa; border: 1px solid #e9ecef;">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" name="agree_terms" id="agreeTerms" value="1" required>
@@ -102,17 +105,17 @@
                     </div>
                 </div>
                 
-                <button type="submit" id="submitBtn" class="btn btn-primary w-100 py-2 mb-3" style="border-radius: 8px; font-weight: 600;">
+                <button type="submit" id="submitBtn" class="btn portal-primary w-100 py-2 mb-3">
                     <i class="fa fa-shield-alt me-2"></i> Set Secure Password
                 </button>
             </form>
             
             <form method="POST" action="{{ route('logout') }}" class="text-center">
                 @csrf
-                <button type="submit" class="btn btn-link text-muted" style="text-decoration: none; font-size: 13px; font-weight: 500;">Log Out for Now</button>
+                <button type="submit" class="btn portal-secondary">Log Out for Now</button>
             </form>
         </div>
-    </div>
+    </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

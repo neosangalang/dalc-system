@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Forgot Password - Dream Achievers Learning Center</title>
@@ -23,24 +23,18 @@
     <style>
         [x-cloak] { display: none !important; }
     </style>
+    <link href="{{ asset('css/portal.css') }}" rel="stylesheet">
 </head>
-<body class="font-['Nunito'] antialiased text-gray-900">
+<body class="portal-auth font-['Nunito'] antialiased">
 
-    <div class="min-h-[100dvh] flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-[#1E2657] via-[#2E3D8F] to-[#4F6AF5] p-4 sm:p-0">
-        
-        <div class="bg-white rounded-[20px] px-8 sm:px-10 py-8 w-full max-w-[420px] shadow-[0_24px_64px_rgba(0,0,0,0.25)] relative z-10">
-            
-            <!-- Logo -->
-            <div class="w-24 h-24 mx-auto mb-2 flex items-center justify-center">
-                <img src="/image/logo.png" alt="DALC Logo" class="w-full h-full object-contain drop-shadow-sm">
-            </div>
-
-            <!-- Title -->
-            <h1 class="text-[18px] font-[800] text-[#1A1F4B] mb-2 text-center leading-[1.3]">
-                Forgot Your Password?
-            </h1>
-            <p class="text-[12px] font-medium text-[#7B8DB7] text-center mb-6 leading-relaxed">
-                Enter your registered Gmail or email address and we'll send you a secure link to reset your password.
+    <main class="portal-auth-card">
+        <div class="portal-auth-brand">
+            <span class="portal-school-mark"><img src="{{ asset('image/logo.png') }}" alt=""></span>
+            <span>Dream Achievers Learning Center</span>
+        </div>
+        <h1 class="portal-auth-title">Reset your password</h1>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Enter the email address on your account. We'll send a password reset link.
             </p>
 
             <!-- Session Status Alert -->
@@ -70,10 +64,10 @@
                     x-cloak
                     @mouseenter="paused = true"
                     @mouseleave="paused = false"
-                    x-transition:leave="transition-all ease-in-out duration-300"
+                    x-transition:leave="transition-opacity ease-in-out duration-150"
                     x-transition:leave-start="opacity-100 max-h-32 mb-4 py-2.5"
                     x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
-                    class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12px] py-2.5 px-3.5 rounded-xl mb-4 font-bold flex items-start justify-between gap-2 shadow-sm">
+                    class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12px] py-2.5 px-3.5 rounded-lg mb-4 font-bold flex items-start justify-between gap-2">
                     <div class="flex items-start gap-2">
                         <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 text-sm shrink-0"></i>
                         <span>{{ session('status') }}</span>
@@ -82,7 +76,7 @@
                         <i class="fa fa-times text-xs"></i>
                     </button>
                     <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-200 overflow-hidden">
-                        <div class="h-full bg-emerald-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+                        <div class="h-full bg-emerald-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
                     </div>
                 </div>
             @endif
@@ -114,10 +108,10 @@
                     x-cloak
                     @mouseenter="paused = true"
                     @mouseleave="paused = false"
-                    x-transition:leave="transition-all ease-in-out duration-300"
+                    x-transition:leave="transition-opacity ease-in-out duration-150"
                     x-transition:leave-start="opacity-100 max-h-32 mb-4 py-2.5"
                     x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
-                    class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-600 text-[12px] py-2.5 px-3.5 rounded-xl mb-4 font-bold flex items-start justify-between gap-2 shadow-sm">
+                    class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-600 text-[12px] py-2.5 px-3.5 rounded-lg mb-4 font-bold flex items-start justify-between gap-2">
                     <div class="flex items-start gap-2">
                         <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5 text-sm shrink-0"></i>
                         <span>{{ $errors->first() }}</span>
@@ -126,7 +120,7 @@
                         <i class="fa fa-times text-xs"></i>
                     </button>
                     <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-rose-200 overflow-hidden">
-                        <div class="h-full bg-rose-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+                        <div class="h-full bg-rose-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
                     </div>
                 </div>
             @endif
@@ -135,29 +129,28 @@
                 @csrf
 
                 <div class="mb-5">
-                    <label class="block font-bold text-[12px] text-[#1A1F4B] mb-1.5">Registered Email Address</label>
+                    <label for="email" class="portal-auth-field-label">Registered Email Address</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fa-solid fa-envelope text-xs"></i>
                         </div>
-                        <input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="e.g. yourname@gmail.com"
-                            class="w-full border-2 border-[#E8ECF8] rounded-xl pl-9 pr-3.5 py-2.5 text-[13px] outline-none transition-all focus:border-[#4F6AF5] focus:ring-4 focus:ring-[#4F6AF5]/10 font-medium">
+                        <input type="email" name="email" id="email" autocomplete="email" value="{{ old('email') }}" required autofocus placeholder="e.g. yourname@gmail.com"
+                            class="w-full min-h-11 pl-9 pr-3.5 py-2.5 text-sm">
                     </div>
                 </div>
 
                 <button type="submit" 
-                    class="w-full bg-gradient-to-br from-[#4F6AF5] to-[#3751D7] text-white rounded-xl py-2.5 px-6 font-bold text-[14px] shadow-[0_4px_16px_rgba(79,106,245,0.3)] transition-all duration-200 hover:shadow-[0_6px_20px_rgba(79,106,245,0.4)] hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer mb-4">
+                    class="w-full portal-primary rounded-lg py-2.5 px-6 font-bold text-[14px] transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer mb-4">
                     <i class="fa-solid fa-paper-plane text-[12px]"></i> Send Password Reset Link
                 </button>
 
                 <div class="text-center">
-                    <a href="{{ route('login') }}" class="text-[12px] font-extrabold text-[#7B8DB7] hover:text-[#4F6AF5] transition-colors inline-flex items-center gap-1.5">
+                    <a href="{{ route('login') }}" class="text-[12px] font-extrabold text-slate-600 hover:text-[var(--portal-accent)] transition-colors inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-arrow-left text-[10px]"></i> Return to Sign In
                     </a>
                 </div>
             </form>
-        </div>
-    </div>
+    </main>
 
     @include('components.toast-notification')
 </body>

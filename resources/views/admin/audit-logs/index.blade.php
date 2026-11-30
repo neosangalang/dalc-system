@@ -42,7 +42,7 @@
                 <span class="text-xs text-[#9CA0AF] font-bold">•</span>
                 <span class="text-xs text-[#6B7086] font-bold">Real-Time Audit Trail</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E2657] tracking-tight m-0">
+            <h1 class="portal-page-title m-0">
                 System Audit Logs
             </h1>
             <p class="text-xs sm:text-sm text-[#6B7086] font-medium mt-1 mb-0">
@@ -51,10 +51,10 @@
         </div>
 
         <div class="flex items-center gap-2.5">
-            <a href="{{ route('admin.audit-logs.export', request()->query()) }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#1E2657]/20 rounded-xl text-xs sm:text-sm font-extrabold text-[#1E2657] hover:bg-[#1E2657] hover:text-white shadow-sm transition active:scale-95">
+            <a href="{{ route('admin.audit-logs.export', request()->query()) }}" class="document-action inline-flex items-center gap-2 px-4 py-2.5 border rounded-lg text-xs sm:text-sm font-extrabold transition">
                 <i class="fa-solid fa-file-csv text-[#10B981]"></i> Export to CSV
             </a>
-            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F0F3FA] border border-[#1E2657]/20 rounded-xl text-xs sm:text-sm font-extrabold text-[#1E2657] hover:bg-[#1E2657] hover:text-white shadow-sm transition active:scale-95">
+            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F0F3FA] border border-[#1E2657]/20 rounded-lg text-xs sm:text-sm font-extrabold text-[#1E2657] hover:bg-[#1E2657] hover:text-white transition">
                 <i class="fa-solid fa-arrow-left"></i> Dashboard
             </a>
         </div>
@@ -63,10 +63,10 @@
     <!-- 2. KPI SUMMARY METRIC CARDS -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 w-full">
         <!-- Total Logged Events -->
-        <div class="bg-white border border-black/15 rounded-2xl p-4 sm:p-5 shadow-sm relative overflow-hidden group hover:border-[#3B82F6]/30 transition-all">
+        <div class="bg-white border border-black/15 rounded-lg p-4 sm:p-5 relative overflow-hidden group hover:border-[#3B82F6]/30 transition-colors">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF]">Total Interactions</span>
-                <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#3B82F6] flex items-center justify-center text-xs">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B82F6] flex items-center justify-center text-xs">
                     <i class="fa-solid fa-database"></i>
                 </div>
             </div>
@@ -76,10 +76,10 @@
         </div>
 
         <!-- Recorded Today -->
-        <div class="bg-white border border-black/15 rounded-2xl p-4 sm:p-5 shadow-sm relative overflow-hidden group hover:border-[#10B981]/30 transition-all">
+        <div class="bg-white border border-black/15 rounded-lg p-4 sm:p-5 relative overflow-hidden group hover:border-[#10B981]/30 transition-colors">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF]">Activity Today</span>
-                <div class="w-8 h-8 rounded-xl bg-emerald-50 text-[#10B981] flex items-center justify-center text-xs">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-[#10B981] flex items-center justify-center text-xs">
                     <i class="fa-solid fa-bolt"></i>
                 </div>
             </div>
@@ -89,10 +89,10 @@
         </div>
 
         <!-- Security & Auth -->
-        <div class="bg-white border border-black/15 rounded-2xl p-4 sm:p-5 shadow-sm relative overflow-hidden group hover:border-[#8B5CF6]/30 transition-all">
+        <div class="bg-white border border-black/15 rounded-lg p-4 sm:p-5 relative overflow-hidden group hover:border-[#8B5CF6]/30 transition-colors">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF]">Auth & Security</span>
-                <div class="w-8 h-8 rounded-xl bg-purple-50 text-[#8B5CF6] flex items-center justify-center text-xs">
+                <div class="w-8 h-8 rounded-lg bg-purple-50 text-[#8B5CF6] flex items-center justify-center text-xs">
                     <i class="fa-solid fa-lock"></i>
                 </div>
             </div>
@@ -102,10 +102,10 @@
         </div>
 
         <!-- Compliance & Reports -->
-        <div class="bg-white border border-black/15 rounded-2xl p-4 sm:p-5 shadow-sm relative overflow-hidden group hover:border-[#F59E0B]/30 transition-all">
+        <div class="bg-white border border-black/15 rounded-lg p-4 sm:p-5 relative overflow-hidden group hover:border-[#F59E0B]/30 transition-colors">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF]">Clinical & Compliance</span>
-                <div class="w-8 h-8 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center text-xs">
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-[#F59E0B] flex items-center justify-center text-xs">
                     <i class="fa-solid fa-clipboard-check"></i>
                 </div>
             </div>
@@ -116,7 +116,7 @@
     </div>
 
     <!-- 3. SEARCH & MULTI-PARAMETER FILTERING TOOLBAR -->
-    <div class="bg-white border border-black/15 rounded-2xl p-5 sm:p-6 shadow-sm">
+    <div class="portal-filter bg-white border border-black/15 rounded-lg p-5 sm:p-6">
         <form id="audit-filter-form" method="GET" action="{{ route('admin.audit-logs.index') }}" class="space-y-4">
             
             <!-- Quick Date Preset Buttons -->
@@ -153,7 +153,7 @@
                         <i class="fa-solid fa-magnifying-glass mr-1"></i> Global Search
                     </label>
                     <div class="relative">
-                        <input type="text" id="filter_search" name="search" value="{{ request('search') }}" placeholder="User, username, IP, target ID..." class="w-full bg-[#F8F9FD] border border-black/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] placeholder-[#9CA0AF] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
+                        <input type="text" id="filter_search" name="search" value="{{ request('search') }}" placeholder="User, username, IP, target ID..." class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] placeholder-[#9CA0AF] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
                     </div>
                 </div>
 
@@ -162,7 +162,7 @@
                     <label for="filter_student_name" class="block text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] mb-1.5">
                         <i class="fa-solid fa-user-graduate mr-1"></i> Student Name
                     </label>
-                    <input type="text" id="filter_student_name" name="student_name" value="{{ request('student_name') }}" placeholder="Search learner..." class="w-full bg-[#F8F9FD] border border-black/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] placeholder-[#9CA0AF] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
+                    <input type="text" id="filter_student_name" name="student_name" value="{{ request('student_name') }}" placeholder="Search learner..." class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] placeholder-[#9CA0AF] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
                 </div>
 
                 <!-- 3. User Role Filter (2 cols) -->
@@ -170,7 +170,7 @@
                     <label for="filter_role" class="block text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] mb-1.5">
                         <i class="fa-solid fa-user-tag mr-1"></i> User Role
                     </label>
-                    <select id="filter_role" name="role" class="w-full bg-[#F8F9FD] border border-black/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
+                    <select id="filter_role" name="role" class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
                         <option value="">All Roles</option>
                         @foreach($availableRoles as $roleKey => $roleLabel)
                             <option value="{{ $roleKey }}" {{ request('role') === $roleKey ? 'selected' : '' }}>{{ $roleLabel }}</option>
@@ -183,7 +183,7 @@
                     <label for="filter_action_type" class="block text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] mb-1.5">
                         <i class="fa-solid fa-list-check mr-1"></i> Action Executed
                     </label>
-                    <select id="filter_action_type" name="action_type" class="w-full bg-[#F8F9FD] border border-black/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
+                    <select id="filter_action_type" name="action_type" class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
                         <option value="">All Actions</option>
                         @foreach($availableActionTypes as $actionKey => $actionLabel)
                             <option value="{{ $actionKey }}" {{ request('action_type') === $actionKey ? 'selected' : '' }}>{{ $actionLabel }}</option>
@@ -196,11 +196,11 @@
                     <label class="block text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] mb-1.5">
                         <i class="fa-solid fa-calendar mr-1"></i> Date From
                     </label>
-                    <input type="date" id="filter_start_date" name="start_date" value="{{ request('start_date') }}" class="w-full bg-[#F8F9FD] border border-black/15 rounded-xl px-3 py-2 text-xs font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] outline-none">
+                    <input type="date" id="filter_start_date" name="start_date" value="{{ request('start_date') }}" class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3 py-2 text-xs font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] outline-none">
                 </div>
 
                 <div class="lg:col-span-1">
-                    <button type="submit" class="w-full h-[42px] bg-[#1E2657] text-white rounded-xl text-xs font-extrabold hover:bg-[#2E3D8F] shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+                    <button type="submit" class="portal-primary w-full h-[42px] rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-filter"></i> Apply
                     </button>
                 </div>
@@ -210,7 +210,7 @@
     </div>
 
     <!-- 4. AUDIT TRAIL LOGS TABLE / FEED -->
-    <div class="bg-white border border-black/15 rounded-2xl shadow-sm overflow-hidden">
+    <div data-tone="slate" class="portal-panel bg-white border border-black/15 rounded-lg overflow-hidden">
         
         <!-- Table Header Bar -->
         <div class="p-4 sm:p-5 border-b border-black/10 bg-[#F8F9FD] flex flex-wrap items-center justify-between gap-3">
@@ -230,21 +230,21 @@
         @if($logs->isEmpty())
             <!-- Empty State -->
             <div class="text-center py-16 px-6">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 text-[#3B82F6] mb-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-lg bg-blue-50 text-[#3B82F6] mb-4">
                     <i class="fa-solid fa-clipboard-question text-2xl"></i>
                 </div>
                 <h3 class="text-base font-extrabold text-[#1E2657] mb-1">No Audit Records Found</h3>
                 <p class="text-xs sm:text-sm text-[#6B7086] max-w-md mx-auto mb-4">
                     No activity logs match your active search filters or date range parameters. Try adjusting your query or resetting filters.
                 </p>
-                <a href="{{ route('admin.audit-logs.index') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-[#1E2657] text-white rounded-xl text-xs font-bold shadow hover:bg-[#2E3D8F] transition">
+                <a href="{{ route('admin.audit-logs.index') }}" class="portal-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition">
                     <i class="fa-solid fa-rotate-left"></i> View All Audit Logs
                 </a>
             </div>
         @else
             <!-- Desktop Table View -->
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+                <table class="portal-table w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-black/10 bg-slate-50/50 text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-wider">
                             <th class="py-3 px-4 sm:px-5">Timestamp</th>
@@ -302,7 +302,7 @@
                                 <!-- 2. User Details (Name, Username, Role) -->
                                 <td class="py-3.5 px-4 align-top">
                                     <div class="flex items-start gap-2.5">
-                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#1E2657] to-[#12163A] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
+                                        <div class="w-8 h-8 rounded-md text-white flex items-center justify-center font-black text-xs shrink-0 bg-[#1E2657]">
                                             {{ strtoupper(substr($log->user_name ?? 'U', 0, 1)) }}
                                         </div>
                                         <div class="min-w-0">
@@ -382,7 +382,7 @@
                                         'ip_address' => $log->ip_address ?? '127.0.0.1',
                                         'user_agent' => $log->user_agent ?? 'N/A',
                                         'details' => $log->details ?? 'None'
-                                    ]) }})" class="w-8 h-8 rounded-xl bg-slate-100 text-[#1E2657] hover:bg-[#1E2657] hover:text-white transition flex items-center justify-center shadow-xs cursor-pointer active:scale-95" title="Inspect Full Event Metadata">
+                                    ]) }})" class="w-8 h-8 rounded-lg bg-slate-100 text-[#1E2657] hover:bg-[#1E2657] hover:text-white transition flex items-center justify-center cursor-pointer" title="Inspect Full Event Metadata">
                                         <i class="fa-solid fa-eye text-xs"></i>
                                     </button>
                                 </td>
@@ -407,14 +407,14 @@
     </div>
 
     <!-- 5. EVENT DETAILS METADATA MODAL -->
-    <div x-show="detailModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" @keydown.escape.window="detailModalOpen = false">
+    <div x-show="detailModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" @keydown.escape.window="detailModalOpen = false">
         
-        <div class="bg-white rounded-3xl shadow-2xl border border-black/15 max-w-xl w-full overflow-hidden" @click.away="detailModalOpen = false">
+        <div class="bg-white rounded-lg border border-black/15 max-w-xl w-full overflow-hidden" @click.away="detailModalOpen = false">
             
             <!-- Modal Header -->
-            <div class="p-5 sm:p-6 bg-gradient-to-r from-[#1E2657] to-[#2E3D8F] text-white flex items-center justify-between">
+            <div class="p-5 sm:p-6 text-white flex items-center justify-between bg-[#1E2657]">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white text-base">
+                    <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white text-base">
                         <i class="fa-solid fa-fingerprint"></i>
                     </div>
                     <div>
@@ -422,7 +422,7 @@
                         <span class="text-xs text-blue-200 font-semibold" x-text="'Log Event ID #' + (selectedLog ? selectedLog.id : '')"></span>
                     </div>
                 </div>
-                <button type="button" @click="detailModalOpen = false" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+                <button type="button" @click="detailModalOpen = false" class="portal-row-action w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -433,7 +433,7 @@
                 <template x-if="selectedLog">
                     <div class="space-y-4">
                         <!-- Action Summary Banner -->
-                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+                        <div class="p-4 rounded-lg bg-blue-50/70 border border-blue-100 flex items-center justify-between">
                             <div>
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#3B82F6] block mb-0.5">Action Executed</span>
                                 <span class="text-base font-black text-[#1E2657]" x-text="selectedLog.action"></span>
@@ -442,7 +442,7 @@
                         </div>
 
                         <!-- User & Role Info -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-2">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] m-0">Actor Credentials</h4>
                             <div class="grid grid-cols-2 gap-3 pt-1">
                                 <div>
@@ -465,7 +465,7 @@
                         </div>
 
                         <!-- Target Record Metadata -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-2">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] m-0">Target Record Metadata</h4>
                             <div class="grid grid-cols-2 gap-3 pt-1">
                                 <div>
@@ -484,13 +484,13 @@
                         </div>
 
                         <!-- Narrative Details / Context -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] m-0">Activity Narrative</h4>
                             <p class="text-xs text-[#1E2657] font-medium leading-relaxed m-0 pt-1" x-text="selectedLog.details"></p>
                         </div>
 
                         <!-- Security & Device Fingerprint -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-2">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] m-0">Network & Security Fingerprint</h4>
                             <div class="space-y-2 pt-1 font-mono text-xs">
                                 <div>
@@ -499,7 +499,7 @@
                                 </div>
                                 <div>
                                     <span class="text-[11px] text-[#6B7086] font-sans block">User Agent (Browser/Client):</span>
-                                    <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-[11px] text-slate-700 break-all" x-text="selectedLog.user_agent"></div>
+                                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-[11px] text-slate-700 break-all" x-text="selectedLog.user_agent"></div>
                                 </div>
                             </div>
                         </div>
@@ -510,7 +510,7 @@
 
             <!-- Modal Footer -->
             <div class="p-4 sm:p-5 bg-slate-50 border-t border-black/10 flex justify-end">
-                <button type="button" @click="detailModalOpen = false" class="px-5 py-2.5 bg-[#1E2657] text-white rounded-xl text-xs font-extrabold hover:bg-[#2E3D8F] shadow transition cursor-pointer">
+                <button type="button" @click="detailModalOpen = false" class="portal-primary px-5 py-2.5 rounded-lg text-xs font-extrabold transition cursor-pointer">
                     Close Inspector
                 </button>
             </div>

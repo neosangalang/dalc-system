@@ -82,12 +82,8 @@ class GuardianController extends Controller
             } catch (\Throwable $e) {}
         }
 
-        $newAnnouncementsCount = 0;
-        if ($lastSeen) {
-            $newAnnouncementsCount = Announcement::where('created_at', '>', $lastSeen)->count();
-        } else {
-            $newAnnouncementsCount = Announcement::where('created_at', '>', $user->created_at ?? now()->subDays(3))->count();
-        }
+        $seenAnnouncementsAt = $lastSeen ?: ($user->created_at ?? now()->subDays(3));
+        $newAnnouncementsCount = Announcement::where('created_at', '>', $seenAnnouncementsAt)->count();
 
         list($activeChild, $myChildren) = $this->getActiveChildData();
 
@@ -95,7 +91,7 @@ class GuardianController extends Controller
         $unreadIepCommentsCount = 0;
 
         if (!$activeChild) {
-            return view('guardian.dashboard', compact('myChildren', 'activeChild', 'featuredAnnouncements', 'newAnnouncementsCount', 'unreadIepCommentsCount'));
+            return view('guardian.dashboard', compact('myChildren', 'activeChild', 'featuredAnnouncements', 'newAnnouncementsCount', 'seenAnnouncementsAt', 'unreadIepCommentsCount'));
         }
 
         $activeGoals = IepGoal::with('student')
@@ -202,6 +198,7 @@ class GuardianController extends Controller
             'homeActivities',
             'featuredAnnouncements', 
             'newAnnouncementsCount', 
+            'seenAnnouncementsAt',
             'unreadIepCommentsCount'
         ));
     }

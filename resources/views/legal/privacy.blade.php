@@ -21,25 +21,27 @@
             body { background: #ffffff !important; }
         }
     </style>
+    <link href="{{ asset('css/portal.css') }}" rel="stylesheet">
 </head>
-<body class="bg-white text-gray-900 min-h-screen">
+<body class="portal-shell min-h-screen">
 
     <!-- Simple Top Bar -->
-    <header class="no-print border-b border-gray-200 bg-white sticky top-0 z-30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-            <div class="flex items-center gap-2">
+    <header class="no-print border-t-2 border-t-[var(--portal-accent)] border-b border-slate-200 bg-white sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 min-h-16 py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="portal-school-mark"><img src="{{ asset('image/logo.png') }}" alt=""></span>
                 <span class="font-extrabold text-sm text-gray-900">Dream Achievers Learning Center</span>
             </div>
-            <div class="flex items-center gap-3">
-                <button onclick="window.print()" class="text-xs font-semibold px-3 py-1.5 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+            <div class="flex shrink-0 items-center gap-2">
+                <button onclick="window.print()" class="document-action inline-flex items-center px-2.5 sm:px-3 text-xs font-semibold transition-colors">
                     <i class="fa fa-print mr-1"></i> Print
                 </button>
                 @if(Auth::check())
-                    <a href="{{ route(strtolower(Auth::user()->role) . '.dashboard') }}" class="text-xs font-semibold px-3 py-1.5 text-white bg-gray-900 hover:bg-black rounded-lg transition">
+                    <a href="{{ route(strtolower(Auth::user()->role) . '.dashboard') }}" class="portal-secondary text-xs font-semibold px-2.5 py-2">
                         Back to Dashboard
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-xs font-semibold px-3 py-1.5 text-white bg-gray-900 hover:bg-black rounded-lg transition">
+                    <a href="{{ route('login') }}" class="portal-secondary text-xs font-semibold px-2.5 py-2">
                         Login
                     </a>
                 @endif
@@ -48,7 +50,7 @@
     </header>
 
     <!-- Main Plain White Document -->
-    <main class="max-w-4xl mx-auto px-6 sm:px-12 py-10 bg-white">
+    <main class="w-full max-w-4xl mx-auto mt-4 sm:mt-6 px-4 sm:px-8 py-6 bg-white border border-slate-200 rounded-lg">
         @include('legal.privacy-content')
     </main>
 

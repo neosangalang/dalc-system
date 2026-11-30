@@ -1,0 +1,71 @@
+[33m082938c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m HEAD@{0}: reset: moving to 082938c
+[33mae7ef5d[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{1}: reset: moving to HEAD
+[33mae7ef5d[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{2}: commit: feat: implement 5-year post-graduation data retention protocol and automated purge
+[33m44f2d1e[m HEAD@{3}: commit: feat(ai): add contextual hallucination warning banners and UI validation tagging
+[33m1d6c7c2[m HEAD@{4}: reset: moving to 1d6c7c2
+[33m1d6c7c2[m HEAD@{5}: reset: moving to 1d6c7c2
+[33mec203ec[m HEAD@{6}: commit: feat: implement 5-year post-graduation data retention purge protocol
+[33m1d6c7c2[m HEAD@{7}: commit: feat: add Real-Time Audit Logs module, user_activity_logs tracking, and Multi-Year Historical Views comparison
+[33m93ac29c[m HEAD@{8}: commit: Remove draft status indicator badge from daily log quick notes
+[33m0752753[m HEAD@{9}: commit: Remove comments from teacher report viewing modal and update favicons
+[33m86143ec[m HEAD@{10}: commit: Add persistent quick notes storage per student and date with auto-save draft system
+[33md03732c[m HEAD@{11}: commit: fix(upload): increase upload size to 64MB and resolve guardian child dropdown clipping
+[33m405a41d[m HEAD@{12}: commit: fix(accounts): refine guardian accounts UI, layout proportions, and MFA toggle in user management
+[33m0b063b3[m HEAD@{13}: commit: fix(accounts): eliminate UI layout glitch and section flicker in user management
+[33m3339807[m HEAD@{14}: commit: Enforce strict 11-digit Philippine mobile format and smart paste sanitizer
+[33m28ebb1a[m HEAD@{15}: commit: Implement dynamic real-time validation and input sanitization for names and contact numbers
+[33m2c3484f[m HEAD@{16}: commit: fix(comments): modernize thread UI, eliminate duplication and latency, and route daily notifications to home activities
+[33m7ef64fc[m HEAD@{17}: commit: feat(archive): implement quarterly daily report cleanup and year-end teacher daily log purging with 2FA confirmation
+[33m6156b32[m HEAD@{18}: commit: feat(validation): enhance data validation, boundary rules, and form requests across core modules
+[33m3e52a71[m HEAD@{19}: commit: Update teacher announcements date selector and filter to match guardian portal
+[33m95b7415[m HEAD@{20}: commit: fix(iep): preserve student and goal open state when saving progress
+[33md95b09d[m HEAD@{21}: commit: feat(reports): preserve teacher original draft as revision baseline and display in revise view
+[33mfae8c1a[m HEAD@{22}: commit: Update announcements date selector to match Daily Reports style and show only specified date
+[33m850d420[m HEAD@{23}: commit: Add announcement date filter and sort for guardians; remove IEP goals and daily reports sections from guardian dashboard
+[33m0043abe[m HEAD@{24}: commit: minimal change
+[33m90fdd16[m HEAD@{25}: commit: Add password visibility toggle on login and specific destination routing for notifications
+[33m5aaff33[m HEAD@{26}: commit: Simplify instructions to layman terms and relocate announcements to system modules
+[33m3a61b38[m HEAD@{27}: commit: feat(accounts,daily-logs): add custom modal for account deletion and refine daily log date navigation
+[33m84733ae[m HEAD@{28}: commit: feat(daily-logs): restore formal documentation UI and apply guardian-style archive date sorting
+[33m185bfce[m HEAD@{29}: pull origin main: Fast-forward
+[33m082938c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m HEAD@{30}: commit: feat: make action confirmations, mistakes, and error notifications dynamic with auto-dismiss
+[33m0ccbd64[m HEAD@{31}: commit: revert(guardian): restore original portal quick links UI and report quarter dropdown functionality
+[33m1de2bb7[m HEAD@{32}: commit: feat(ui): add dynamic auto-dismissing action alert notifications
+[33m0b410cd[m HEAD@{33}: reset: moving to 0b410cd
+[33m0b410cd[m HEAD@{36}: reset: moving to 0b410cd
+[33m0b410cd[m HEAD@{38}: reset: moving to 0b410cd
+[33m0b410cd[m HEAD@{40}: commit: feat(auth): add dynamic confirmation modal and AJAX toggle for guardian MFA
+[33m50ca6df[m HEAD@{41}: commit: fix(ui): fix off-screen modal positioning on desktop across accounts, students, and iep modules
+[33m175d8b0[m HEAD@{42}: reset: moving to 175d8b0
+[33m175d8b0[m HEAD@{44}: commit: feat(auth): make MFA optional for guardian accounts with admin and teacher toggle
+[33m43c5149[m HEAD@{45}: commit: Align Teacher and Guardian dashboard layout with Admin dashboard
+[33m4b6c1d9[m HEAD@{46}: commit: Remove mobile bottom navigation bar layout
+[33m6e80514[m HEAD@{47}: commit: Enhance mobile-native UX: bottom sheet modals, touch ergonomics, and responsive fixes
+[33ma7c8787[m HEAD@{48}: commit: Ensure only approved Daily Reports and home recommendations notify and appear for guardians
+[33me323544[m HEAD@{49}: commit: fix(ai): simplify daily log AI prompt for precise and natural phrasing
+[33m3879a12[m HEAD@{50}: commit: feat(legal): remove AI SPED ethics policy section, routes, and layout references
+[33mb3e2854[m HEAD@{51}: commit: Improve AI output quality: eliminate hallucinations, enforce SMART precision, and provide sustainable recommendations
+[33m748fecb[m HEAD@{52}: commit: Remove complex sections from Privacy Policy, simplify to plain document with popup modal
+[33m14bb521[m HEAD@{53}: commit: Simplify Terms and Conditions to plain document and add popup modal when clicked
+[33m73cc0f1[m HEAD@{54}: commit: Update Terms and Conditions and Privacy Policy based on institutional PDF
+[33m39160b0[m HEAD@{55}: commit: feat(legal): adapt user-based Terms and Conditions for guardians and school personnel
+[33mc122e83[m HEAD@{56}: commit: Fix guardian account deletion tab retention and add unified guardian email notifications
+[33m140848c[m HEAD@{57}: reset: moving to 140848c
+[33m140848c[m HEAD@{59}: commit: feat: implement institutional terms of use, privacy policy (RA 10173), AI clinical disclaimers, and parental consent
+[33m852fe74[m HEAD@{60}: commit: Fix academic calendar dates visibility and refactor view logic
+[33m4f09e7f[m HEAD@{61}: commit: Fix Alpine x-data syntax spillage by moving calendar manager to a dedicated script function
+[33mb6a729d[m HEAD@{62}: commit: Enhance academic year confirmation with CONFIRM typing, enable direct formal documentation, and lock inputs when no student is selected
+[33m0060404[m HEAD@{63}: commit: feat: filter reports strictly by activity date, integrate archive date selector, and simplify daily report UI
+[33m5c8dbba[m HEAD@{64}: reset: moving to 5c8dbba
+[33m5c8dbba[m HEAD@{66}: commit: fix: resolve broken highlight photo in guardian view and make layout responsive on mobile and PC
+[33m92f00e6[m HEAD@{67}: commit: feat: synchronize daily reports and daily logs with unified comments and deduplication
+[33md64f25c[m HEAD@{68}: commit: Add announcement module permission and enlargeable report observation photo preview for teacher and guardian
+[33m35f465d[m HEAD@{69}: commit: feat: make re-enroll student selector searchable with archived-only filter and show guardian contact details on student profile
+[33m0b14d81[m HEAD@{70}: commit: docs: add modular guides (SECURITY, DESIGN_SYSTEM, ARCHITECTURE, AGENTS) and fix mermaid syntax
+[33me11ad5f[m HEAD@{71}: commit: docs: add comprehensive system documentation and update project README
+[33m8680ac0[m HEAD@{72}: reset: moving to 8680ac0
+[33m8680ac0[m HEAD@{73}: commit: feat: preview re-enrollment snapshot documents and decouple cloned files from archive
+[33m4765243[m HEAD@{74}: commit: Initialize fresh IEP upon student re-enrollment and preserve historical archives
+[33mf750bfc[m HEAD@{75}: commit: feat: archive non-daily reports during archive run, defer student document deletion to save changes, and lock archived students from editing
+[33mbc479e3[m HEAD@{76}: commit: feat: auto-prefix SY in school year creation, scope IEP view to selected student, and default goal cards to collapsed accordion
+[33m8d27586[m HEAD@{77}: commit: feat: add school year dropdown switcher and years-o

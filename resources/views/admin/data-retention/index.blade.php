@@ -4,6 +4,8 @@
 
 @section('content')
 
+<h1 class="portal-page-title mb-4 max-w-[1200px] mx-auto">Data Retention</h1>
+
 <div x-data="{ 
     activeTab: 'eligible',
     showPurgeModal: {{ ($errors->has('one_time_password') || $errors->has('confirmation')) ? 'true' : 'false' }},
@@ -21,24 +23,24 @@
 
     <!-- NAVIGATION TABS -->
     <div class="flex items-center gap-2 border-b border-black/10 pb-3">
-        <a href="{{ route('admin.archive.index') }}" class="px-4 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold text-[#6B7086] hover:text-[#1E2657] hover:bg-[#F0F3FA] transition flex items-center gap-2">
+        <a href="{{ route('admin.archive.index') }}" class="px-4 py-2 rounded-lg text-xs sm:text-[13px] font-extrabold text-[#6B7086] hover:text-[#1E2657] hover:bg-[#F0F3FA] transition flex items-center gap-2">
             <i class="fa fa-box-archive"></i>
             <span>Year-End Archiving</span>
         </a>
-        <a href="{{ route('admin.data-retention.index') }}" class="px-4 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold bg-[#1E2657] text-white shadow-sm flex items-center gap-2">
+        <a href="{{ route('admin.data-retention.index') }}" class="portal-primary px-4 py-2 rounded-lg text-xs sm:text-[13px] font-extrabold flex items-center gap-2">
             <i class="fa fa-clock-rotate-left text-rose-400"></i>
             <span>5-Year Data Retention & Purge</span>
             @if($eligibleCount > 0)
-                <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-black animate-pulse">{{ $eligibleCount }}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-black">{{ $eligibleCount }}</span>
             @endif
         </a>
     </div>
 
     <!-- MAIN HEADER -->
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 p-5 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="bg-white rounded-lg border border-black/15 p-5 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-xl shrink-0 shadow-sm">
+                <div class="w-12 h-12 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-xl shrink-0">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
                 <div>
@@ -55,7 +57,7 @@
             <!-- Dry Run Simulation Button -->
             <form action="{{ route('admin.data-retention.dry-run') }}" method="POST" class="m-0 flex-1 sm:flex-initial">
                 @csrf
-                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 text-xs sm:text-[13px] font-extrabold hover:bg-sky-100 transition shadow-sm active:scale-95">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-sky-300 bg-sky-50 text-sky-800 text-xs sm:text-[13px] font-extrabold hover:bg-sky-100 transition">
                     <i class="fa-solid fa-flask"></i>
                     <span>Run Dry-Run Simulation</span>
                 </button>
@@ -64,7 +66,7 @@
             <!-- Execute Purge Button -->
             <button type="button" 
                     @click="showPurgeModal = true" 
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-[13px] font-extrabold transition shadow-sm active:scale-95 {{ $eligibleCount === 0 ? 'opacity-60 cursor-not-allowed' : '' }}"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-[13px] font-extrabold transition {{ $eligibleCount === 0 ? 'opacity-60 cursor-not-allowed' : '' }}"
                     {{ $eligibleCount === 0 ? 'disabled' : '' }}>
                 <i class="fa-solid fa-trash-can"></i>
                 <span>Execute Permanent Purge ({{ $eligibleCount }})</span>
@@ -75,7 +77,7 @@
     <!-- STAT METRICS CARDS -->
     <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <!-- Retention Period -->
-        <div class="bg-white rounded-2xl p-4 border border-black/15 shadow-sm">
+        <div class="bg-white rounded-lg p-4 border border-black/15">
             <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#6B7086]">Retention Policy</span>
             <div class="mt-2 flex items-baseline gap-1">
                 <span class="text-2xl font-black text-[#1E2657]">{{ $retentionYears }}</span>
@@ -85,7 +87,7 @@
         </div>
 
         <!-- Cutoff Date -->
-        <div class="bg-white rounded-2xl p-4 border border-black/15 shadow-sm">
+        <div class="bg-white rounded-lg p-4 border border-black/15">
             <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#6B7086]">Retention Cutoff</span>
             <div class="mt-2">
                 <span class="text-sm sm:text-base font-black text-[#1E2657]">{{ $cutoffDate->format('M j, Y') }}</span>
@@ -94,7 +96,7 @@
         </div>
 
         <!-- Eligible for Purge -->
-        <div class="bg-white rounded-2xl p-4 border {{ $eligibleCount > 0 ? 'border-rose-300 bg-rose-50/40' : 'border-black/15' }} shadow-sm">
+        <div class="bg-white rounded-lg p-4 border {{ $eligibleCount > 0 ? 'border-rose-300 bg-rose-50/40' : 'border-black/15' }}">
             <span class="block text-[10px] font-extrabold uppercase tracking-widest {{ $eligibleCount > 0 ? 'text-rose-700' : 'text-[#6B7086]' }}">Eligible Records</span>
             <div class="mt-2 flex items-baseline gap-1">
                 <span class="text-2xl font-black {{ $eligibleCount > 0 ? 'text-rose-600' : 'text-[#1E2657]' }}">{{ $eligibleCount }}</span>
@@ -106,7 +108,7 @@
         </div>
 
         <!-- Protected by Legal Hold -->
-        <div class="bg-white rounded-2xl p-4 border {{ $legalHoldCount > 0 ? 'border-amber-300 bg-amber-50/30' : 'border-black/15' }} shadow-sm">
+        <div class="bg-white rounded-lg p-4 border {{ $legalHoldCount > 0 ? 'border-amber-300 bg-amber-50/30' : 'border-black/15' }}">
             <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#6B7086]">Active Legal Holds</span>
             <div class="mt-2 flex items-baseline gap-1">
                 <span class="text-2xl font-black {{ $legalHoldCount > 0 ? 'text-amber-700' : 'text-[#1E2657]' }}">{{ $legalHoldCount }}</span>
@@ -116,7 +118,7 @@
         </div>
 
         <!-- Last Purge Execution -->
-        <div class="col-span-2 sm:col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-black/15 shadow-sm">
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 bg-white rounded-lg p-4 border border-black/15">
             <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#6B7086]">Last Purge Date</span>
             <div class="mt-2">
                 <span class="text-xs sm:text-[13px] font-black text-[#1E2657]">
@@ -132,7 +134,7 @@
     <!-- SIMULATION / PURGE RESULT CALLOUT -->
     @if(session('simulation_results'))
         @php $sim = session('simulation_results'); @endphp
-        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="bg-sky-50 border border-sky-300 rounded-lg p-5 space-y-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2 text-sky-900 font-black text-sm">
                     <i class="fa-solid fa-circle-check text-sky-600 text-base"></i>
@@ -144,27 +146,27 @@
                 A permanent purge execution right now would affect <strong>{{ $sim['total_students_processed'] }} student record(s)</strong> and permanently unlink <strong>{{ $sim['files_deleted'] }} physical file(s)</strong>.
             </p>
             <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-2 border-t border-sky-200 text-center">
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">Snapshots</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['archived_snapshots_deleted'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">Documents</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['documents_deleted'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">Reports</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['reports_deleted'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">Daily Logs</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['daily_logs_deleted'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">IEP Goals</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['iep_goals_deleted'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-white/70">
+                <div class="p-2 rounded-lg bg-white/70">
                     <span class="block text-[10px] font-bold text-sky-700 uppercase">Physical Files</span>
                     <span class="text-sm font-black text-sky-900">{{ $sim['files_deleted'] }}</span>
                 </div>
@@ -174,7 +176,7 @@
 
     @if(session('purge_results'))
         @php $purgeRes = session('purge_results'); @endphp
-        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="bg-rose-50 border border-rose-300 rounded-lg p-5 space-y-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2 text-rose-900 font-black text-sm">
                     <i class="fa-solid fa-triangle-exclamation text-rose-600 text-base"></i>
@@ -189,9 +191,9 @@
     @endif
 
     <!-- SAFETY MEASURES CALLOUT BANNER -->
-    <div class="bg-white rounded-2xl border border-black/15 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div class="bg-white rounded-lg border border-black/15 p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#1E2657]/10 text-[#1E2657] flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-9 h-9 rounded-lg bg-[#1E2657]/10 text-[#1E2657] flex items-center justify-center shrink-0 mt-0.5">
                 <i class="fa-solid fa-lock text-sm"></i>
             </div>
             <div>
@@ -205,14 +207,14 @@
         </div>
         <div class="shrink-0 flex items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 Daily Scheduler Active
             </span>
         </div>
     </div>
 
     <!-- PREVIEW TABS CONTAINER -->
-    <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
+    <div class="bg-white rounded-lg border border-black/15 overflow-hidden">
         
         <!-- Tab Navigation Header -->
         <div class="px-5 pt-4 border-b border-black/10 flex items-center gap-3 overflow-x-auto">
@@ -254,14 +256,14 @@
             </div>
 
             @if($eligibleStudents->isEmpty())
-                <div class="text-center py-12 px-4 rounded-xl bg-slate-50 border border-dashed border-black/10">
+                <div class="text-center py-12 px-4 rounded-lg bg-slate-50 border border-dashed border-black/10">
                     <i class="fa-solid fa-circle-check text-4xl text-emerald-500 mb-3"></i>
                     <h4 class="text-sm font-extrabold text-[#1E2657] m-0">No Expired Records</h4>
                     <p class="text-xs text-[#6B7086] mt-1 mb-0">All graduated and archived student records are within the mandatory {{ $retentionYears }}-year retention window.</p>
                 </div>
             @else
                 <div class="overflow-x-auto -mx-5 sm:-mx-6">
-                    <table class="w-full text-left text-xs border-collapse">
+                    <table class="portal-table w-full text-left text-xs border-collapse">
                         <thead>
                             <tr class="bg-[#F8F9FD] border-y border-black/10 text-[#6B7086] uppercase tracking-wider font-extrabold text-[10px]">
                                 <th class="py-3 px-4 sm:px-6">Student Profile</th>
@@ -281,7 +283,7 @@
                                 <tr class="hover:bg-slate-50/70 transition">
                                     <td class="py-3.5 px-4 sm:px-6 font-extrabold text-[#1E2657]">
                                         <div class="flex items-center gap-2.5">
-                                            <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-black text-xs shrink-0">
+                                            <div class="w-8 h-8 rounded-md bg-rose-100 text-rose-700 flex items-center justify-center font-black text-xs shrink-0">
                                                 {{ strtoupper(substr($st->first_name, 0, 1)) }}
                                             </div>
                                             <div>
@@ -318,7 +320,7 @@
                                     <td class="py-3.5 px-4 sm:px-6 text-right">
                                         <button type="button" 
                                                 @click="openHoldModal({ id: {{ $st->id }}, name: '{{ addslashes($st->first_name . ' ' . $st->last_name) }}', legal_hold_reason: '' }, true)"
-                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 font-extrabold text-[11px] transition shadow-xs">
+                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 font-extrabold text-[11px] transition">
                                             <i class="fa-solid fa-gavel"></i>
                                             <span>Place Legal Hold</span>
                                         </button>
@@ -338,14 +340,14 @@
             </p>
 
             @if($upcomingStudents->isEmpty())
-                <div class="text-center py-12 px-4 rounded-xl bg-slate-50 border border-dashed border-black/10">
+                <div class="text-center py-12 px-4 rounded-lg bg-slate-50 border border-dashed border-black/10">
                     <i class="fa-solid fa-calendar-check text-4xl text-[#3B82F6] mb-3"></i>
                     <h4 class="text-sm font-extrabold text-[#1E2657] m-0">No Imminent Expirations</h4>
                     <p class="text-xs text-[#6B7086] mt-1 mb-0">No archived or graduated records are reaching expiration within the next 180 days.</p>
                 </div>
             @else
                 <div class="overflow-x-auto -mx-5 sm:-mx-6">
-                    <table class="w-full text-left text-xs border-collapse">
+                    <table class="portal-table w-full text-left text-xs border-collapse">
                         <thead>
                             <tr class="bg-[#F8F9FD] border-y border-black/10 text-[#6B7086] uppercase tracking-wider font-extrabold text-[10px]">
                                 <th class="py-3 px-4 sm:px-6">Student Profile</th>
@@ -389,7 +391,7 @@
                                     <td class="py-3.5 px-4 sm:px-6 text-right">
                                         <button type="button" 
                                                 @click="openHoldModal({ id: {{ $st->id }}, name: '{{ addslashes($st->first_name . ' ' . $st->last_name) }}', legal_hold_reason: '' }, true)"
-                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 font-extrabold text-[11px] transition shadow-xs">
+                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 font-extrabold text-[11px] transition">
                                             <i class="fa-solid fa-gavel"></i>
                                             <span>Place Legal Hold</span>
                                         </button>
@@ -409,14 +411,14 @@
             </p>
 
             @if($legalHolds->isEmpty())
-                <div class="text-center py-12 px-4 rounded-xl bg-slate-50 border border-dashed border-black/10">
+                <div class="text-center py-12 px-4 rounded-lg bg-slate-50 border border-dashed border-black/10">
                     <i class="fa-solid fa-scale-balanced text-4xl text-[#6B7086] mb-3"></i>
                     <h4 class="text-sm font-extrabold text-[#1E2657] m-0">No Active Legal Holds</h4>
                     <p class="text-xs text-[#6B7086] mt-1 mb-0">No student records are currently held under litigation, audit, or mandatory retention orders.</p>
                 </div>
             @else
                 <div class="overflow-x-auto -mx-5 sm:-mx-6">
-                    <table class="w-full text-left text-xs border-collapse">
+                    <table class="portal-table w-full text-left text-xs border-collapse">
                         <thead>
                             <tr class="bg-[#F8F9FD] border-y border-black/10 text-[#6B7086] uppercase tracking-wider font-extrabold text-[10px]">
                                 <th class="py-3 px-4 sm:px-6">Protected Student</th>
@@ -456,7 +458,7 @@
                                     <td class="py-3.5 px-4 sm:px-6 text-right">
                                         <button type="button" 
                                                 @click="openHoldModal({ id: {{ $st->id }}, name: '{{ addslashes($st->first_name . ' ' . $st->last_name) }}', legal_hold_reason: '{{ addslashes($st->legal_hold_reason ?? '') }}' }, false)"
-                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-extrabold text-[11px] transition shadow-xs">
+                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-extrabold text-[11px] transition">
                                             <i class="fa-solid fa-unlock"></i>
                                             <span>Release Hold</span>
                                         </button>
@@ -474,14 +476,14 @@
     <!-- 2FA CONFIRMATION MODAL FOR LIVE PURGE -->
     <div x-show="showPurgeModal" 
          x-cloak 
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60"
          @keydown.escape.window="showPurgeModal = false">
         
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-6 border border-black/10 relative"
+        <div class="bg-white rounded-lg max-w-md w-full p-6 sm:p-8 space-y-6 border border-black/10 relative"
              @click.away="showPurgeModal = false">
             
             <div class="text-center">
-                <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-3xl border border-rose-300">
+                <div class="w-16 h-16 rounded-md bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-3xl border border-rose-300">
                     <i class="fa-solid fa-fire"></i>
                 </div>
                 <h4 class="text-xl font-black text-[#1E2657] m-0">Permanent Purge Authorization</h4>
@@ -491,7 +493,7 @@
             </div>
 
             <!-- Caution Callout -->
-            <div class="bg-rose-50 border-2 border-rose-300 text-rose-950 p-4 rounded-xl text-xs space-y-2 leading-relaxed shadow-xs text-left">
+            <div class="bg-rose-50 border border-rose-300 text-rose-950 p-4 rounded-lg text-xs space-y-2 leading-relaxed text-left">
                 <div class="flex items-center gap-2 text-rose-800 font-black text-[12px] uppercase tracking-wider">
                     <i class="fa-solid fa-triangle-exclamation text-rose-600 text-sm"></i>
                     <span>IRREVERSIBLE DATA ERASURE WARNING</span>
@@ -505,14 +507,14 @@
             </div>
 
             @if($errors->has('one_time_password'))
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center">
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-bold flex items-center">
                     <i class="fa fa-exclamation-circle mr-2 text-rose-500"></i>
                     {{ $errors->first('one_time_password') }}
                 </div>
             @endif
 
             @if($errors->has('confirmation'))
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center">
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-bold flex items-center">
                     <i class="fa fa-exclamation-circle mr-2 text-rose-500"></i>
                     {{ $errors->first('confirmation') }}
                 </div>
@@ -527,7 +529,7 @@
                     </label>
                     <input type="text" 
                            name="one_time_password" 
-                           class="w-full text-center text-2xl font-mono font-bold tracking-widest py-3 px-4 rounded-xl border border-black/20 focus:border-rose-500 focus:ring-rose-500 shadow-sm bg-white" 
+                           class="w-full text-center text-2xl font-mono font-bold tracking-widest py-3 px-4 rounded-lg border border-black/20 focus:border-rose-500 focus:ring-rose-500 bg-white"
                            required 
                            placeholder="• • • • • •" 
                            maxlength="6" 
@@ -540,7 +542,7 @@
                     </label>
                     <input type="text" 
                            name="confirmation" 
-                           class="w-full text-center uppercase tracking-widest py-2.5 px-4 rounded-xl border border-black/20 focus:border-rose-500 focus:ring-rose-500 text-sm font-extrabold bg-white shadow-sm" 
+                           class="w-full text-center uppercase tracking-widest py-2.5 px-4 rounded-lg border border-black/20 focus:border-rose-500 focus:ring-rose-500 text-sm font-extrabold bg-white"
                            required 
                            placeholder="PURGE">
                 </div>
@@ -548,11 +550,11 @@
                 <div class="flex items-center gap-3 pt-2">
                     <button type="button" 
                             @click="showPurgeModal = false" 
-                            class="w-1/2 py-2.5 px-4 rounded-xl border border-black/20 text-[#6B7086] text-xs font-extrabold hover:bg-slate-100 transition">
+                            class="w-1/2 py-2.5 px-4 rounded-lg border border-black/20 text-[#6B7086] text-xs font-extrabold hover:bg-slate-100 transition">
                         Cancel
                     </button>
                     <button type="submit" 
-                            class="w-1/2 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition shadow-sm">
+                            class="w-1/2 py-2.5 px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition">
                         Confirm Purge
                     </button>
                 </div>
@@ -563,14 +565,14 @@
     <!-- LEGAL HOLD TOGGLE MODAL -->
     <div x-show="showHoldModal" 
          x-cloak 
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60"
          @keydown.escape.window="showHoldModal = false">
         
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 border border-black/10 relative"
+        <div class="bg-white rounded-lg max-w-md w-full p-6 sm:p-7 space-y-5 border border-black/10 relative"
              @click.away="showHoldModal = false">
             
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
                     <i class="fa-solid fa-gavel"></i>
                 </div>
                 <div>
@@ -593,23 +595,23 @@
                               rows="3" 
                               x-model="holdReason" 
                               placeholder="e.g., Pending legal inquiry, special education audit, or dispute resolution..." 
-                              class="w-full text-xs rounded-xl border border-black/20 p-3 focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm"></textarea>
+                              class="w-full text-xs rounded-lg border border-black/20 p-3 focus:border-[#3B82F6] focus:ring-[#3B82F6]"></textarea>
                     <p class="text-[11px] text-[#6B7086] mt-1 m-0">This reason will be recorded in the system audit log.</p>
                 </div>
 
-                <div x-show="!holdAction" class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                <div x-show="!holdAction" class="bg-amber-50 p-3 rounded-lg border border-amber-200 text-xs text-amber-900 leading-relaxed">
                     Releasing this legal hold will return the student record to the standard data retention schedule. If the record exceeds {{ $retentionYears }} years post-archival, it will become eligible for the automated purge protocol.
                 </div>
 
                 <div class="flex items-center gap-3 pt-2">
                     <button type="button" 
                             @click="showHoldModal = false" 
-                            class="w-1/2 py-2 px-4 rounded-xl border border-black/20 text-[#6B7086] text-xs font-extrabold hover:bg-slate-100 transition">
+                            class="w-1/2 py-2 px-4 rounded-lg border border-black/20 text-[#6B7086] text-xs font-extrabold hover:bg-slate-100 transition">
                         Cancel
                     </button>
                     <button type="submit" 
                             :class="holdAction ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'" 
-                            class="w-1/2 py-2 px-4 rounded-xl text-xs font-black transition shadow-sm"
+                            class="w-1/2 py-2 px-4 rounded-lg text-xs font-black transition"
                             x-text="holdAction ? 'Save Legal Hold' : 'Confirm Release'">
                     </button>
                 </div>

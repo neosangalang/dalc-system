@@ -28,7 +28,7 @@
     }"
     @alert-dismissed="dismissOne()"
     x-show="remainingCount > 0"
-    x-transition:leave="transition-all ease-in-out duration-300"
+    x-transition:leave="transition-opacity ease-in-out duration-150"
     x-transition:leave-start="opacity-100 max-h-[800px] mb-6"
     x-transition:leave-end="opacity-0 max-h-0 mb-0 overflow-hidden"
     class="space-y-3 mb-6 w-full"
@@ -67,13 +67,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-40 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-40 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
@@ -89,7 +89,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-200/50 overflow-hidden">
-            <div class="h-full bg-emerald-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-emerald-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif
@@ -127,13 +127,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-40 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-40 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
@@ -149,7 +149,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-200/50 overflow-hidden">
-            <div class="h-full bg-emerald-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-emerald-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif
@@ -187,13 +187,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-40 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-40 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
@@ -209,7 +209,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-rose-200/50 overflow-hidden">
-            <div class="h-full bg-rose-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-rose-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif
@@ -247,13 +247,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-40 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-amber-50 border border-amber-200 text-amber-800 px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-40 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-amber-50 border border-amber-200 text-amber-800 px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
@@ -269,7 +269,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-200/50 overflow-hidden">
-            <div class="h-full bg-amber-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-amber-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif
@@ -307,13 +307,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-40 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-blue-50 border border-blue-200 text-[#1E2657] px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-40 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-blue-50 border border-blue-200 text-[#1E2657] px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
@@ -329,7 +329,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-blue-200/50 overflow-hidden">
-            <div class="h-full bg-blue-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-blue-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif
@@ -367,13 +367,13 @@
         x-cloak
         @mouseenter="pause()"
         @mouseleave="resume()"
-        x-transition:enter="transition-all ease-out duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition-all ease-in-out duration-300"
-        x-transition:leave-start="opacity-100 max-h-96 translate-y-0 mb-3 py-4"
-        x-transition:leave-end="opacity-0 max-h-0 -translate-y-2 mb-0 py-0 overflow-hidden border-transparent"
-        class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-2xl shadow-sm flex flex-col justify-center"
+        x-transition:enter="transition-opacity ease-out duration-150"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-150"
+        x-transition:leave-start="opacity-100 max-h-96 mb-3 py-4"
+        x-transition:leave-end="opacity-0 max-h-0 mb-0 py-0 overflow-hidden border-transparent"
+        class="relative overflow-hidden bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-lg flex flex-col justify-center"
         role="alert">
         <div class="flex items-start justify-between w-full">
             <div class="flex items-start gap-3">
@@ -394,7 +394,7 @@
         </div>
         <!-- Dynamic Countdown Progress Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-rose-200/50 overflow-hidden">
-            <div class="h-full bg-rose-500 transition-all duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
+            <div class="h-full bg-rose-500 transition-colors duration-75 ease-linear" :style="'width: ' + progress + '%'"></div>
         </div>
     </div>
     @endif

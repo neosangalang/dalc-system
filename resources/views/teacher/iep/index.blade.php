@@ -112,8 +112,8 @@
     <!-- HEADER & SEARCH -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 w-full mb-6">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E2657] m-0 flex items-center tracking-tight">
-                <div class="w-10 h-10 rounded-full bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] mr-3 shadow-sm shrink-0">
+            <h1 class="portal-page-title m-0 flex items-center">
+                <div class="w-10 h-10 rounded-md bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] mr-3 shrink-0">
                     <i class="fa fa-bullseye text-lg"></i>
                 </div>
                 IEP & Goal Management
@@ -123,7 +123,7 @@
         
         <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
             <!-- Student Selector Dropdown -->
-            <div class="relative w-full sm:w-56 shadow-sm rounded-xl overflow-hidden border border-black/15 bg-white focus-within:border-[#3B82F6] focus-within:ring-1 focus-within:ring-[#3B82F6] transition-all">
+            <div class="portal-field-group relative w-full sm:w-56 rounded-lg overflow-hidden border border-black/15 bg-white transition-colors">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#3B82F6] pointer-events-none">
                     <i class="fa fa-user-graduate text-xs"></i>
                 </span>
@@ -139,14 +139,14 @@
                 </select>
             </div>
 
-            <div class="relative w-full sm:w-56 shadow-sm rounded-xl overflow-hidden border border-black/15 bg-white focus-within:border-[#3B82F6] focus-within:ring-1 focus-within:ring-[#3B82F6] transition-all">
+            <div class="portal-field-group relative w-full sm:w-56 rounded-lg overflow-hidden border border-black/15 bg-white transition-colors">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#9CA0AF] pointer-events-none">
                     <i class="fa fa-search"></i>
                 </span>
                 <input type="text" id="studentSearchInput" class="w-full border-0 py-2.5 pl-10 pr-3 text-[13px] sm:text-sm font-bold text-[#1E2657] focus:ring-0 placeholder:text-[#9CA0AF] placeholder:font-medium bg-transparent" placeholder="Search students...">
             </div>
 
-            <button @click="showAddModal = true" class="w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 bg-[#3B82F6] text-white text-[13px] font-extrabold rounded-xl hover:bg-blue-600 transition-all shadow-sm focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1 whitespace-nowrap">
+            <button @click="showAddModal = true" class="portal-primary w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 text-[13px] font-extrabold rounded-lg transition-colors focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1 whitespace-nowrap">
                 <i class="fa fa-plus mr-2"></i> Add Goal
             </button>
         </div>
@@ -154,9 +154,9 @@
 
     @if($selectedStudentId && $myStudents->isNotEmpty())
         @php $currentSelectedStudent = $myStudents->first(); @endphp
-        <div class="bg-blue-50/80 border border-blue-200/90 text-[#1E2657] px-4 sm:px-5 py-3 rounded-2xl shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div class="bg-blue-50/80 border border-blue-200/90 text-[#1E2657] px-4 sm:px-5 py-3 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-[#3B82F6] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">
+                <div class="w-9 h-9 rounded-lg bg-[#3B82F6] text-white flex items-center justify-center text-xs font-black shrink-0">
                     {{ strtoupper(substr($currentSelectedStudent->first_name, 0, 1) . substr($currentSelectedStudent->last_name, 0, 1)) }}
                 </div>
                 <div>
@@ -166,14 +166,14 @@
                     </span>
                 </div>
             </div>
-            <a href="{{ route('teacher.iep-goals.index') }}" class="inline-flex items-center px-3.5 py-1.5 bg-white border border-black/15 text-[#6B7086] hover:text-[#1E2657] hover:border-black/30 text-[12px] font-extrabold rounded-xl shadow-2xs transition-all whitespace-nowrap">
+            <a href="{{ route('teacher.iep-goals.index') }}" class="inline-flex items-center px-3.5 py-1.5 bg-white border border-black/15 text-[#6B7086] hover:text-[#1E2657] hover:border-black/30 text-[12px] font-extrabold rounded-lg transition-colors whitespace-nowrap">
                 <i class="fa fa-users mr-1.5 text-[#3B82F6]"></i> View All Students ({{ $allStudents->count() }})
             </a>
         </div>
     @endif
 
     <!-- ACCORDION SECTION -->
-    <div class="space-y-4" id="iepAccordion">
+    <div data-tone="violet" class="portal-panel space-y-4" id="iepAccordion">
         @forelse($myStudents as $student)
             @php
                 $studentGoals = $goals->where('student_id', $student->id);
@@ -188,7 +188,7 @@
             <!-- Student Accordion Wrapper with Reactive Unread State -->
             <div x-data="{ studentUnreadCount: {{ (int) $studentUnreadCount }} }" 
                  id="student-accordion-item-{{ $student->id }}"
-                 class="bg-white rounded-2xl border border-black/15 shadow-sm overflow-hidden transition-all duration-200 student-accordion-item" 
+                 class="portal-panel overflow-hidden transition-colors duration-150 student-accordion-item" data-tone="violet"
                  data-student-name="{{ strtolower($student->first_name . ' ' . $student->last_name) }}">
                 
                 <button @click="activeAccordion = activeAccordion === {{ $student->id }} ? null : {{ $student->id }}" 
@@ -196,14 +196,14 @@
                         :class="activeAccordion === {{ $student->id }} ? 'bg-slate-50/50 border-b border-black/10' : 'hover:bg-slate-50'">
                     
                     <div class="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-0 w-full sm:w-auto">
-                        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white font-extrabold text-sm sm:text-base shadow-sm bg-gradient-to-br from-[#1E2657] to-[#12163A] shrink-0 border border-black/10">
+                        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-md flex items-center justify-center text-white font-extrabold text-sm sm:text-base shrink-0 border border-black/10 bg-[#1E2657]">
                             {{ strtoupper(substr($student->first_name, 0, 1) . substr($student->last_name, 0, 1)) }}
                             
                             <!-- Reactive Red Dot Indicator on the Avatar -->
                             <span x-show="studentUnreadCount > 0" 
-                                  x-transition:leave="transition ease-in duration-200"
-                                  x-transition:leave-start="opacity-100 scale-100"
-                                  x-transition:leave-end="opacity-0 scale-75"
+                                  x-transition:leave="transition-opacity ease-in duration-150"
+                                  x-transition:leave-start="opacity-100"
+                                  x-transition:leave-end="opacity-0"
                                   class="absolute top-0 right-0 w-3.5 h-3.5 bg-red-500 border-2 border-white rounded-full"></span>
                         </div>
                         <div>
@@ -216,19 +216,19 @@
                         
                         <!-- Reactive 'New Message' Badge on the Header -->
                         <span x-show="studentUnreadCount > 0" 
-                              x-transition:leave="transition ease-in duration-200"
-                              x-transition:leave-start="opacity-100 scale-100"
-                              x-transition:leave-end="opacity-0 scale-75"
-                              class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-md bg-red-500 text-white text-[9px] font-extrabold uppercase tracking-widest shadow-sm animate-pulse">
+                              x-transition:leave="transition-opacity ease-in duration-150"
+                              x-transition:leave-start="opacity-100"
+                              x-transition:leave-end="opacity-0"
+                              class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-md bg-red-500 text-white text-[9px] font-extrabold uppercase tracking-widest">
                             <i class="fa fa-envelope mr-1"></i> New Message
                         </span>
 
-                        <span id="student-goals-count-{{ $student->id }}" class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-md border border-black/10 bg-[#F4F6FA] text-[#6B7086] text-[9px] font-extrabold uppercase tracking-widest shadow-sm">{{ $studentGoals->count() }} Goals</span>
+                        <span id="student-goals-count-{{ $student->id }}" class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-md border border-black/10 bg-[#F4F6FA] text-[#6B7086] text-[9px] font-extrabold uppercase tracking-widest">{{ $studentGoals->count() }} Goals</span>
                         
                         @if($activeCount > 0)
-                            <span class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-md bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/20 text-[9px] font-extrabold uppercase tracking-widest shadow-sm"><i class="fa fa-spinner fa-spin mr-1"></i> {{ $activeCount }} Active</span>
+                            <span class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-md bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/20 text-[9px] font-extrabold uppercase tracking-widest"><i class="fa fa-spinner fa-spin mr-1"></i> {{ $activeCount }} Active</span>
                         @endif
-                        <i class="fa fa-chevron-down text-[#9CA0AF] transition-transform ml-auto sm:ml-2" :class="activeAccordion === {{ $student->id }} ? 'rotate-180' : ''"></i>
+                        <i class="fa fa-chevron-down text-[#9CA0AF] transition-colors ml-auto sm:ml-2" :class="activeAccordion === {{ $student->id }} ? 'rotate-180' : ''"></i>
                     </div>
                 </button>
                 
@@ -241,7 +241,7 @@
                                 <div>
                                     <span class="text-[12px] font-extrabold text-[#1E2657] uppercase tracking-wider">Individualized Education Plan</span>
                                 </div>
-                                <a href="{{ route('teacher.iep-goals.pdf', $student->id) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 rounded-xl text-[11px] font-extrabold transition-all shadow-2xs decoration-transparent" title="View Full Official IEP as PDF">
+                                <a href="{{ route('teacher.iep-goals.pdf', $student->id) }}" target="_blank" class="document-action inline-flex items-center gap-1.5 px-3 py-1.5 border rounded-lg text-[11px] font-extrabold transition-colors decoration-transparent" title="View Full Official IEP as PDF">
                                     <i class="fa-solid fa-file-pdf"></i>
                                     <span>View Official IEP (PDF)</span>
                                 </a>
@@ -357,8 +357,8 @@
                                              goalUnread: {{ $goalUnreadCount > 0 ? 'true' : 'false' }}, 
                                              unreadCount: {{ (int) $goalUnreadCount }} 
                                          }" 
-                                         class="goal-card-item bg-white border border-black/10 rounded-2xl shadow-xs overflow-hidden transition-all duration-200 hover:border-black/20 hover:shadow-sm"
-                                         :class="openGoalId === {{ $goal->id }} ? 'ring-1 ring-[#3B82F6]/20 shadow-sm' : ''">
+                                         class="goal-card-item bg-white border border-black/10 rounded-lg overflow-hidden transition-colors duration-150 hover:border-black/20"
+                                         :class="openGoalId === {{ $goal->id }} ? 'ring-1 ring-[#3B82F6]/20' : ''">
 
                                         <!-- DEFAULT (COLLAPSED) VIEW: INTERACTIVE HEADER -->
                                         <div @click="openGoalId = openGoalId === {{ $goal->id }} ? null : {{ $goal->id }}" 
@@ -368,7 +368,7 @@
                                             <!-- Left: Domain Badge + Brief Summary of Objective -->
                                             <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
                                                 <!-- Domain Badge with Icon -->
-                                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-widest border shadow-xs shrink-0 {{ $domainConfig['badge'] }}">
+                                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-widest border shrink-0 {{ $domainConfig['badge'] }}">
                                                     <i class="fa {{ $domainConfig['icon'] }} text-[10px]"></i>
                                                     {{ str_replace('-', ' - ', $goal->domain) }}
                                                 </span>
@@ -388,10 +388,10 @@
 
                                                         <!-- Reactive 'New Reply' Badge on Goal Header -->
                                                         <span x-show="goalUnread" 
-                                                              x-transition:leave="transition ease-in duration-200"
-                                                              x-transition:leave-start="opacity-100 scale-100"
-                                                              x-transition:leave-end="opacity-0 scale-75"
-                                                              class="inline-flex items-center px-2 py-0.5 rounded-md text-[8px] font-extrabold bg-red-500 text-white uppercase tracking-widest shadow-xs shrink-0 animate-pulse">
+                                                              x-transition:leave="transition-opacity ease-in duration-150"
+                                                              x-transition:leave-start="opacity-100"
+                                                              x-transition:leave-end="opacity-0"
+                                                              class="inline-flex items-center px-2 py-0.5 rounded-md text-[8px] font-extrabold bg-red-500 text-white uppercase tracking-widest shrink-0">
                                                             <i class="fa-solid fa-bell mr-1"></i> New Reply
                                                         </span>
                                                     </div>
@@ -402,8 +402,8 @@
                                             <div class="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-black/5">
                                                 <!-- Compact Progress Indicator -->
                                                 <div class="flex items-center gap-2">
-                                                    <div class="w-16 sm:w-20 h-1.5 bg-[#E8E5DC] rounded-full overflow-hidden shadow-inner hidden sm:block">
-                                                        <div class="h-full rounded-full transition-all duration-700 ease-out {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : 'bg-[#3B82F6]' }}" style="width: {{ $goal->progress_percentage }}%;"></div>
+                                                    <div class="w-16 sm:w-20 h-1.5 bg-[#E8E5DC] rounded-md overflow-hidden hidden sm:block">
+                                                        <div class="h-full rounded-full transition-colors duration-150 ease-out {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : 'bg-[#3B82F6]' }}" style="width: {{ $goal->progress_percentage }}%;"></div>
                                                     </div>
                                                     <span class="text-[10px] font-extrabold uppercase tracking-wider {{ $goal->progress_percentage == 100 ? 'text-[#10B981]' : 'text-[#3B82F6]' }}">
                                                         {{ $goal->progress_percentage == 100 ? 'Achieved ✓' : $goal->progress_percentage . '%' }}
@@ -412,11 +412,11 @@
 
                                                 <!-- Compact Status Badge -->
                                                 @if($goal->status === 'in_progress')
-                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[9px] font-extrabold bg-[#F59E0B]/10 text-[#F59E0B] uppercase tracking-widest border border-[#F59E0B]/20 shrink-0">
+                                                    <span class="portal-status portal-status--amber">
                                                         In Progress
                                                     </span>
                                                 @else
-                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[9px] font-extrabold bg-[#10B981]/10 text-[#10B981] uppercase tracking-widest border border-[#10B981]/20 shrink-0">
+                                                    <span class="portal-status portal-status--green">
                                                         Achieved
                                                     </span>
                                                 @endif
@@ -424,9 +424,9 @@
                                                 <!-- Expand / Collapse Indicator Button -->
                                                 <button type="button" 
                                                         @click.stop="openGoalId = openGoalId === {{ $goal->id }} ? null : {{ $goal->id }}"
-                                                        class="w-7 h-7 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#9CA0AF] hover:text-[#1E2657] transition-all shrink-0 ml-1 shadow-xs"
+                                                        class="w-7 h-7 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#9CA0AF] hover:text-[#1E2657] transition-colors shrink-0 ml-1"
                                                         aria-label="Expand goal details">
-                                                    <i class="fa fa-chevron-down text-xs transition-transform duration-300" :class="openGoalId === {{ $goal->id }} ? 'rotate-180' : ''"></i>
+                                                    <i class="fa fa-chevron-down text-xs transition-colors duration-150" :class="openGoalId === {{ $goal->id }} ? 'rotate-180' : ''"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -437,7 +437,7 @@
                                                 
                                                 <!-- Baseline Present Level of Performance (PLOP) if available -->
                                                 @if(!empty($goal->plop))
-                                                    <div class="p-3.5 sm:p-4 bg-[#F8FAFC] border border-black/10 rounded-xl shadow-2xs">
+                                                    <div class="p-3.5 sm:p-4 bg-[#F8FAFC] border border-black/10 rounded-lg">
                                                         <div class="flex items-center gap-1.5 mb-1.5">
                                                             <i class="fa-solid fa-clipboard-user text-[#8B5CF6] text-xs"></i>
                                                             <span class="text-[10px] font-extrabold text-[#8B5CF6] uppercase tracking-wider">Present Level of Performance (Baseline)</span>
@@ -459,7 +459,7 @@
 
                                                     <div class="grid grid-cols-1 gap-3.5">
                                                         @foreach($parsedObjectives as $idx => $objItem)
-                                                            <div class="border border-black/10 rounded-xl p-4 bg-white shadow-2xs border-l-4 {{ $domainConfig['border'] }}">
+                                                            <div class="border border-black/10 rounded-lg p-4 bg-white border-l-4 {{ $domainConfig['border'] }}">
                                                                 <!-- Objective Header & Statement -->
                                                                 <div class="mb-3">
                                                                     <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#9CA0AF] block mb-1">
@@ -480,12 +480,12 @@
                                                                             @foreach($objItem['activities'] as $act)
                                                                                 <div class="flex items-start gap-2.5 px-3 py-2 rounded-lg {{ $act['checked'] ? 'bg-[#F4F6FA] border border-black/5 text-[#9CA0AF]' : 'bg-white border border-black/10 text-[#1E2657]' }}">
                                                                                     @if($act['checked'])
-                                                                                        <div class="w-4 h-4 rounded bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                                                                                        <div class="w-4 h-4 rounded bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5">
                                                                                             <i class="fa fa-check text-[9px]"></i>
                                                                                         </div>
                                                                                         <span class="text-[12px] font-medium line-through leading-tight pt-[1px]">{{ $act['text'] }}</span>
                                                                                     @else
-                                                                                        <div class="w-4 h-4 rounded border border-black/20 bg-white shrink-0 mt-0.5 shadow-2xs"></div>
+                                                                                        <div class="w-4 h-4 rounded border border-black/20 bg-white shrink-0 mt-0.5"></div>
                                                                                         <span class="text-[12px] font-medium leading-tight pt-[1px]">{{ $act['text'] }}</span>
                                                                                     @endif
                                                                                 </div>
@@ -503,7 +503,7 @@
                                                 </div>
 
                                                 <!-- Full Progress Bar & Status Section -->
-                                                <div class="p-4 bg-[#F8FAFC] border border-black/10 rounded-xl shadow-2xs">
+                                                <div class="p-4 bg-[#F8FAFC] border border-black/10 rounded-lg">
                                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                                                         <span class="text-[10px] font-extrabold text-[#6B7086] uppercase tracking-wider flex items-center">
                                                             <i class="fa-solid fa-chart-line text-[#3B82F6] mr-1.5"></i> Progress Tracking & Mastery
@@ -513,8 +513,8 @@
                                                         </span>
                                                     </div>
 
-                                                    <div class="w-full h-2.5 bg-[#E8E5DC] rounded-full overflow-hidden shadow-inner mb-2">
-                                                        <div class="h-full rounded-full transition-all duration-700 ease-out {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : 'bg-[#3B82F6]' }}" style="width: {{ $goal->progress_percentage }}%;"></div>
+                                                    <div class="w-full h-2.5 bg-[#E8E5DC] rounded-full overflow-hidden mb-2">
+                                                        <div class="h-full rounded-full transition-colors duration-150 ease-out {{ $goal->progress_percentage == 100 ? 'bg-[#10B981]' : 'bg-[#3B82F6]' }}" style="width: {{ $goal->progress_percentage }}%;"></div>
                                                     </div>
 
                                                     <div class="flex items-center justify-between text-[11px] font-medium text-[#6B7086]">
@@ -527,7 +527,7 @@
                                                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-black/10">
                                                     <div class="flex items-center gap-2">
                                                         <!-- Discussion comments info / counter -->
-                                                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F4F6FA] border border-black/10 rounded-xl text-[11px] font-bold text-[#6B7086]">
+                                                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F4F6FA] border border-black/10 rounded-lg text-[11px] font-bold text-[#6B7086]">
                                                             <i class="fa-solid fa-comments text-[#8B5CF6]"></i>
                                                             {{ $goal->comments->count() }} {{ \Illuminate\Support\Str::plural('Note', $goal->comments->count()) }}
                                                         </span>
@@ -559,14 +559,14 @@
                                                                         .then(data => console.log('Successfully marked as read!'))
                                                                         .catch(err => console.error('Database Update Failed:', err)); 
                                                                     }" 
-                                                                class="inline-flex justify-center items-center px-4 py-2 bg-[#3B82F6] text-white text-[12px] font-extrabold rounded-xl hover:bg-blue-600 transition-colors shadow-xs cursor-pointer">
+                                                                class="inline-flex justify-center items-center px-4 py-2 bg-[#3B82F6] text-white text-[12px] font-extrabold rounded-lg hover:bg-blue-600 transition-colors cursor-pointer">
                                                             <i class="fa fa-edit mr-1.5"></i> Edit / Track Progress
                                                         </button>
 
                                                         <!-- Delete Goal Button -->
                                                         <button type="button" 
                                                                 @click="openDeleteGoalModal({{ $goal->id }}, '{{ addslashes($student->first_name . ' ' . $student->last_name) }}', '{{ addslashes($goal->domain) }}', '{{ route('teacher.iep-goals.destroy', $goal->id) }}', {{ $student->id }})" 
-                                                                class="inline-flex items-center justify-center px-3.5 py-2 bg-white border border-rose-200 text-rose-500 rounded-xl hover:bg-rose-50 transition-colors shadow-xs text-[12px] font-bold cursor-pointer"
+                                                                class="inline-flex items-center justify-center px-3.5 py-2 bg-white border border-rose-200 text-rose-500 rounded-lg hover:bg-rose-50 transition-colors text-[12px] font-bold cursor-pointer"
                                                                 title="Delete Goal">
                                                             <i class="fa fa-trash mr-1.5 sm:mr-0"></i> <span class="sm:hidden text-xs">Delete</span>
                                                         </button>
@@ -580,13 +580,13 @@
                             </div>
                         </div>
 
-                            <div id="student-empty-card-{{ $student->id }}" class="text-center py-10 sm:py-12 px-6 bg-white rounded-b-2xl {{ $studentGoals->count() > 0 ? 'hidden' : '' }}">
-                                <div class="w-14 h-14 rounded-full bg-[#F4F6FA] border border-black/5 shadow-sm flex items-center justify-center mx-auto mb-4">
+                            <div id="student-empty-card-{{ $student->id }}" class="text-center py-10 sm:py-12 px-6 bg-white rounded-b-lg {{ $studentGoals->count() > 0 ? 'hidden' : '' }}">
+                                <div class="w-14 h-14 rounded-md bg-[#F4F6FA] border border-black/5 flex items-center justify-center mx-auto mb-4">
                                     <i class="fa fa-clipboard-list text-xl text-[#9CA0AF]"></i>
                                 </div>
                                 <h6 class="text-[14px] font-extrabold text-[#1E2657] mb-1 m-0">No Active Goals</h6>
                                 <p class="text-[12px] font-medium text-[#6B7086] mb-5 m-0">There are currently no IEP goals assigned to {{ $student->first_name }}.</p>
-                                <button type="button" @click="activeAccordion = null; showAddModal = true; setTimeout(() => { $refs.studentSelect.value = '{{ $student->id }}'; $refs.studentSelect.dispatchEvent(new Event('change')); }, 100);" class="inline-flex items-center px-4 py-2 bg-white border border-black/15 text-[#6B7086] hover:text-[#3B82F6] hover:border-[#3B82F6]/30 text-[12px] font-extrabold rounded-xl transition-colors shadow-sm cursor-pointer">
+                                <button type="button" @click="activeAccordion = null; showAddModal = true; setTimeout(() => { $refs.studentSelect.value = '{{ $student->id }}'; $refs.studentSelect.dispatchEvent(new Event('change')); }, 100);" class="inline-flex items-center px-4 py-2 bg-white border border-black/15 text-[#6B7086] hover:text-[#3B82F6] hover:border-[#3B82F6]/30 text-[12px] font-extrabold rounded-lg transition-colors cursor-pointer">
                                     <i class="fa fa-plus mr-1.5"></i> Create First Goal
                                 </button>
                             </div>
@@ -595,7 +595,7 @@
                 </div>
             </div>
         @empty
-            <div class="text-center py-12 sm:py-16 px-6 bg-white rounded-2xl shadow-sm border border-black/15">
+            <div class="text-center py-12 sm:py-16 px-6 bg-white rounded-lg border border-black/15">
                 <i class="fa fa-users-slash text-4xl sm:text-5xl text-[#E8E5DC] mb-4 block"></i>
                 <h5 class="text-[15px] font-extrabold text-[#1E2657] m-0 mb-1">No Students Found</h5>
                 <p class="text-[13px] font-medium text-[#6B7086] m-0">You have no students assigned to your roster yet.</p>
@@ -603,7 +603,7 @@
         @endforelse
     </div>
 
-    <div id="no-search-results" class="text-center py-12 sm:py-16 px-6 bg-white rounded-2xl shadow-sm border border-black/15 mt-4" style="display: none;">
+    <div id="no-search-results" class="text-center py-12 sm:py-16 px-6 bg-white rounded-lg border border-black/15 mt-4" style="display: none;">
         <i class="fa fa-search text-4xl sm:text-5xl text-[#E8E5DC] mb-4 block"></i>
         <h5 class="text-[15px] font-extrabold text-[#1E2657] m-0 mb-1">No matches found</h5>
         <p class="text-[13px] font-medium text-[#6B7086] m-0">We couldn't find any students matching that name.</p>
@@ -616,13 +616,13 @@
         @foreach($goals->where('student_id', $student->id) as $goal)
             <div x-show="activeEditModal === {{ $goal->id }}" x-cloak class="fixed inset-0 z-[100] overflow-y-auto text-left" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                 <div class="flex min-h-full items-end justify-center p-0 sm:items-center sm:p-4 text-center">
-                    <div x-show="activeEditModal === {{ $goal->id }}" x-transition.opacity class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" @click="activeEditModal = null"></div>
+                    <div x-show="activeEditModal === {{ $goal->id }}" x-transition.opacity class="fixed inset-0 bg-slate-900/40 transition-opacity" @click="activeEditModal = null"></div>
                     
-                    <div x-show="activeEditModal === {{ $goal->id }}" x-transition class="relative w-full max-h-[92dvh] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl bg-white text-left shadow-2xl transform transition-all sm:my-8 sm:max-w-3xl border-t sm:border border-black/15 z-10 flex flex-col overflow-hidden">
+                    <div x-show="activeEditModal === {{ $goal->id }}" x-transition.opacity.duration.120ms class="relative w-full max-h-[92dvh] sm:max-h-[85vh] rounded-t-lg sm:rounded-lg bg-white text-left transform transition-colors sm:my-8 sm:max-w-3xl border-t sm:border border-black/15 z-10 flex flex-col overflow-hidden">
                         
                         <div class="flex flex-col flex-1 overflow-hidden min-h-0">
                             
-                            <div class="px-5 sm:px-6 pt-3 pb-3 sm:py-4 border-b border-black/10 bg-[#F4F6FA] flex justify-between items-center shrink-0 relative"><div class="w-10 h-1 bg-slate-300 rounded-full mx-auto sm:hidden absolute top-2 left-1/2 -translate-x-1/2"></div>
+                            <div class="px-5 sm:px-6 pt-3 pb-3 sm:py-4 border-b border-black/10 bg-[#F4F6FA] flex justify-between items-center shrink-0 relative"><div class="w-10 h-1 bg-slate-300 rounded-md mx-auto sm:hidden absolute top-2 left-1/2 -translate-x-1/2"></div>
                                 <h5 class="text-base font-extrabold text-[#1E2657] m-0 leading-tight">Track Progress: {{ $student->first_name }}</h5>
                                 <button type="button" @click="activeEditModal = null" class="text-[#9CA0AF] hover:text-[#1E2657] ml-4"><i class="fa fa-times text-xl"></i></button>
                             </div>
@@ -638,19 +638,19 @@
                                     <div class="mb-6 interactive-checklist-container" data-goal-domain="{{ $goal->domain }}">
                                         <div class="flex justify-between items-center mb-2">
                                             <label class="block text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest m-0">Interactive Activity Tracker</label>
-                                            <button type="button" class="text-[#6B7086] hover:text-[#3B82F6] text-[11px] font-extrabold transition-colors toggle-edit-goal-btn flex items-center bg-white px-3 py-1.5 rounded-lg border border-black/15 shadow-sm cursor-pointer">
+                                            <button type="button" class="text-[#6B7086] hover:text-[#3B82F6] text-[11px] font-extrabold transition-colors toggle-edit-goal-btn flex items-center bg-white px-3 py-1.5 rounded-lg border border-black/15 cursor-pointer">
                                                 <i class="fa fa-pen mr-1.5"></i> <span class="toggle-btn-label">Edit Goal Fields</span>
                                             </button>
                                         </div>
                                         
                                         <!-- Visual Checklist with interactive checkboxes for progress tracking -->
-                                        <div class="visual-checklist p-4 border border-black/15 rounded-2xl bg-white shadow-sm max-h-[400px] overflow-y-auto text-[13px] text-[#6B7086] custom-scrollbar"></div>
+                                        <div class="visual-checklist p-4 border border-black/15 rounded-lg bg-white max-h-[400px] overflow-y-auto text-[13px] text-[#6B7086] custom-scrollbar"></div>
                                         
                                         <!-- Structured UI Editor for editing objectives & activities with dedicated UI fields -->
-                                        <div class="goal-structured-editor hidden mt-3 space-y-4 p-4 border border-black/15 rounded-2xl bg-[#F8FAFC]">
+                                        <div class="goal-structured-editor hidden mt-3 space-y-4 p-4 border border-black/15 rounded-lg bg-[#F8FAFC]">
                                             
                                             <!-- PLOP Retention & AI Suggestions in Goal Editing Phase -->
-                                            <div class="p-4 bg-white border border-black/15 rounded-2xl shadow-sm">
+                                            <div class="p-4 bg-white border border-black/15 rounded-lg">
                                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                                                     <label class="block text-[11px] font-extrabold text-[#1E2657] uppercase tracking-wider m-0 flex items-center">
                                                         <i class="fa-solid fa-clipboard-user text-[#8B5CF6] mr-1.5"></i> Present Level of Performance (PLOP)
@@ -661,15 +661,15 @@
                                                 </div>
                                                 <p class="text-[11px] font-medium text-[#6B7086] mb-2.5 m-0 leading-relaxed">The student's current learning skills and baseline. You can edit this directly or ask the AI helper for new ideas below without restarting.</p>
                                                 
-                                                <textarea name="plop" class="edit-plop-input w-full rounded-xl border-black/15 px-3.5 py-2.5 text-[12px] font-medium text-[#1E2657] focus:border-[#8B5CF6] focus:ring-[#8B5CF6] shadow-sm bg-white mb-2.5 custom-scrollbar" rows="3" placeholder="Enter Present Level of Performance...">{{ $goal->plop }}</textarea>
+                                                <textarea name="plop" class="edit-plop-input w-full rounded-lg border-black/15 px-3.5 py-2.5 text-[12px] font-medium text-[#1E2657] focus:border-[#8B5CF6] focus:ring-[#8B5CF6] bg-white mb-2.5 custom-scrollbar" rows="3" placeholder="Enter Present Level of Performance...">{{ $goal->plop }}</textarea>
                                                 
-                                                <button type="button" class="generate-edit-ai-btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-[#8B5CF6] text-white text-[12px] font-extrabold rounded-xl hover:bg-purple-600 transition-colors shadow-sm cursor-pointer">
+                                                <button type="button" class="generate-edit-ai-btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-[#8B5CF6] text-white text-[12px] font-extrabold rounded-lg hover:bg-purple-600 transition-colors cursor-pointer">
                                                     <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Request Additional AI Suggestions
                                                 </button>
                                                 
                                                 <!-- Contextual Hallucination Warning Banner -->
-                                                <div class="mt-2.5 p-3 bg-amber-50/90 border border-amber-200/90 rounded-xl text-amber-900 text-[11px] leading-relaxed font-semibold flex items-start gap-2 shadow-xs">
-                                                    <span class="shrink-0 text-sm leading-none mt-0.5">💡</span>
+                                                <div class="mt-2.5 p-3 bg-amber-50/90 border border-amber-200/90 rounded-lg text-amber-900 text-[11px] leading-relaxed font-semibold flex items-start gap-2">
+
                                                     <div class="flex-1">
                                                         <span class="font-extrabold text-amber-950">Notice:</span> AI models may occasionally generate incomplete details or inaccuracies (hallucinations). Always review, edit, and validate
                                                     </div>
@@ -693,7 +693,7 @@
                                                 <span class="text-[11px] font-extrabold text-[#1E2657] uppercase tracking-wider flex items-center">
                                                     <i class="fa-solid fa-pen-to-square text-[#3B82F6] mr-1.5"></i> Edit Objectives & Activities
                                                 </span>
-                                                <button type="button" class="add-edit-objective-btn inline-flex items-center px-2.5 py-1 bg-white border border-[#3B82F6]/30 text-[#3B82F6] hover:bg-[#3B82F6]/10 text-[10px] font-extrabold rounded-lg transition-colors shadow-sm cursor-pointer">
+                                                <button type="button" class="add-edit-objective-btn inline-flex items-center px-2.5 py-1 bg-white border border-[#3B82F6]/30 text-[#3B82F6] hover:bg-[#3B82F6]/10 text-[10px] font-extrabold rounded-lg transition-colors cursor-pointer">
                                                     <i class="fa fa-plus mr-1"></i> Add Objective
                                                 </button>
                                             </div>
@@ -704,21 +704,21 @@
                                         <textarea name="goal_description" class="hidden goal-raw-text" required>{{ $goal->goal_description }}</textarea>
                                     </div>
                                     
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-[#F4F6FA] p-5 rounded-2xl border border-black/10">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-[#F4F6FA] p-5 rounded-lg border border-black/10">
                                         <div>
                                             <label class="block text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-widest mb-1.5">Calculated Progress (%)</label>
-                                            <input type="number" name="progress_percentage" class="w-full rounded-xl border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm goal-progress-input bg-white" min="0" max="100" value="{{ $goal->progress_percentage }}" readonly required>
+                                            <input type="number" name="progress_percentage" class="w-full rounded-lg border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] goal-progress-input bg-white" min="0" max="100" value="{{ $goal->progress_percentage }}" readonly required>
                                         </div>
                                         <div>
                                             <label class="block text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-widest mb-1.5">Status</label>
                                             <!-- Automated Status Tracking: manual select dropdown removed -->
                                             <input type="hidden" name="status" class="goal-status-hidden" value="{{ $goal->progress_percentage == 100 ? 'achieved' : 'in_progress' }}">
-                                            <div class="goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-xl border font-extrabold text-[13px] shadow-sm select-none transition-all {{ $goal->progress_percentage == 100 ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : 'border-amber-200 bg-amber-50 text-amber-600' }}">
+                                            <div class="goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-lg border font-extrabold text-[13px] select-none transition-colors {{ $goal->progress_percentage == 100 ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : 'border-amber-200 bg-amber-50 text-amber-600' }}">
                                                 @if($goal->progress_percentage == 100)
                                                     <i class="fa fa-circle-check text-emerald-500 text-[14px]"></i>
                                                     <span>Complete</span>
                                                 @else
-                                                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                                                     <span>In Progress</span>
                                                 @endif
                                             </div>
@@ -726,8 +726,8 @@
                                     </div>
 
                                     <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 shrink-0 pt-2 mb-2">
-                                        <button type="button" @click="activeEditModal = null" class="w-full sm:w-auto px-4 py-2.5 bg-white border border-black/15 rounded-xl text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 shadow-sm active:scale-95 transition-all">Cancel</button>
-                                        <button type="submit" class="w-full sm:w-auto px-5 py-2.5 bg-[#3B82F6] text-white text-[13px] font-extrabold rounded-xl hover:bg-blue-600 transition-colors shadow-sm flex items-center justify-center active:scale-95" onclick="if(this.form.checkValidity()){ this.innerHTML = '<i class=\'fa fa-spinner fa-spin mr-1.5\'></i> Saving Progress...'; this.classList.add('opacity-75', 'pointer-events-none'); }"><i class="fa fa-save mr-1.5"></i> Save Progress</button>
+                                        <button type="button" @click="activeEditModal = null" class="w-full sm:w-auto px-4 py-2.5 bg-white border border-black/15 rounded-lg text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 transition-colors">Cancel</button>
+                                        <button type="submit" class="portal-primary w-full sm:w-auto px-5 py-2.5 text-[13px] font-extrabold rounded-lg transition-colors flex items-center justify-center" onclick="if(this.form.checkValidity()){ this.innerHTML = '<i class=\'fa fa-spinner fa-spin mr-1.5\'></i> Saving Progress...'; this.classList.add('opacity-75', 'pointer-events-none'); }"><i class="fa fa-save mr-1.5"></i> Save Progress</button>
                                     </div>
                                 </form>
                                 
@@ -748,13 +748,13 @@
     <!-- ========================================== -->
     <div x-show="showAddModal" x-cloak class="fixed inset-0 z-[100] overflow-y-auto text-left" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="flex min-h-full items-end justify-center p-0 sm:items-center sm:p-4 text-center">
-            <div x-show="showAddModal" x-transition.opacity class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" @click="showAddModal = false"></div>
-            <div x-show="showAddModal" x-transition class="relative w-full max-h-[92dvh] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl bg-white text-left shadow-2xl transform transition-all sm:my-8 sm:max-w-3xl border-t sm:border border-black/15 z-10 flex flex-col overflow-hidden">
+            <div x-show="showAddModal" x-transition.opacity class="fixed inset-0 bg-slate-900/40 transition-opacity" @click="showAddModal = false"></div>
+            <div x-show="showAddModal" x-transition.opacity.duration.120ms class="relative w-full max-h-[92dvh] sm:max-h-[85vh] rounded-t-lg sm:rounded-lg bg-white text-left transform transition-colors sm:my-8 sm:max-w-3xl border-t sm:border border-black/15 z-10 flex flex-col overflow-hidden">
                 
                 <form action="{{ route('teacher.iep-goals.store') }}" method="POST" class="m-0 flex flex-col flex-1 overflow-hidden min-h-0">
                     @csrf
                     
-                    <div class="px-5 sm:px-6 pt-3 pb-3 sm:py-4 border-b border-black/10 bg-[#F4F6FA] flex justify-between items-center shrink-0 relative"><div class="w-10 h-1 bg-slate-300 rounded-full mx-auto sm:hidden absolute top-2 left-1/2 -translate-x-1/2"></div>
+                    <div class="px-5 sm:px-6 pt-3 pb-3 sm:py-4 border-b border-black/10 bg-[#F4F6FA] flex justify-between items-center shrink-0 relative"><div class="w-10 h-1 bg-slate-300 rounded-md mx-auto sm:hidden absolute top-2 left-1/2 -translate-x-1/2"></div>
                         <h5 class="text-base font-extrabold text-[#1E2657] m-0"><i class="fa fa-plus-circle text-[#3B82F6] mr-2"></i> Assign New IEP Goal</h5>
                         <button type="button" @click="showAddModal = false" class="text-[#9CA0AF] hover:text-[#1E2657]"><i class="fa fa-times text-xl"></i></button>
                     </div>
@@ -763,7 +763,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6">
                             <div>
                                 <label class="block text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest mb-1.5">Select Student</label>
-                                <select x-ref="studentSelect" name="student_id" id="iep-student-select" class="w-full rounded-xl border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm" required>
+                                <select x-ref="studentSelect" name="student_id" id="iep-student-select" class="w-full rounded-lg border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6]" required>
                                     <option value="" disabled {{ !$selectedStudentId ? 'selected' : '' }}>Choose a student...</option>
                                     @foreach($allStudents as $student)
                                         <option value="{{ $student->id }}" {{ $selectedStudentId == $student->id ? 'selected' : '' }}>{{ $student->first_name }} {{ $student->last_name }}</option>
@@ -772,7 +772,7 @@
                             </div>
                             <div>
                                 <label class="block text-[11px] font-extrabold text-[#1E2657] uppercase tracking-widest mb-1.5">Development Domain</label>
-                                <select id="domain-select" name="domain" class="w-full rounded-xl border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm" required>
+                                <select id="domain-select" name="domain" class="w-full rounded-lg border-black/15 px-4 py-2.5 text-[13px] font-extrabold text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6]" required>
                                     <option value="" disabled selected>Select a student first...</option>
                                     <option value="Perceptuo-Cognitive">Perceptuo - Cognitive</option>
                                     <option value="Socio-Emotional">Socio - Emotional</option>
@@ -781,7 +781,7 @@
                                     <option value="Self-Help">Self - Help</option>
                                 </select>
                             </div>
-                            <div id="domain-limit-warning" class="hidden col-span-1 sm:col-span-2 bg-amber-50 border border-amber-200 text-amber-800 p-3.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                            <div id="domain-limit-warning" class="hidden col-span-1 sm:col-span-2 bg-amber-50 border border-amber-200 text-amber-800 p-3.5 rounded-lg text-xs font-bold flex items-center gap-2">
                                 <i class="fa fa-info-circle text-amber-500 text-sm shrink-0"></i>
                                 <span>All 5 developmental domains have already been assigned for this student. Delete an existing goal if you need to reassign a domain.</span>
                             </div>
@@ -795,7 +795,7 @@
                         </div>
 
                         <!-- AI BUILDER SECTION -->
-                        <div class="p-5 mb-6 bg-[#F4F6FA] border border-dashed border-[#3B82F6]/30 rounded-2xl relative overflow-hidden shadow-inner">
+                        <div class="p-5 mb-6 bg-[#F4F6FA] border border-dashed border-[#3B82F6]/30 rounded-lg relative overflow-hidden">
                             <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none hidden sm:block">
                                 <i class="fa-solid fa-robot text-8xl text-[#1E2657]"></i>
                             </div>
@@ -806,15 +806,15 @@
                                 <p class="text-[12px] font-medium text-[#9CA0AF] mb-5 m-0">Describe the student's current abilities to create clear learning goals and everyday classroom activities.</p>
                                 
                                 <label class="block text-[10px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1.5">Present Level of Performance</label>
-                                <textarea name="plop" id="ai-present-level" class="w-full rounded-xl border-black/15 px-4 py-3 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm mb-4 custom-scrollbar" rows="4" required placeholder="e.g., Can sit for 5-10 minutes during group time with verbal cues; struggles with independent task transitions..."></textarea>
+                                <textarea name="plop" id="ai-present-level" class="w-full rounded-lg border-black/15 px-4 py-3 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] mb-4 custom-scrollbar" rows="4" required placeholder="e.g., Can sit for 5-10 minutes during group time with verbal cues; struggles with independent task transitions..."></textarea>
                                 
-                                <button type="button" id="generate-goals-btn" class="w-full inline-flex items-center justify-center px-4 py-3 bg-[#8B5CF6] text-white text-[13px] font-extrabold rounded-xl hover:bg-purple-600 transition-colors shadow-sm">
+                                <button type="button" id="generate-goals-btn" class="w-full inline-flex items-center justify-center px-4 py-3 bg-[#8B5CF6] text-white text-[13px] font-extrabold rounded-lg hover:bg-purple-600 transition-colors">
                                     <i class="fa-solid fa-robot mr-2"></i> Generate Objectives & Activities
                                 </button>
 
                                 <!-- Contextual Hallucination Warning Banner -->
-                                <div class="mt-3 p-3 bg-amber-50/90 border border-amber-200/90 rounded-xl text-amber-900 text-[11.5px] leading-relaxed font-semibold flex items-start gap-2 shadow-xs">
-                                    <span class="shrink-0 text-sm leading-none mt-0.5">💡</span>
+                                <div class="mt-3 p-3 bg-amber-50/90 border border-amber-200/90 rounded-lg text-amber-900 text-[11.5px] leading-relaxed font-semibold flex items-start gap-2">
+
                                     <div class="flex-1">
                                         <span class="font-extrabold text-amber-950">Notice:</span> AI models may occasionally generate incomplete details or inaccuracies (hallucinations). Always review, edit, and validate
                                     </div>
@@ -833,8 +833,8 @@
                                     <hr class="border-black/10 my-4">
                                     <p class="text-[10px] font-extrabold text-[#10B981] uppercase tracking-widest mb-3 m-0"><i class="fa-solid fa-check mr-1"></i> Suggested IEP Strategies:</p>
                                     
-                                    <div class="w-full border border-black/15 rounded-2xl overflow-hidden shadow-sm">
-                                        <table class="w-full text-left bg-transparent sm:bg-white block sm:table">
+                                    <div class="w-full border border-black/15 rounded-lg overflow-hidden">
+                                        <table class="portal-table portal-table--sm w-full text-left bg-transparent sm:bg-white block sm:table">
                                             <thead class="hidden sm:table-header-group bg-white border-b border-black/10">
                                                 <tr>
                                                     <th class="px-5 py-3 text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-widest w-[40%]">Objective</th>
@@ -858,19 +858,19 @@
                                     </label>
                                     <p class="text-[11px] font-medium text-[#6B7086] m-0 mt-0.5">Edit the suggested goals or add your own custom goals and activities below.</p>
                                 </div>
-                                <button type="button" id="add-objective-card-btn" class="inline-flex items-center px-3 py-1.5 bg-white border border-[#3B82F6]/30 text-[#3B82F6] hover:bg-[#3B82F6]/10 text-xs font-extrabold rounded-xl transition-colors shadow-sm cursor-pointer shrink-0">
+                                <button type="button" id="add-objective-card-btn" class="inline-flex items-center px-3 py-1.5 bg-white border border-[#3B82F6]/30 text-[#3B82F6] hover:bg-[#3B82F6]/10 text-xs font-extrabold rounded-lg transition-colors cursor-pointer shrink-0">
                                     <i class="fa fa-plus mr-1.5"></i> Add Objective
                                 </button>
                             </div>
 
                             <!-- Empty State -->
-                            <div id="objectives-empty-state" class="p-6 text-center border-2 border-dashed border-black/15 rounded-2xl bg-[#F8FAFC]">
-                                <div class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center mx-auto mb-2 text-[#9CA0AF] shadow-sm">
+                            <div id="objectives-empty-state" class="p-6 text-center border border-dashed border-black/15 rounded-lg bg-[#F8FAFC]">
+                                <div class="w-10 h-10 rounded-md bg-white border border-black/10 flex items-center justify-center mx-auto mb-2 text-[#9CA0AF]">
                                     <i class="fa-solid fa-layer-group text-sm"></i>
                                 </div>
                                 <p class="text-[12px] font-extrabold text-[#1E2657] m-0">No Objectives Staged Yet</p>
                                 <p class="text-[11px] font-medium text-[#9CA0AF] m-0 mt-1 mb-3">Use the AI assistant above to create suggestions, or type your own goals and activities from scratch.</p>
-                                <button type="button" id="empty-state-manual-btn" class="inline-flex items-center px-3.5 py-1.5 bg-[#3B82F6] text-white text-xs font-extrabold rounded-xl hover:bg-blue-600 transition-colors shadow-sm cursor-pointer">
+                                <button type="button" id="empty-state-manual-btn" class="portal-primary inline-flex items-center px-3.5 py-1.5 text-xs font-extrabold rounded-lg transition-colors cursor-pointer">
                                     <i class="fa-solid fa-plus mr-1.5"></i> Add Custom Objective
                                 </button>
                             </div>
@@ -884,8 +884,8 @@
                     </div>
                     
                     <div class="px-5 sm:px-6 py-4 bg-[#F4F6FA] border-t border-black/10 flex flex-col-reverse sm:flex-row justify-end gap-3 shrink-0">
-                        <button type="button" @click="showAddModal = false" class="px-4 py-2.5 bg-white border border-black/15 rounded-xl text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 shadow-sm active:scale-95 transition-all">Cancel</button>
-                        <button type="submit" id="save-iep-goal-submit-btn" class="w-full sm:w-auto px-5 py-2.5 bg-[#3B82F6] text-white text-[13px] font-extrabold rounded-xl hover:bg-blue-600 transition-colors shadow-sm flex items-center justify-center active:scale-95"><i class="fa fa-save mr-1.5"></i> Save IEP Goal</button>
+                        <button type="button" @click="showAddModal = false" class="px-4 py-2.5 bg-white border border-black/15 rounded-lg text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 transition-colors">Cancel</button>
+                        <button type="submit" id="save-iep-goal-submit-btn" class="portal-primary w-full sm:w-auto px-5 py-2.5 text-[13px] font-extrabold rounded-lg transition-colors flex items-center justify-center"><i class="fa fa-save mr-1.5"></i> Save IEP Goal</button>
                     </div>
                 </form>
             </div>
@@ -897,12 +897,12 @@
     <!-- ========================================== -->
     <div x-show="showDeleteGoalModal" x-cloak class="fixed inset-0 z-[120] overflow-y-auto text-left" aria-labelledby="delete-goal-modal-title" role="dialog" aria-modal="true">
         <div class="flex items-center justify-center min-h-screen p-4 text-center sm:block sm:p-0">
-            <div x-show="showDeleteGoalModal" x-transition.opacity class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" @click="if(!isDeletingGoal) showDeleteGoalModal = false"></div>
+            <div x-show="showDeleteGoalModal" x-transition.opacity class="fixed inset-0 bg-slate-900/50 transition-opacity" @click="if(!isDeletingGoal) showDeleteGoalModal = false"></div>
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-            <div x-show="showDeleteGoalModal" x-transition class="inline-block align-middle bg-white rounded-2xl text-left shadow-2xl transform transition-all sm:my-8 sm:max-w-md w-full border border-black/15 p-5 sm:p-6 relative z-50">
+            <div x-show="showDeleteGoalModal" x-transition.opacity.duration.120ms class="inline-block align-middle bg-white rounded-lg text-left transform transition-colors sm:my-8 sm:max-w-md w-full border border-black/15 p-5 sm:p-6 relative z-50">
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-100 shadow-xs">
+                    <div class="w-12 h-12 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-100">
                         <i class="fa-solid fa-triangle-exclamation text-xl"></i>
                     </div>
                     <div class="flex-1">
@@ -920,13 +920,13 @@
                     <button type="button" 
                             @click="showDeleteGoalModal = false" 
                             :disabled="isDeletingGoal"
-                            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-[#6B7086] hover:text-[#1E2657] text-xs font-extrabold rounded-xl transition-all active:scale-95 cursor-pointer">
+                            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-[#6B7086] hover:text-[#1E2657] text-xs font-extrabold rounded-lg transition-colors cursor-pointer">
                         Cancel
                     </button>
                     <button type="button" 
                             @click="executeDeleteGoal()" 
                             :disabled="isDeletingGoal"
-                            class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl transition-all active:scale-95 shadow-sm flex items-center gap-1.5 cursor-pointer">
+                            class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer">
                         <template x-if="isDeletingGoal">
                             <span class="flex items-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Deleting...</span>
                         </template>
@@ -1195,15 +1195,15 @@ function renderCreateCards() {
 
     createObjectives.forEach((objItem, objIndex) => {
         const card = document.createElement('div');
-        card.className = 'objective-card bg-[#F8FAFC] border border-black/15 rounded-2xl p-4 sm:p-5 relative transition-all duration-150 shadow-sm';
+        card.className = 'objective-card bg-[#F8FAFC] border border-black/15 rounded-lg p-4 sm:p-5 relative transition-colors duration-150';
         
         let actsHtml = '';
         objItem.activities.forEach((act, actIndex) => {
             let actText = typeof act === 'string' ? act : (act.text || '');
             actsHtml += `
                 <div class="activity-row flex items-center gap-2 mb-2" data-act-index="${actIndex}">
-                    <span class="w-6 h-6 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#9CA0AF] text-[10px] font-extrabold shrink-0 shadow-sm">•</span>
-                    <input type="text" class="activity-input flex-1 rounded-xl border-black/15 px-3.5 py-2 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white" placeholder="e.g. Visual routine schedule" value="${escapeHtml(actText)}">
+                    <span class="w-6 h-6 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#9CA0AF] text-[10px] font-extrabold shrink-0">•</span>
+                    <input type="text" class="activity-input flex-1 rounded-lg border-black/15 px-3.5 py-2 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white" placeholder="e.g. Visual routine schedule" value="${escapeHtml(actText)}">
                     <button type="button" class="remove-act-btn text-[#9CA0AF] hover:text-rose-500 p-2 transition-colors rounded-lg shrink-0 cursor-pointer" title="Remove Activity">
                         <i class="fa fa-times text-xs"></i>
                     </button>
@@ -1214,7 +1214,7 @@ function renderCreateCards() {
         card.innerHTML = `
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-[#3B82F6] text-white flex items-center justify-center text-[10px] font-extrabold">${objIndex + 1}</span>
+                    <span class="w-6 h-6 rounded-md bg-[#3B82F6] text-white flex items-center justify-center text-[10px] font-extrabold">${objIndex + 1}</span>
                     <h6 class="text-[13px] font-extrabold text-[#1E2657] m-0">Objective #${objIndex + 1}</h6>
                 </div>
                 ${createObjectives.length > 1 ? `
@@ -1226,7 +1226,7 @@ function renderCreateCards() {
 
             <div class="mb-4">
                 <label class="block text-[10px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1.5">Objective Goal Statement</label>
-                <textarea class="objective-input w-full rounded-xl border-black/15 px-3.5 py-2.5 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white custom-scrollbar" rows="2" placeholder="e.g. Student will independently transition between class activities...">${escapeHtml(objItem.objective)}</textarea>
+                <textarea class="objective-input w-full rounded-lg border-black/15 px-3.5 py-2.5 text-[13px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white custom-scrollbar" rows="2" placeholder="e.g. Student will independently transition between class activities...">${escapeHtml(objItem.objective)}</textarea>
             </div>
 
             <div>
@@ -1349,7 +1349,7 @@ document.getElementById('generate-goals-btn').addEventListener('click', function
                 let activityList = item.activities.map(a => `<li class="mb-1.5">${a}</li>`).join('');
                  
                 let tr = document.createElement('tr');
-                tr.className = "block sm:table-row bg-white border border-black/10 sm:border-none rounded-2xl sm:rounded-none shadow-sm sm:shadow-none hover:bg-slate-50 transition-colors";
+                tr.className = "block sm:table-row bg-white border border-black/10 sm:border-none rounded-lg sm:rounded-none hover:bg-slate-50 transition-colors";
                 tr.innerHTML = `
                     <td class="block sm:table-cell font-extrabold text-[#3B82F6] align-top py-4 px-5 border-b border-black/5 sm:border-none text-[13px]">
                         <div class="flex items-center gap-1.5 mb-1.5 flex-wrap">
@@ -1364,8 +1364,8 @@ document.getElementById('generate-goals-btn').addEventListener('click', function
                         <span class="sm:hidden text-[10px] font-extrabold text-[#9CA0AF] uppercase tracking-wider block mb-1.5">Suggested Activities</span>
                         <ul class="mb-0 pl-4 list-disc text-[#6B7086] text-[12px] font-medium leading-relaxed">${activityList}</ul>
                     </td>
-                    <td class="block sm:table-cell text-center align-middle py-4 px-5 bg-[#F4F6FA] sm:bg-transparent rounded-b-2xl sm:rounded-none">
-                        <button type="button" class="w-full inline-flex items-center justify-center px-4 py-2 border border-[#10B981]/50 text-[#10B981] text-[12px] font-extrabold rounded-xl hover:bg-[#10B981]/10 transition-colors use-goal-btn shadow-sm cursor-pointer">
+                    <td class="block sm:table-cell text-center align-middle py-4 px-5 bg-[#F4F6FA] sm:bg-transparent rounded-b-lg sm:rounded-none">
+                        <button type="button" class="w-full inline-flex items-center justify-center px-4 py-2 border border-[#10B981]/50 text-[#10B981] text-[12px] font-extrabold rounded-lg hover:bg-[#10B981]/10 transition-colors use-goal-btn cursor-pointer">
                             <i class="fa fa-arrow-down mr-1.5"></i> Add to Goal
                         </button>
                     </td>
@@ -1380,11 +1380,11 @@ document.getElementById('generate-goals-btn').addEventListener('click', function
                     renderCreateCards();
 
                     this.innerHTML = '<i class="fa fa-check mr-1"></i> Added to Goal';
-                    this.className = "w-full inline-flex items-center justify-center px-4 py-2 bg-[#10B981] text-white text-[12px] font-extrabold rounded-xl transition-colors use-goal-btn shadow-sm";
+                    this.className = "w-full inline-flex items-center justify-center px-4 py-2 bg-[#10B981] text-white text-[12px] font-extrabold rounded-lg transition-colors use-goal-btn";
                     
                     setTimeout(() => {
                         this.innerHTML = '<i class="fa fa-arrow-down mr-1"></i> Add Another';
-                        this.className = "w-full inline-flex items-center justify-center px-4 py-2 border border-[#10B981]/50 text-[#10B981] text-[12px] font-extrabold rounded-xl hover:bg-[#10B981]/10 transition-colors use-goal-btn shadow-sm";
+                        this.className = "w-full inline-flex items-center justify-center px-4 py-2 border border-[#10B981]/50 text-[#10B981] text-[12px] font-extrabold rounded-lg hover:bg-[#10B981]/10 transition-colors use-goal-btn";
                     }, 1500);
 
                     const container = document.getElementById('objectives-cards-container');
@@ -1438,11 +1438,11 @@ document.addEventListener("DOMContentLoaded", function() {
             }
             if (statusDisplay) {
                 if (isComplete) {
-                    statusDisplay.className = 'goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 font-extrabold text-[13px] shadow-sm select-none transition-all';
+                    statusDisplay.className = 'goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-600 font-extrabold text-[13px] select-none transition-colors';
                     statusDisplay.innerHTML = '<i class="fa fa-circle-check text-emerald-500 text-[14px]"></i> <span>Complete</span>';
                 } else {
-                    statusDisplay.className = 'goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-600 font-extrabold text-[13px] shadow-sm select-none transition-all';
-                    statusDisplay.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> <span>In Progress</span>';
+                    statusDisplay.className = 'goal-status-display flex items-center gap-2 px-4 py-2.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-600 font-extrabold text-[13px] select-none transition-colors';
+                    statusDisplay.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> <span>In Progress</span>';
                 }
             }
         }
@@ -1490,7 +1490,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         data.goals.forEach(item => {
                             let actListHtml = (item.activities || []).map(a => `<li class="text-[11px] text-[#6B7086]">${escapeHtml(a)}</li>`).join('');
                             let card = document.createElement('div');
-                            card.className = 'p-3 bg-[#F8FAFC] border border-black/10 rounded-xl shadow-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:border-[#8B5CF6]/40 transition-colors';
+                            card.className = 'p-3 bg-[#F8FAFC] border border-black/10 rounded-lg flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:border-[#8B5CF6]/40 transition-colors';
                             card.innerHTML = `
                                 <div class="flex-1">
                                     <div class="flex items-center gap-1.5 mb-1 flex-wrap">
@@ -1502,7 +1502,7 @@ document.addEventListener("DOMContentLoaded", function() {
                                     <p class="text-[12px] font-bold text-[#1E2657] m-0 mb-1 leading-snug">${escapeHtml(item.objective)}</p>
                                     <ul class="list-disc pl-4 space-y-0.5 m-0 mb-0">${actListHtml}</ul>
                                 </div>
-                                <button type="button" class="add-ai-to-edit-btn inline-flex items-center justify-center px-3 py-1.5 bg-[#10B981] hover:bg-emerald-600 text-white text-[11px] font-extrabold rounded-lg transition-colors shrink-0 shadow-sm cursor-pointer self-start sm:self-center">
+                                <button type="button" class="add-ai-to-edit-btn inline-flex items-center justify-center px-3 py-1.5 bg-[#10B981] hover:bg-emerald-600 text-white text-[11px] font-extrabold rounded-lg transition-colors shrink-0 cursor-pointer self-start sm:self-center">
                                     <i class="fa fa-plus mr-1"></i> Add to Goal
                                 </button>
                             `;
@@ -1551,14 +1551,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
             currentObjectives.forEach((objItem, objIndex) => {
                 const card = document.createElement('div');
-                card.className = 'bg-white border border-black/15 rounded-xl p-3.5 sm:p-4 shadow-sm';
+                card.className = 'bg-white border border-black/15 rounded-lg p-3.5 sm:p-4';
 
                 let actsHtml = '';
                 objItem.activities.forEach((act, actIndex) => {
                     actsHtml += `
                         <div class="edit-activity-row flex items-center gap-2 mb-2" data-act-index="${actIndex}">
-                            <input type="checkbox" class="edit-act-chk rounded border-black/20 text-[#3B82F6] focus:ring-[#3B82F6] cursor-pointer w-4 h-4 shrink-0 shadow-sm" ${act.checked ? 'checked' : ''}>
-                            <input type="text" class="edit-act-text flex-1 rounded-xl border-black/15 px-3 py-1.5 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white" placeholder="Activity / Intervention text" value="${escapeHtml(act.text)}">
+                            <input type="checkbox" class="edit-act-chk rounded border-black/20 text-[#3B82F6] focus:ring-[#3B82F6] cursor-pointer w-4 h-4 shrink-0" ${act.checked ? 'checked' : ''}>
+                            <input type="text" class="edit-act-text flex-1 rounded-lg border-black/15 px-3 py-1.5 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white" placeholder="Activity / Intervention text" value="${escapeHtml(act.text)}">
                             <button type="button" class="remove-edit-act-btn text-[#9CA0AF] hover:text-rose-500 p-1.5 transition-colors shrink-0 cursor-pointer" title="Remove Activity">
                                 <i class="fa fa-times text-xs"></i>
                             </button>
@@ -1578,7 +1578,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     <div class="mb-3">
                         <label class="block text-[10px] font-extrabold text-[#6B7086] uppercase tracking-widest mb-1">Objective Statement</label>
-                        <textarea class="edit-obj-statement w-full rounded-xl border-black/15 px-3 py-2 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] shadow-sm bg-white custom-scrollbar" rows="2">${escapeHtml(objItem.objective)}</textarea>
+                        <textarea class="edit-obj-statement w-full rounded-lg border-black/15 px-3 py-2 text-[12px] font-medium text-[#1E2657] focus:border-[#3B82F6] focus:ring-[#3B82F6] bg-white custom-scrollbar" rows="2">${escapeHtml(objItem.objective)}</textarea>
                     </div>
 
                     <div>
@@ -1693,8 +1693,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     totalBoxes++;
                     let text = line.trim().replace(/^\[[\s]*\]/, '').trim();
                     html += `
-                        <div class="flex items-start gap-3 mb-2 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <input class="dynamic-checkbox mt-0.5 rounded border-black/20 text-[#3B82F6] focus:ring-[#3B82F6] cursor-pointer w-4 h-4 shrink-0 shadow-sm" type="checkbox" data-line="${index}">
+                        <div class="flex items-start gap-3 mb-2 px-3 py-2.5 rounded-lg hover:bg-slate-50 transition-colors">
+                            <input class="dynamic-checkbox mt-0.5 rounded border-black/20 text-[#3B82F6] focus:ring-[#3B82F6] cursor-pointer w-4 h-4 shrink-0" type="checkbox" data-line="${index}">
                             <label class="text-[13px] font-medium text-[#1E2657] cursor-pointer leading-tight pt-[1px]">${text}</label>
                         </div>`;
                 } 
@@ -1703,8 +1703,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     checkedBoxes++;
                     let text = line.trim().replace(/^\[x\]/i, '').trim();
                     html += `
-                        <div class="flex items-start gap-3 mb-2 px-3 py-2.5 rounded-xl bg-[#F4F6FA] transition-colors border border-black/5">
-                            <input class="dynamic-checkbox mt-0.5 rounded border-[#10B981] bg-[#10B981] text-[#10B981] focus:ring-[#10B981] cursor-pointer w-4 h-4 shrink-0 shadow-sm" type="checkbox" data-line="${index}" checked>
+                        <div class="flex items-start gap-3 mb-2 px-3 py-2.5 rounded-lg bg-[#F4F6FA] transition-colors border border-black/5">
+                            <input class="dynamic-checkbox mt-0.5 rounded border-[#10B981] bg-[#10B981] text-[#10B981] focus:ring-[#10B981] cursor-pointer w-4 h-4 shrink-0" type="checkbox" data-line="${index}" checked>
                             <label class="text-[13px] font-medium text-[#9CA0AF] line-through cursor-pointer leading-tight pt-[1px]">${text}</label>
                         </div>`;
                 } 

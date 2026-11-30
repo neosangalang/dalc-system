@@ -4,47 +4,49 @@
 
 @section('content')
 
-<!-- Main Container (Background stripped to let app.blade.php gradient flow) -->
+<!-- Student record -->
 <div class="w-full max-w-[1200px] mx-auto space-y-6 md:space-y-8">
 
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2657] flex items-center gap-3 m-0 tracking-tight">
-            <div class="w-10 h-10 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 flex items-center justify-center text-[#3B82F6] shadow-sm shrink-0">
+        <h1 class="portal-page-title flex items-center gap-3 m-0">
+            <div class="w-10 h-10 rounded-md bg-[#3B82F6]/10 border border-[#3B82F6]/20 flex items-center justify-center text-[#3B82F6] shrink-0">
                 <i class="fa fa-user-graduate text-lg"></i>
             </div>
             {{ $student->first_name }} {{ $student->last_name }}'s Master File
-        </h2>
+        </h1>
         
         <!-- Adjusted route for the Teacher context -->
-        <a href="{{ route('teacher.students.index') }}" class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2.5 bg-white border border-[#9CA0AF] rounded-xl text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 hover:text-[#1E2657] shadow-sm transition-all focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1">
+        <a href="{{ route('teacher.students.index') }}" class="portal-secondary w-full sm:w-auto inline-flex justify-center items-center px-4 py-2.5 bg-white border border-[#9CA0AF] rounded-lg text-[13px] font-extrabold text-[#6B7086] hover:bg-slate-50 hover:text-[#1E2657] transition-colors focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-1">
             <i class="fa fa-arrow-left mr-2"></i> Back to Student List
         </a>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 w-full">
         
         <!-- LEFT COLUMN: Profile & Details -->
         <div class="lg:col-span-1 space-y-6 lg:space-y-8">
             
-            <div class="bg-white rounded-2xl shadow-sm border border-black/15 overflow-hidden">
-                <div class="p-6 text-center">
-                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-[#1E2657] to-[#12163A] flex items-center justify-center text-white text-3xl font-extrabold shadow-sm border border-black/10 mb-4 shrink-0">
+            <div data-tone="blue" class="portal-panel overflow-hidden">
+                <div class="flex items-start gap-3 p-4 sm:p-5">
+                    <div class="grid place-items-center w-11 h-11 shrink-0 rounded-md bg-[var(--portal-tint)] text-[var(--portal-accent)] text-base font-bold">
                         {{ strtoupper(substr($student->first_name, 0, 1)) }}{{ strtoupper(substr($student->last_name, 0, 1)) }}
                     </div>
-                    <h3 class="font-extrabold text-xl text-[#1E2657] mb-1 leading-tight">{{ $student->first_name }} {{ $student->last_name }}</h3>
-                    <p class="text-[13px] font-medium text-[#6B7086] mb-5">ID: {{ $student->student_id_number ?? 'N/A' }}</p>
+                    <div class="min-w-0">
+                    <h2 class="text-base font-semibold">{{ $student->first_name }} {{ $student->last_name }}</h2>
+                    <p class="text-sm text-slate-600 mt-0.5 mb-2 tabular-nums">ID: {{ $student->student_id_number ?? 'N/A' }}</p>
                     
                     @if($student->status === 'active')
-                        <span class="inline-flex px-4 py-1.5 text-[11px] font-extrabold rounded-md bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 uppercase tracking-widest">
+                        <span class="portal-status portal-status--green">
                             <i class="fa fa-check-circle mr-1.5 mt-0.5"></i> Currently Enrolled
                         </span>
                     @else
-                        <span class="inline-flex px-4 py-1.5 text-[11px] font-extrabold rounded-md bg-slate-100 text-[#6B7086] border border-black/10 uppercase tracking-widest">
+                        <span class="portal-status">
                             <i class="fa fa-archive mr-1.5 mt-0.5"></i> Archived
                         </span>
                     @endif
+                    </div>
                 </div>
-                
+
                 <div class="p-6 border-t border-black/10 bg-[#F4F6FA]/50">
                     <h6 class="font-extrabold text-[#9CA0AF] text-[10px] uppercase tracking-widest mb-4">Medical & Academic Info</h6>
                     
@@ -84,7 +86,7 @@
                         @if($hasDocs)
                             <div class="space-y-2">
                                 @foreach($allDocs as $doc)
-                                <a href="{{ route('secure.student-document', $doc->id) }}" target="_blank" class="w-full inline-flex items-center justify-between p-3 bg-white border border-[#9CA0AF] rounded-xl text-[12px] font-extrabold text-[#3B82F6] hover:bg-blue-50 transition-colors shadow-sm decoration-transparent">
+                                <a href="{{ route('secure.student-document', $doc->id) }}" target="_blank" class="document-action w-full inline-flex items-center justify-between p-3 border rounded-lg text-[12px] font-extrabold transition-colors decoration-transparent">
                                     <div class="flex items-center gap-2 truncate">
                                         <i class="fa fa-file-lines shrink-0"></i>
                                         <span class="truncate">{{ $doc->original_name }}</span>
@@ -94,7 +96,7 @@
                                 @endforeach
                             </div>
                         @else
-                            <div class="bg-[#F4F6FA] border border-black/5 rounded-xl p-4 text-center">
+                            <div class="bg-[#F4F6FA] border border-black/5 rounded-lg p-4 text-center">
                                 <p class="text-[12px] font-medium text-[#9CA0AF] m-0">No documents uploaded.</p>
                             </div>
                         @endif
@@ -102,11 +104,11 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl shadow-sm border border-black/15 p-6">
+            <div class="bg-white rounded-lg border border-black/15 p-6">
                 <h6 class="font-extrabold text-[#9CA0AF] text-[10px] uppercase tracking-widest mb-4">Assigned Personnel</h6>
                 
-                <div class="flex items-center p-3.5 mb-3 bg-[#F4F6FA] border border-black/5 rounded-xl">
-                    <div class="w-10 h-10 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] flex items-center justify-center shrink-0 mr-3 border border-[#3B82F6]/20">
+                <div class="flex items-center p-3.5 mb-3 bg-[#F4F6FA] border border-black/5 rounded-lg">
+                    <div class="w-10 h-10 rounded-md bg-[#3B82F6]/10 text-[#3B82F6] flex items-center justify-center shrink-0 mr-3 border border-[#3B82F6]/20">
                         <i class="fa fa-chalkboard-teacher text-sm"></i>
                     </div>
                     <div>
@@ -115,9 +117,9 @@
                     </div>
                 </div>
 
-                <div class="p-3.5 bg-[#F4F6FA] border border-black/5 rounded-xl">
+                <div class="p-3.5 bg-[#F4F6FA] border border-black/5 rounded-lg">
                     <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-full bg-[#10B981]/10 text-[#10B981] flex items-center justify-center shrink-0 mr-3 border border-[#10B981]/20">
+                        <div class="w-10 h-10 rounded-md bg-[#10B981]/10 text-[#10B981] flex items-center justify-center shrink-0 mr-3 border border-[#10B981]/20">
                             <i class="fa fa-heart text-sm"></i>
                         </div>
                         <div class="min-w-0 flex-1">
@@ -182,18 +184,18 @@
                                 <span class="text-[9px] font-extrabold text-[#9CA0AF] uppercase tracking-widest block">Sign-In Method</span>
                                 <span x-show="mfaEnabled"
                                       x-cloak
-                                      class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#8B5CF6] transition-all duration-200">
+                                      class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#8B5CF6] transition-colors duration-150">
                                     <i class="fa fa-shield-alt text-[10px]"></i> MFA Required
                                 </span>
                                 <span x-show="!mfaEnabled"
                                       x-cloak
-                                      class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#3B82F6] transition-all duration-200">
+                                      class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#3B82F6] transition-colors duration-150">
                                     <i class="fa fa-key text-[10px]"></i> Normal Sign-In
                                 </span>
                             </div>
                             <button type="button"
                                     @click="toggleMfa()"
-                                    class="px-2.5 py-1.5 bg-white border border-black/15 text-[11px] font-extrabold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                                    class="px-2.5 py-1.5 bg-white border border-black/15 text-[11px] font-extrabold rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer"
                                     :class="mfaEnabled ? 'text-[#8B5CF6] hover:border-[#8B5CF6]/40' : 'text-[#3B82F6] hover:border-[#3B82F6]/40'"
                                     :title="mfaEnabled ? 'Switch to Normal Sign-In' : 'Require Two-Factor Authentication'">
                                 <i class="fa text-xs" :class="mfaEnabled ? 'fa-shield-halved' : 'fa-unlock-alt'"></i>

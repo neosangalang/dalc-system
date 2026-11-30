@@ -73,33 +73,32 @@
             letter-spacing: 0.05em;
         }
     </style>
+    <link href="{{ asset('css/portal.css') }}" rel="stylesheet">
 </head>
 
-<body class="font-['Nunito'] bg-[#F4F6FB] text-[#1E2657] antialiased min-h-screen flex flex-col selection:bg-[#4F6AF5] selection:text-white">
+<body class="portal-shell font-['Inter'] antialiased min-h-screen flex flex-col">
 
     <!-- TOP HEADER -->
-    <header class="no-print sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#1E2657]/10 shadow-sm">
+    <header class="no-print sticky top-0 z-50 bg-white border-t-2 border-t-[var(--portal-accent)] border-b border-[#1E2657]/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="{{ Auth::check() ? route(strtolower(Auth::user()->role) . '.dashboard') : route('login') }}" class="flex items-center gap-3 group text-decoration-none">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1E2657] to-[#2E3D8F] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:scale-105 transition-transform">
-                    DA
-                </div>
+                <span class="portal-school-mark"><img src="{{ asset('image/logo.png') }}" alt=""></span>
                 <div>
-                    <h1 class="text-sm sm:text-base font-extrabold text-[#1E2657] leading-tight m-0">Dream Achievers Learning Center</h1>
-                    <p class="text-[11px] font-semibold text-[#6B7280] m-0">Institutional Governance & Legal Portal</p>
+                    <h1 class="portal-page-title leading-tight m-0">Dream Achievers Learning Center</h1>
+                    <p class="text-[11px] font-semibold text-[#6B7280] m-0">School policies</p>
                 </div>
             </a>
 
             <div class="flex items-center gap-2.5">
-                <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#1E2657] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-black/5">
+                <button onclick="window.print()" class="document-action hidden sm:inline-flex items-center gap-1.5 px-3 text-xs font-semibold transition-colors">
                     <i class="fa fa-print"></i> Print / Save PDF
                 </button>
                 @if(Auth::check())
-                    <a href="{{ route(strtolower(Auth::user()->role) . '.dashboard') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold text-white bg-[#4F6AF5] hover:bg-[#3b54d1] rounded-lg shadow-sm transition-all">
+                    <a href="{{ route(strtolower(Auth::user()->role) . '.dashboard') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold text-white bg-[#4F6AF5] hover:bg-[#3b54d1] rounded-lg transition-colors">
                         <i class="fa fa-arrow-left"></i> Back to Dashboard
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold text-white bg-[#4F6AF5] hover:bg-[#3b54d1] rounded-lg shadow-sm transition-all">
+                    <a href="{{ route('login') }}" class="portal-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold rounded-lg transition-colors">
                         <i class="fa fa-sign-in-alt"></i> Portal Login
                     </a>
                 @endif
@@ -108,8 +107,7 @@
     </header>
 
     <!-- HERO BANNER -->
-    <div class="no-print bg-gradient-to-br from-[#1E2657] via-[#2E3D8F] to-[#4F6AF5] text-white py-10 px-4 sm:px-6 shadow-md relative overflow-hidden">
-        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="no-print bg-white border-b border-slate-200 py-5 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span class="legal-badge bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
@@ -120,26 +118,26 @@
                 </span>
             </div>
             <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight m-0">@yield('page_title', 'Terms & Institutional Policies')</h2>
-            <p class="text-xs sm:text-sm text-slate-200 mt-2 max-w-3xl leading-relaxed m-0">
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed m-0">
                 Dream Achievers Learning Center (DALC) upholds stringent safeguards for confidential Special Education (SPED) student records, clinical diagnostic evaluations, and parent-teacher collaboration.
             </p>
         </div>
     </div>
 
     <!-- TAB NAVIGATION BAR -->
-    <nav class="no-print sticky top-16 z-40 bg-white border-b border-[#1E2657]/10 shadow-xs">
+    <nav class="no-print sticky top-16 z-40 bg-white border-b border-[#1E2657]/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex space-x-1 sm:space-x-3 overflow-x-auto py-2.5 custom-scrollbar text-xs sm:text-sm font-extrabold">
                 <a href="{{ route('legal.terms') }}" 
-                   class="px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.terms') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
+                   class="px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.terms') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
                     <i class="fa fa-file-contract"></i> Terms & Conditions
                 </a>
                 <a href="{{ route('legal.privacy') }}" 
-                   class="px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.privacy') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
+                   class="px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.privacy') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
                     <i class="fa fa-user-shield"></i> Privacy Policy (RA 10173)
                 </a>
                 <a href="{{ route('legal.parental-consent') }}" 
-                   class="px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.parental-consent') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
+                   class="px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap flex items-center gap-2 {{ request()->routeIs('legal.parental-consent') ? 'bg-[#1E2657] text-white shadow-sm' : 'text-[#4B5563] hover:text-[#1E2657] hover:bg-slate-100' }}">
                     <i class="fa fa-handshake"></i> Parental Consent & Media
                 </a>
             </div>
@@ -152,7 +150,7 @@
             
             <!-- Table of Contents (Desktop Sticky Sidebar) -->
             <aside class="no-print hidden lg:block lg:col-span-4 sticky top-36">
-                <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-sm space-y-4">
+                <div class="bg-white rounded-lg p-5 border border-black/10 space-y-4">
                     <div class="flex items-center justify-between border-b border-black/5 pb-3">
                         <span class="text-xs font-black uppercase tracking-wider text-[#6B7280]">Table of Contents</span>
                         <span class="text-[11px] font-bold text-[#10B981] bg-emerald-50 px-2 py-0.5 rounded-md">
@@ -169,7 +167,7 @@
             </aside>
 
             <!-- Main Legal Document Card -->
-            <article class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-10 border border-black/10 shadow-sm legal-card legal-content">
+            <article class="lg:col-span-8 bg-white rounded-lg p-6 sm:p-10 border border-black/10 legal-card legal-content">
                 <div class="border-b border-black/10 pb-4 mb-6 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <div>
                         <span class="text-xs font-extrabold text-[#4F6AF5] uppercase tracking-wider">Dream Achievers Learning Center</span>
@@ -183,9 +181,9 @@
                 @yield('document_body')
 
                 <!-- Document Signature / Authority Stamp -->
-                <div class="mt-12 pt-6 border-t border-black/10 bg-[#F8FAFC] rounded-xl p-5 border">
+                <div class="mt-12 pt-6 border-t border-black/10 bg-[#F8FAFC] rounded-lg p-5 border">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-[#10B981] text-white flex items-center justify-center font-bold text-lg shrink-0">
+                        <div class="w-10 h-10 rounded-md bg-[#10B981] text-white flex items-center justify-center font-bold text-lg shrink-0">
                             ✓
                         </div>
                         <div>
