@@ -259,25 +259,25 @@ class GuardianDailyReportAndRecommendationTest extends TestCase
             'created_at' => now(), // Typed in today
         ]);
 
-        // 1. Visit "Today's Active Session": Yesterday's activity must NOT be displayed here
+        // Yesterday's activity belongs in the archive.
         $todayResponse = $this->actingAs($guardian)
             ->withSession(['mfa_verified' => true, 'active_child_id' => $student->id])
             ->get(route('guardian.recommendations'));
 
         $todayResponse->assertOk();
         $todayResponse->assertDontSee('Lucas completed puzzle games yesterday.');
-        $todayResponse->assertSee("Today's Active Session", false);
-        $todayResponse->assertSee('Previous Reports (1)');
+        $todayResponse->assertSee('notes and activities');
+        $todayResponse->assertSee('Past notes (1)');
         $todayResponse->assertDontSee('Archive & History');
 
-        // 2. Visit "Previous Reports" (Archive): Yesterday's activity must appear here
+        // The archived activity remains available by date.
         $archiveResponse = $this->actingAs($guardian)
             ->withSession(['mfa_verified' => true, 'active_child_id' => $student->id])
             ->get(route('guardian.logs.archive'));
 
         $archiveResponse->assertOk();
         $archiveResponse->assertSee('Lucas completed puzzle games yesterday.');
-        $archiveResponse->assertSee('Previous Reports (1)');
+        $archiveResponse->assertSee('Past notes (1)');
         $archiveResponse->assertSee('id="activity_date_selector"', false);
         // Quarter filter buttons should NOT exist
         $archiveResponse->assertDontSee('>All<', false);
