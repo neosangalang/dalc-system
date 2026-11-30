@@ -17,8 +17,8 @@ class AdminUserSeeder extends Seeder
 
             User::create([
                 'name'      => 'System Administrator',
-                'username'  => env('ADMIN_DEFAULT_USERNAME', 'admin'),
-                'email'     => env('ADMIN_DEFAULT_EMAIL', 'admin@dalc.edu'),
+                'username'  => config('app.system_administrator.username'),
+                'email'     => config('app.system_administrator.email'),
                 'password'  => Hash::make($password),
                 'role'      => 'admin',
                 'is_active' => true,

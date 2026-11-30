@@ -12,6 +12,12 @@ class UserActivityLog extends Model
 {
     use HasFactory;
 
+    private const SAMPLE_ACTION_CATEGORIES = [
+        'sample_daily_log' => 'ai_formatting',
+        'sample_iep_goal' => 'iep_creation',
+        'sample_quarterly_report' => 'document_approval',
+    ];
+
     protected $table = 'user_activity_logs';
 
     protected $fillable = [
@@ -32,6 +38,11 @@ class UserActivityLog extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public static function standardActionType(?string $actionType): ?string
+    {
+        return self::SAMPLE_ACTION_CATEGORIES[$actionType] ?? $actionType;
     }
 
     /**
@@ -99,12 +110,12 @@ class UserActivityLog extends Model
     /**
      * Scope for multi-parameter search & filtering.
      */
-    public function scopeFilter($query, array $filters)
+    public function scopeFilter($query, array $filters, ?string $additionalSearchColumn = null)
     {
         // 1. Global Keyword Search
         if (!empty($filters['search'])) {
             $search = trim($filters['search']);
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search, $additionalSearchColumn) {
                 $q->where('user_name', 'like', "%{$search}%")
                   ->orWhere('user_username', 'like', "%{$search}%")
                   ->orWhere('action', 'like', "%{$search}%")
@@ -112,6 +123,10 @@ class UserActivityLog extends Model
                   ->orWhere('ip_address', 'like', "%{$search}%")
                   ->orWhere('target_id', 'like', "%{$search}%")
                   ->orWhere('student_name', 'like', "%{$search}%");
+
+                if ($additionalSearchColumn !== null) {
+                    $q->orWhere($additionalSearchColumn, 'like', "%{$search}%");
+                }
             });
         }
 
@@ -132,15 +147,21 @@ class UserActivityLog extends Model
 
         // 4. Filter by Action Type
         if (!empty($filters['action_type']) && $filters['action_type'] !== 'all') {
-            $query->where('action_type', $filters['action_type']);
+            $actionType = self::standardActionType($filters['action_type']);
+            $sampleTypes = array_keys(self::SAMPLE_ACTION_CATEGORIES, $actionType, true);
+            $query->whereIn('action_type', [$actionType, ...$sampleTypes]);
         }
 
-        // 5. Filter by Date Range
+        return $query->filterDateRange($filters);
+    }
+
+    public function scopeFilterDateRange($query, array $filters, string $column = 'created_at')
+    {
         if (!empty($filters['start_date'])) {
-            $query->whereDate('created_at', '>=', $filters['start_date']);
+            $query->whereDate($column, '>=', $filters['start_date']);
         }
         if (!empty($filters['end_date'])) {
-            $query->whereDate('created_at', '<=', $filters['end_date']);
+            $query->whereDate($column, '<=', $filters['end_date']);
         }
 
         return $query;

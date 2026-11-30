@@ -154,6 +154,163 @@ class AuditLogTest extends TestCase
         $response->assertDontSee('Neo Vance');
     }
 
+    public function test_displayed_audit_action_matches_the_filter_label()
+    {
+        $admin = $this->createAdmin();
+        config(['app.system_administrator.username' => 'system-admin']);
+        $systemAdmin = User::factory()->create([
+            'username' => 'system-admin',
+            'email' => 'system-admin@example.com',
+            'role' => 'admin',
+        ]);
+
+        UserActivityLog::record(
+            action: 'Teacher Account Creation Date Backfilled',
+            actionType: 'account_creation_date_backfill',
+            details: 'The original creation date is recorded in the event details.',
+            user: $admin,
+        );
+
+        UserActivityLog::record(
+            action: 'Account Credentials Updated',
+            actionType: 'account_credentials',
+            details: 'The administrator changed the account username.',
+            user: $admin,
+        );
+
+        UserActivityLog::record(
+            action: 'Guardian Account Creation Date Backfilled',
+            actionType: 'account_creation_date_backfill',
+        );
+
+        $this->actingAs($admin)
+            ->withSession(['mfa_verified' => true])
+            ->get(route('admin.audit-logs.index', ['action_type' => 'account_creation_date_backfill']))
+            ->assertOk()
+            ->assertSee('>Account Creation</option>', false)
+            ->assertSee('>Student Profile Creation</option>', false)
+            ->assertSee('<span>Account Creation</span>', false)
+            ->assertSee('&quot;action&quot;:&quot;Account Creation&quot;', false)
+            ->assertSeeText('System Administrator')
+            ->assertSeeText($systemAdmin->email)
+            ->assertDontSeeText('Admin Import')
+            ->assertSee('&quot;user_email&quot;:&quot;system-admin@example.com&quot;,&quot;user_role&quot;:&quot;Admin&quot;', false)
+            ->assertSee('Effective date')
+            ->assertSee('The original creation date is recorded in the event details.')
+            ->assertDontSee('The administrator changed the account username.');
+    }
+
+    public function test_audit_list_combines_student_creation_with_its_effective_date()
+    {
+        $admin = $this->createAdmin();
+        config([
+            'app.system_administrator.username' => 'system-admin',
+            'app.system_administrator.email' => 'imports@example.com',
+        ]);
+        $creation = UserActivityLog::record(
+            action: 'Student Profile Enrolled',
+            actionType: 'student_create',
+            targetType: 'Student',
+            targetId: 42,
+            studentName: 'Iris Sample',
+        );
+        $creation->forceFill(['created_at' => '2026-11-30 05:55:48'])->save();
+
+        $effectiveDate = UserActivityLog::record(
+            action: 'Student Profile Creation Date Changed',
+            actionType: 'student_creation_date_backfill',
+            details: 'Linked to the guardian account guardian_sample.',
+            targetType: 'Student',
+            targetId: 42,
+            studentName: 'Iris Sample',
+        );
+        $effectiveDate->forceFill(['created_at' => '2026-11-10 02:20:42'])->save();
+
+        foreach (['2026-11-10', '2026-11-30'] as $date) {
+            $this->actingAs($admin)
+                ->withSession(['mfa_verified' => true])
+                ->get(route('admin.audit-logs.index', [
+                    'action_type' => 'student_create',
+                    'start_date' => $date,
+                    'end_date' => $date,
+                    'search' => 'guardian_sample',
+                ]))
+                ->assertOk()
+                ->assertViewHas('logs', fn ($logs) => $logs->total() === 1 && $logs->first()->id === $creation->id)
+                ->assertSeeInOrder(['Nov 10, 2026', '02:20:42 AM', 'Effective date', 'Recorded Nov 30, 2026 05:55:48 AM'])
+                ->assertSeeInOrder(['System Administrator', 'imports@example.com', 'bg-red-50 text-red-700 border-red-200', 'Admin'])
+                ->assertSee('<span>Student Profile Creation</span>', false);
+        }
+
+        $this->assertDatabaseHas('user_activity_logs', ['id' => $creation->id, 'action_type' => 'student_create']);
+        $this->assertDatabaseHas('user_activity_logs', ['id' => $effectiveDate->id, 'action_type' => 'student_creation_date_backfill']);
+    }
+
+    public function test_sample_audit_activity_uses_the_existing_action_filters()
+    {
+        $admin = $this->createAdmin();
+        $teacher = $this->createTeacher();
+        config(['app.system_administrator.email' => 'imports@example.com']);
+        $categories = [
+            ['sample_daily_log', 'Sample Daily Log Published', 'ai_formatting', 'Daily Log AI Formatting'],
+            ['sample_iep_goal', 'Sample IEP Goal Created', 'iep_creation', 'IEP Creation'],
+            ['sample_quarterly_report', 'Sample Quarterly Report Published', 'document_approval', 'Document Approval/Stamping'],
+        ];
+
+        foreach ($categories as [$sampleType, $sampleLabel, $actionType, $actionLabel]) {
+            $isAdminSample = $sampleType === 'sample_quarterly_report';
+            $actorName = $isAdminSample ? 'System Administrator' : $teacher->name;
+            $role = $isAdminSample ? 'Admin' : 'SPED Teacher';
+            $log = UserActivityLog::record(
+                action: $sampleLabel,
+                actionType: $sampleType,
+                details: '[Sample] Generated for the guardian portal.',
+            );
+            $log->forceFill([
+                'user_id' => $isAdminSample ? null : $teacher->id,
+                'user_name' => $actorName,
+                'user_username' => $isAdminSample ? null : $teacher->username,
+                'user_role' => $role,
+                'ip_address' => $isAdminSample ? null : '127.0.0.1',
+                'user_agent' => $isAdminSample ? null : 'Mozilla/5.0 (Sample Browser)',
+                'created_at' => '2026-11-10 03:24:37',
+            ])->save();
+            $regularLog = UserActivityLog::record(action: $actionLabel, actionType: $actionType, user: $isAdminSample ? $admin : $teacher);
+            $regularLog->forceFill(['created_at' => '2026-11-12 03:24:37'])->save();
+
+            $filter = ['action_type' => $actionType, 'role' => $role];
+            $response = $this->actingAs($admin)
+                ->withSession(['mfa_verified' => true])
+                ->get(route('admin.audit-logs.index', $filter))
+                ->assertOk()
+                ->assertViewHas('logs', fn ($logs) => $logs->pluck('id')->all() === [$regularLog->id, $log->id])
+                ->assertSeeInOrder(['Nov 10, 2026', '11:24:37 AM', 'Sample timestamp (Manila)', $actorName])
+                ->assertSee("<span>{$actionLabel}</span>", false)
+                ->assertSeeText('[Sample] Generated for the guardian portal.')
+                ->assertDontSee('value="sample_', false)
+                ->assertDontSee($sampleLabel);
+
+            if ($isAdminSample) {
+                $response->assertSeeText('imports@example.com');
+            } else {
+                $response->assertSee('@<span>sped_teacher</span>', false)
+                    ->assertSee('bg-blue-50 text-blue-700 border-blue-200', false)
+                    ->assertSee('&quot;ip_address&quot;:&quot;127.0.0.1&quot;', false)
+                    ->assertSee('title="Mozilla/5.0 (Sample Browser)"', false)
+                    ->assertDontSee('imports@example.com');
+            }
+
+            $this->get(route('admin.audit-logs.show', $log->id))
+                ->assertOk()
+                ->assertJsonPath('log.action', $actionLabel)
+                ->assertJsonPath('log.action_type', $actionType);
+
+            $csv = $this->get(route('admin.audit-logs.export', $filter))->assertOk()->streamedContent();
+            $this->assertStringContainsString('[Sample] Generated for the guardian portal.', $csv);
+            $this->assertStringNotContainsString($sampleType, $csv);
+        }
+    }
+
     public function test_audit_logs_csv_export_works()
     {
         $admin = $this->createAdmin();

@@ -98,7 +98,7 @@
                             <td class="flex justify-between items-center gap-3 md:table-cell px-4 py-2.5 md:px-6 md:py-4 border-b border-slate-100 md:border-none mt-1 md:mt-0">
                                 <span class="guardian-report-label md:hidden">Report Type</span>
                                 <span class="guardian-report-value font-semibold">
-                                    {{ ucwords(str_replace('_', ' ', $report->report_type)) }}
+                                    {{ $report->isSample() ? 'Sample ' : '' }}{{ ucwords(str_replace('_', ' ', $report->report_type)) }}
                                 </span>
                             </td>
                             
@@ -106,7 +106,7 @@
                             <td class="flex justify-between items-center gap-3 md:table-cell px-4 py-2.5 md:px-6 md:py-4 border-b border-slate-100 md:border-none">
                                 <span class="guardian-report-label md:hidden">Prepared By</span>
                                 <span class="guardian-report-value">
-                                    Teacher {{ $report->teacher->name ?? 'N/A' }}
+                                    {{ $report->isSample() ? 'System Administrator' : 'Teacher ' . ($report->teacher->name ?? 'N/A') }}
                                 </span>
                             </td>
 
@@ -224,7 +224,9 @@
                                     </div>
                                 @endif
                                 
-                                <p class="mt-5 sm:mt-6 mb-0 text-slate-600 font-medium italic text-[13px] sm:text-base">Warmly,<br>Teacher {{ $report->teacher->name ?? 'Staff' }}</p>
+                                @unless($report->isSample())
+                                    <p class="mt-5 sm:mt-6 mb-0 text-slate-600 font-medium italic text-[13px] sm:text-base">Warmly,<br>Teacher {{ $report->teacher->name ?? 'Staff' }}</p>
+                                @endunless
                             @else
                                 @if($report->image_path)
                                     <div class="mb-5 p-3 sm:p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">

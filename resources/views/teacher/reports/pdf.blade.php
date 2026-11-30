@@ -80,9 +80,11 @@
 </head>
 <body>
 
+    @php($isSample = $report->isSample())
+
     <div class="header">
         <h1 class="school-name">Dream Achievers Learning Center PH</h1>
-        <div class="subtitle">Official Student Progress Report</div>
+        <div class="subtitle">{{ $isSample ? 'Sample Student Progress Report' : 'Official Student Progress Report' }}</div>
     </div>
 
     <table class="student-info">
@@ -94,7 +96,7 @@
         </tr>
         <tr>
             <td class="label">Prepared By:</td>
-            <td>{{ $report->teacher->name }}</td>
+            <td>{{ $isSample ? 'System Administrator' : $report->teacher->name }}</td>
             <td class="label">Report Type:</td>
             <td style="text-transform: capitalize;">{{ str_replace('_', ' ', $report->report_type) }}</td>
         </tr>
@@ -104,6 +106,7 @@
         {!! nl2br(e($report->content)) !!}
     </div>
 
+    @unless($isSample)
     <!-- OFFICIAL DIGITAL AUDIT STAMP SECTION -->
     <div style="margin-top: 40px; width: 100%; page-break-inside: avoid;">
         <div style="border: 2px solid #1E2657; border-radius: 10px; padding: 14px 18px; background-color: #F8FAFC; max-width: 480px; margin: 0 auto;">
@@ -131,6 +134,7 @@
             </table>
         </div>
     </div>
+    @endunless
 
     <div style="clear: both;"></div>
 

@@ -9,6 +9,8 @@ class Report extends Model
 {
     use HasFactory;
 
+    public const SAMPLE_PREFIX = '[Sample]';
+
     public const SCHOOL_TERMS = [
         'q1' => 'Quarter 1',
         'q2' => 'Quarter 2',
@@ -31,6 +33,11 @@ class Report extends Model
         'approved_by',
         'approved_at',
     ];
+
+    public function isSample(): bool
+    {
+        return str_starts_with((string) $this->content, self::SAMPLE_PREFIX);
+    }
 
     // Link the report to the Student
     public function student()

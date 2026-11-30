@@ -186,7 +186,7 @@
                     <select id="filter_action_type" name="action_type" class="w-full bg-[#F8F9FD] border border-black/15 rounded-lg px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#1E2657] focus:bg-white focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition outline-none">
                         <option value="">All Actions</option>
                         @foreach($availableActionTypes as $actionKey => $actionLabel)
-                            <option value="{{ $actionKey }}" {{ request('action_type') === $actionKey ? 'selected' : '' }}>{{ $actionLabel }}</option>
+                            <option value="{{ $actionKey }}" {{ $filters['action_type'] === $actionKey ? 'selected' : '' }}>{{ $actionLabel }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -258,8 +258,32 @@
                     <tbody class="divide-y divide-black/5 text-xs sm:text-[13px]">
                         @foreach($logs as $log)
                             @php
+                                $standardActionType = \App\Models\UserActivityLog::standardActionType($log->action_type);
+                                $isSampleActivity = $standardActionType !== $log->action_type;
+                                $displayActionType = $standardActionType === 'student_creation_date_backfill'
+                                    ? 'student_create' : $standardActionType;
+                                $displayAction = $availableActionTypes[$displayActionType] ?? $log->action;
+                                $effectiveCreationAt = $log->effective_creation_at;
+                                $displayTimestamp = $isSampleActivity
+                                    ? $log->created_at->copy()->setTimezone('Asia/Manila')
+                                    : ($effectiveCreationAt ?? $log->created_at);
+                                $showsEffectiveDate = $effectiveCreationAt !== null || in_array($log->action_type, [
+                                    'account_creation_date_backfill',
+                                    'student_creation_date_backfill',
+                                ], true);
+                                $timestampLabel = $isSampleActivity ? 'Sample timestamp (Manila)' : ($showsEffectiveDate ? 'Effective date' : null);
+                                $isAdminImport = $log->user_id === null && $log->user_role === 'System'
+                                    && ($effectiveCreationAt !== null || ($showsEffectiveDate && in_array($log->action, [
+                                        'Guardian Account Creation Date Backfilled',
+                                        'Student Profile Creation Date Changed',
+                                    ], true)));
+                                $displayUserName = $isAdminImport ? 'System Administrator' : $log->user_name;
+                                $isSystemAdminSample = $isSampleActivity && $log->user_id === null && $log->user_role === 'Admin';
+                                $displayUserEmail = ($isAdminImport || $isSystemAdminSample) ? $systemAdminEmail : null;
+                                $displayUserRole = $isAdminImport ? 'Admin' : $log->user_role;
+
                                 // Color badges for roles
-                                $roleBadgeClass = match($log->user_role) {
+                                $roleBadgeClass = match($displayUserRole) {
                                     'Admin' => 'bg-red-50 text-red-700 border-red-200',
                                     'SPED Teacher' => 'bg-blue-50 text-blue-700 border-blue-200',
                                     'Guardian' => 'bg-purple-50 text-purple-700 border-purple-200',
@@ -267,7 +291,7 @@
                                 };
 
                                 // Icons & badge colors for action types
-                                $actionConfig = match($log->action_type) {
+                                $actionConfig = match($displayActionType) {
                                     'login' => ['icon' => 'fa-arrow-right-to-bracket', 'badge' => 'bg-emerald-50 text-emerald-700 border-emerald-200'],
                                     'logout' => ['icon' => 'fa-arrow-right-from-bracket', 'badge' => 'bg-slate-100 text-slate-600 border-slate-200'],
                                     'password_reset' => ['icon' => 'fa-key', 'badge' => 'bg-amber-50 text-amber-700 border-amber-200'],
@@ -289,33 +313,40 @@
                                 <!-- 1. Exact Date / Timestamp -->
                                 <td class="py-3.5 px-4 sm:px-5 align-top whitespace-nowrap">
                                     <div class="font-extrabold text-[#1E2657] text-xs">
-                                        {{ $log->created_at->format('M d, Y') }}
+                                        {{ $displayTimestamp->format('M d, Y') }}
                                     </div>
                                     <div class="text-[11px] font-mono text-[#6B7086] mt-0.5">
-                                        {{ $log->created_at->format('h:i:s A') }}
+                                        {{ $displayTimestamp->format('h:i:s A') }}
                                     </div>
-                                    <div class="text-[10px] text-[#9CA0AF] font-bold mt-1">
-                                        {{ $log->created_at->diffForHumans() }}
+                                    <div class="text-[10px] text-[#6B7086] font-semibold mt-1">
+                                        {{ $timestampLabel ?? $log->created_at->diffForHumans() }}
                                     </div>
+                                    @if($effectiveCreationAt)
+                                        <div class="text-[10px] text-[#6B7086] mt-1">Recorded {{ $log->created_at->format('M d, Y h:i:s A') }}</div>
+                                    @endif
                                 </td>
 
                                 <!-- 2. User Details (Name, Username, Role) -->
                                 <td class="py-3.5 px-4 align-top">
                                     <div class="flex items-start gap-2.5">
                                         <div class="w-8 h-8 rounded-md text-white flex items-center justify-center font-black text-xs shrink-0 bg-[#1E2657]">
-                                            {{ strtoupper(substr($log->user_name ?? 'U', 0, 1)) }}
+                                            {{ strtoupper(substr($displayUserName ?? 'U', 0, 1)) }}
                                         </div>
                                         <div class="min-w-0">
                                             <div class="font-extrabold text-[#1E2657] leading-tight truncate">
-                                                {{ $log->user_name }}
+                                                {{ $displayUserName }}
                                             </div>
-                                            @if($log->user_username)
+                                            @if($displayUserEmail)
+                                                <div class="text-[11px] text-[#6B7086] font-mono break-all">
+                                                    {{ $displayUserEmail }}
+                                                </div>
+                                            @elseif($log->user_username)
                                                 <div class="text-[11px] text-[#6B7086] font-mono">
                                                     @<span>{{ $log->user_username }}</span>
                                                 </div>
                                             @endif
                                             <span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 rounded text-[10px] font-black uppercase tracking-wider border {{ $roleBadgeClass }}">
-                                                {{ $log->user_role }}
+                                                {{ $displayUserRole }}
                                             </span>
                                         </div>
                                     </div>
@@ -325,7 +356,7 @@
                                 <td class="py-3.5 px-4 align-top">
                                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black border {{ $actionConfig['badge'] }} mb-1">
                                         <i class="fa-solid {{ $actionConfig['icon'] }} text-[11px]"></i>
-                                        <span>{{ $log->action }}</span>
+                                        <span>{{ $displayAction }}</span>
                                     </div>
                                     @if($log->details)
                                         <p class="text-xs text-[#6B7086] font-medium leading-relaxed m-0 max-w-sm line-clamp-2" title="{{ $log->details }}">
@@ -357,7 +388,7 @@
                                 <td class="py-3.5 px-4 align-top whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#F0F3FA] text-[#1E2657] border border-[#1E2657]/10">
                                         <i class="fa-solid fa-network-wired text-[9px] text-[#3B82F6]"></i>
-                                        <span>{{ $log->ip_address ?? '127.0.0.1' }}</span>
+                                        <span>{{ $log->ip_address ?? ($isSampleActivity ? 'N/A' : '127.0.0.1') }}</span>
                                     </div>
                                     @if($log->user_agent)
                                         <div class="text-[10px] text-[#9CA0AF] truncate max-w-[150px] mt-1" title="{{ $log->user_agent }}">
@@ -370,16 +401,20 @@
                                 <td class="py-3.5 px-4 align-top text-center">
                                     <button type="button" @click="viewDetails({{ json_encode([
                                         'id' => $log->id,
-                                        'timestamp' => $log->created_at->format('M d, Y h:i:s A'),
-                                        'user_name' => $log->user_name,
+                                        'timestamp' => $displayTimestamp->format('M d, Y h:i:s A'),
+                                        'timestamp_label' => $timestampLabel ?? 'Recorded at',
+                                        'recorded_creation_at' => $effectiveCreationAt ? $log->created_at->format('M d, Y h:i:s A') : null,
+                                        'effective_creation_details' => $log->effective_creation_details,
+                                        'user_name' => $displayUserName,
                                         'user_username' => $log->user_username ?? 'N/A',
-                                        'user_role' => $log->user_role,
-                                        'action' => $log->action,
-                                        'action_type' => $log->action_type,
+                                        'user_email' => $displayUserEmail,
+                                        'user_role' => $displayUserRole,
+                                        'action' => $displayAction,
+                                        'action_type' => $standardActionType,
                                         'target_type' => $log->target_type ?? 'N/A',
                                         'target_id' => $log->target_id ?? 'N/A',
                                         'student_name' => $log->student_name ?? 'N/A',
-                                        'ip_address' => $log->ip_address ?? '127.0.0.1',
+                                        'ip_address' => $log->ip_address ?? ($isSampleActivity ? 'N/A' : '127.0.0.1'),
                                         'user_agent' => $log->user_agent ?? 'N/A',
                                         'details' => $log->details ?? 'None'
                                     ]) }})" class="w-8 h-8 rounded-lg bg-slate-100 text-[#1E2657] hover:bg-[#1E2657] hover:text-white transition flex items-center justify-center cursor-pointer" title="Inspect Full Event Metadata">
@@ -449,17 +484,25 @@
                                     <span class="text-[11px] text-[#6B7086] block">Full Name:</span>
                                     <span class="font-extrabold text-[#1E2657]" x-text="selectedLog.user_name"></span>
                                 </div>
-                                <div>
+                                <div x-show="selectedLog.user_email">
+                                    <span class="text-[11px] text-[#6B7086] block">Email</span>
+                                    <span class="font-mono font-bold text-[#1E2657] break-all" x-text="selectedLog.user_email"></span>
+                                </div>
+                                <div x-show="!selectedLog.user_email">
                                     <span class="text-[11px] text-[#6B7086] block">System Username:</span>
                                     <span class="font-mono font-bold text-[#1E2657]" x-text="'@' + selectedLog.user_username"></span>
                                 </div>
                                 <div>
                                     <span class="text-[11px] text-[#6B7086] block">Role:</span>
-                                    <span class="font-bold text-[#1E2657]" x-text="selectedLog.user_role"></span>
+                                    <span class="font-bold" :class="selectedLog.user_role === 'Admin' ? 'inline-flex px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border bg-red-50 text-red-700 border-red-200' : 'text-[#1E2657]'" x-text="selectedLog.user_role"></span>
                                 </div>
                                 <div>
-                                    <span class="text-[11px] text-[#6B7086] block">Exact Timestamp:</span>
+                                    <span class="text-[11px] text-[#6B7086] block" x-text="selectedLog.timestamp_label"></span>
                                     <span class="font-mono text-[#1E2657]" x-text="selectedLog.timestamp"></span>
+                                </div>
+                                <div x-show="selectedLog.recorded_creation_at">
+                                    <span class="text-[11px] text-[#6B7086] block">Recorded at</span>
+                                    <span class="font-mono text-[#1E2657]" x-text="selectedLog.recorded_creation_at"></span>
                                 </div>
                             </div>
                         </div>
@@ -487,6 +530,7 @@
                         <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
                             <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#9CA0AF] m-0">Activity Narrative</h4>
                             <p class="text-xs text-[#1E2657] font-medium leading-relaxed m-0 pt-1" x-text="selectedLog.details"></p>
+                            <p x-show="selectedLog.effective_creation_details" class="text-xs text-[#1E2657] font-medium leading-relaxed m-0 pt-1" x-text="selectedLog.effective_creation_details"></p>
                         </div>
 
                         <!-- Security & Device Fingerprint -->

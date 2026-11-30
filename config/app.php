@@ -54,6 +54,11 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'system_administrator' => [
+        'username' => env('ADMIN_DEFAULT_USERNAME', 'admin'),
+        'email' => env('ADMIN_DEFAULT_EMAIL', 'admin@dalc.edu'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

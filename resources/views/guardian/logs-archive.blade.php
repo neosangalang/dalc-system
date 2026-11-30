@@ -134,7 +134,7 @@
                                 Session on {{ \Carbon\Carbon::parse($selectedLog->log_date)->format('F j, Y') }}
                             </h5>
                             <p class="text-[11px] sm:text-xs font-semibold text-slate-500 m-0 mt-0.5">
-                                Logged by Teacher {{ $selectedLog->teacher->name ?? 'Staff' }} • {{ \Carbon\Carbon::parse($selectedLog->log_date)->diffForHumans() }}
+                                {{ $selectedLog->daily_report?->isSample() ? 'Sample daily log' : 'Logged by Teacher ' . ($selectedLog->teacher->name ?? 'Staff') }} • {{ \Carbon\Carbon::parse($selectedLog->log_date)->diffForHumans() }}
                             </p>
                         </div>
                     </div>
